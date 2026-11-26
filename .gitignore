@@ -17,3 +17,6 @@ src/cgi-enterprise-ui/dist/
 # Local secrets and overrides (see 03)
 appsettings.Development.local.json
 secrets.json
+
+# Rider per-user solution settings
+*.DotSettings.user

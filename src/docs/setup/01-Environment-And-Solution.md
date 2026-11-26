@@ -52,7 +52,7 @@ Check each item before continuing. The versions below were observed on the targe
 | Git | 2.40+ | Installed (`/usr/bin/git`) | None |
 | JetBrains Rider | Current | Installed through JetBrains Toolbox | Confirm it is 2025.2 or later so `.slnx` opens natively |
 | SQL Server access | Dev server `10.0.168,1433` | Not tested in this document | Tested in 03 |
-| SSMS | Optional | **SSMS is Windows-only and does not run on macOS** | Use Rider's Database tool for queries on this machine. Use SSMS only from a Windows machine. |
+| SSMS | Optional | **SSMS is Windows-only and does not run on macOS** | Use DataGrip for queries on this machine (owner's standard database tool). Use SSMS only from a Windows machine. |
 
 ### 3.1 Verify the current toolchain
 
@@ -410,6 +410,7 @@ The existing `.gitignore` covers `bin/`, `obj/`, `/packages/`, `riderModule.iml`
 
 # Rider per-developer state
 .idea/
+*.DotSettings.user
 
 # Frontend (created in 02)
 node_modules/
@@ -484,8 +485,10 @@ When every box is checked, proceed to `02-React-Foundation.md`.
 
 ---
 
-## 14. Open Items For Owner Decision
+## 14. Owner Decisions
 
-1. **Api -> Infrastructure reference** (section 8.1). Recommended: approve.
-2. **Ignoring `.idea/` entirely** (section 11.1). Recommended: approve.
-3. **SSMS on macOS** (section 3). Confirmed unavailable. Rider's Database tool is the replacement on this machine.
+Accepted by owner on 2026-11-26:
+
+1. **Api -> Infrastructure reference** (section 8.1). Approved. `Program.cs` is the composition root.
+2. **Ignoring `.idea/` entirely** (section 11.1). Approved.
+3. **SSMS on macOS** (section 3). SSMS is unavailable on macOS. DataGrip is the database tool for this project.
