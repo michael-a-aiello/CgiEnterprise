@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CgiEnterprise.Api/CgiEnterprise.Api.csproj" />
+    <Project Path="src/CgiEnterprise.Application/CgiEnterprise.Application.csproj" />
+    <Project Path="src/CgiEnterprise.Domain/CgiEnterprise.Domain.csproj" />
+    <Project Path="src/CgiEnterprise.Infrastructure/CgiEnterprise.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CgiEnterprise.IntegrationTests/CgiEnterprise.IntegrationTests.csproj" />
+    <Project Path="tests/CgiEnterprise.UnitTests/CgiEnterprise.UnitTests.csproj" />
+  </Folder>
+</Solution>

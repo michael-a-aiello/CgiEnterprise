@@ -1,0 +1,28 @@
+# CgiEnterprise Documentation Index
+
+This is the starting point for all project documentation. Each entry links only to a document that exists. Planned documents are listed without links until they are written.
+
+## Project Context
+
+- [Master Handoff](CgiEnterprise_Master_Handoff_For_Claude.md): project identity, approved decisions, working agreements, and documentation strategy.
+
+## Setup (in order)
+
+| # | Document | Status |
+|---|---|---|
+| 01 | [Environment And Solution](setup/01-Environment-And-Solution.md) | Draft, awaiting .NET 11 SDK install and owner review |
+| 02 | React Foundation | Planned |
+| 03 | Backend Foundation | Planned |
+| 04 | Identity And Authentication | Planned |
+| 05 | Foundation Validation | Planned |
+
+## Later
+
+- Architecture
+- Standards
+- Modules (one per feature, added as each feature is designed)
+
+## Conventions
+
+- Setup documents are implementation guides: prerequisites, commands, expected output, verification, and troubleshooting.
+- When a document is added or its status changes, update this index in the same change.
