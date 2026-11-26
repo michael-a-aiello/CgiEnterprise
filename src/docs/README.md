@@ -10,8 +10,8 @@ This is the starting point for all project documentation. Each entry links only 
 
 | # | Document | Status |
 |---|---|---|
-| 01 | [Environment And Solution](setup/01-Environment-And-Solution.md) | Draft, awaiting .NET 11 SDK install and owner review |
-| 02 | React Foundation | Planned |
+| 01 | [Environment And Solution](setup/01-Environment-And-Solution.md) | Complete |
+| 02 | [React Foundation](setup/02-React-Foundation.md) | Draft, awaiting owner walkthrough |
 | 03 | Backend Foundation | Planned |
 | 04 | Identity And Authentication | Planned |
 | 05 | Foundation Validation | Planned |
