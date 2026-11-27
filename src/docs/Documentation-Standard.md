@@ -1,0 +1,86 @@
+# Documentation Standard
+
+**Navigation:** [Documentation Index](README.md) | [Master Handoff](CgiEnterprise_Master_Handoff_For_Claude.md)
+
+This standard applies to every setup, architecture, and module document in this repository. Follow it when writing or revising any document. The owner should not have to ask for these elements.
+
+---
+
+## 1. Goals
+
+- A reader can follow the document from top to bottom on a clean machine.
+- Every step says what changes, why, how, and what the reader should see.
+- Nothing is changed silently. Overwrites, deletions, and tool prompts are called out before they happen.
+- Claims are verified or marked as unverified. Guesses are not written as facts.
+
+---
+
+## 2. File Naming And Location
+
+- Setup documents: `src/docs/setup/NN-Short-Name.md` (two-digit number, hyphenated name).
+- Documents are listed in `src/docs/README.md` in the same change that creates or changes them.
+- Each document links to the index, the previous document, and the next document (or "planned").
+
+---
+
+## 3. Required Header
+
+Every document starts with:
+
+1. A navigation line with links to the index, this standard, and the previous and next documents.
+2. A table with Document, Scope, Out of scope, and Status.
+
+Status values: `Draft`, `Draft, awaiting owner walkthrough`, `Complete`. A document becomes `Complete` only after the owner walks through it and the commands have been run on the target machine.
+
+---
+
+## 4. Required Sections (in this order)
+
+| # | Section | Content |
+|---|---|---|
+| 1 | Purpose | What the reader ends with. A table of every file created or changed, with the step that changes it. |
+| 2 | Concepts or Why These Choices | Table of each choice and its reason. For .NET-to-React work, map the unfamiliar concept to the one the owner already knows. |
+| 3 | Prerequisites | Tools and versions, with a command to check each one. |
+| 4+ | Steps | One subsection per step, using the step format in section 5. |
+| N-2 | Verification | Commands and the expected result of each. |
+| N-1 | Troubleshooting | Symptom, likely cause, fix. |
+| N | Owner Decisions | Each choice that the owner must make, with the options and the step that needs it. |
+| N+1 | Source Control | Which files to commit, which to ignore, and why. |
+| N+2 | Completion Checklist | Checkbox list that matches the steps. |
+
+---
+
+## 5. Step Format
+
+Every step uses these labels, in this order:
+
+- **What this step does:** the action, in one or two sentences.
+- **Files changed:** each file, with "created", "changed", "replaced", or "deleted". Say what is not changed when that matters.
+- **Why:** the reason for the step, in one or two sentences.
+- **How:** the exact commands or edits, in order.
+- **Expected result:** what the reader should see or check.
+- **Result:** the state of the project after the step, in plain terms.
+
+Rules for steps:
+
+- If a tool or command will overwrite or delete a file, say so before the command, and say what the file contained.
+- If a tool prompt differs from the document, the reader stops and asks the owner. The document must say so.
+- If a choice belongs to the owner, put it in Owner Decisions and reference it from the step. Do not choose silently.
+- If a claim has not been checked on the target machine, label it "not yet verified" and say how to check it.
+
+---
+
+## 6. Writing Style
+
+- Plain language. Short sentences. One idea per sentence.
+- Define each term the first time it appears.
+- Explain the reason before the command, not after.
+- No filler, no recaps of earlier sections, no repeated explanations. Link to the earlier section instead.
+- Do not include secrets, passwords, or connection strings with credentials.
+
+---
+
+## 7. Index And Status Updates
+
+When a document is added, renamed, or changes status, update `src/docs/README.md` in the same change.
+

@@ -24,5 +24,5 @@ This is the starting point for all project documentation. Each entry links only 
 
 ## Conventions
 
-- Setup documents are implementation guides: prerequisites, commands, expected output, verification, and troubleshooting.
+- All documents follow the [Documentation Standard](Documentation-Standard.md).
 - When a document is added or its status changes, update this index in the same change.
