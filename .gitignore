@@ -13,6 +13,7 @@ riderModule.iml
 # Frontend (created in 02)
 node_modules/
 src/cgi-enterprise-ui/dist/
+src/cgi-enterprise-ui/.tanstack/
 
 # Local secrets and overrides (see 03)
 appsettings.Development.local.json
