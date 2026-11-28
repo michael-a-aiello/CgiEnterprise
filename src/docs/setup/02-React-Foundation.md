@@ -1,13 +1,13 @@
 # 02 - React Foundation
 
-**Navigation:** [Documentation Index](../README.md) | [Documentation Standard](../Documentation-Standard.md) | [Previous: 01 Environment And Solution](01-Environment-And-Solution.md) | Next: 03 Backend Foundation (planned)
+**Navigation:** [Documentation Index](../README.md) | [Documentation Standard](../Documentation-Standard.md) | [Previous: 01 Environment And Solution](01-Environment-And-Solution.md) | [Next: 03 Backend Foundation](03-Backend-Foundation.md)
 
 | Item | Value |
 |---|---|
 | Document | 02-React-Foundation |
 | Scope | Frontend project at `src/cgi-enterprise-ui`: Vite, React, TypeScript, Tailwind CSS v4, shadcn/ui, TanStack Router, TanStack Query, Zustand, API proxy |
 | Out of scope | Backend (03), login (04), end-to-end validation (05), any feature screens |
-| Status | Draft, awaiting owner walkthrough |
+| Status | Complete |
 
 ---
 
@@ -83,6 +83,8 @@ When this document is complete, the React app runs with `npm run dev` and shows 
 If Node is missing or too old, install the LTS release from <https://nodejs.org>, or run `brew install node`.
 
 ---
+
+## 5. Steps
 
 ### Step 4: Create The Frontend Project
 
@@ -209,7 +211,7 @@ resolve: {
 
 **Before you run this step:**
 
-1. Owner decision 1 (preset) must be made. See section 14.
+1. Owner decision 1 (preset) must be made. See section 9.
 2. Save a copy of the starter CSS, outside the repository:
 
 ```bash
@@ -475,7 +477,7 @@ server: {
 
 ---
 
-## 5. Final `vite.config.ts` (Reference)
+## 6. Final `vite.config.ts` (Reference)
 
 After steps 5 through 12, the file should match this. If shadcn init added its own lines, merge them. Do not keep two `plugins` or two `resolve` keys.
 
@@ -507,7 +509,7 @@ export default defineConfig({
 
 ---
 
-## 6. Verification
+## 7. Verification
 
 Run these from `src/cgi-enterprise-ui`.
 
@@ -520,7 +522,7 @@ Run these from `src/cgi-enterprise-ui`.
 
 ---
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
@@ -534,7 +536,7 @@ Run these from `src/cgi-enterprise-ui`.
 
 ---
 
-## 8. Owner Decisions
+## 9. Owner Decisions
 
 | # | Decision | Needed before | Choice | Status |
 |---|---|---|---|---|
@@ -548,7 +550,7 @@ Run these from `src/cgi-enterprise-ui`.
 
 ---
 
-## 9. Source Control
+## 10. Source Control
 
 **Commit:**
 
@@ -566,7 +568,7 @@ Commits are made only after the owner reviews the changes.
 
 ---
 
-## 10. Completion Checklist
+## 11. Completion Checklist
 
 - [x] Step 4: Node and npm versions printed. Vite starter page loads.
 - [x] Step 5: Tailwind packages installed. `npm run build` passes.
@@ -577,6 +579,6 @@ Commits are made only after the owner reviews the changes.
 - [x] Step 10: `App.tsx` and `App.css` removed. No references remain.
 - [x] Step 11: Query provider wraps the app. Zustand store file exists.
 - [x] Step 12: Proxy configured for `/api` to `https://localhost:7116`.
-- [x] Verification (section 6) passes.
-- [x] Source control (section 9) reviewed.
+- [x] Verification (section 7) passes.
+- [x] Source control (section 10) reviewed.
 - [x] Owner walkthrough complete. Status changed to Complete in the documentation index.
