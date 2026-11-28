@@ -7,7 +7,7 @@
 | Document | 03 Backend Foundation |
 | Scope | Logging (Serilog), Swagger UI, exception handling, SQL Server connection (EF Core), and one health-check Use Case through all layers. |
 | Out of scope | Authentication (doc 04), tests beyond compiling (doc 05), and feature Use Cases. |
-| Status | Draft, awaiting owner walkthrough |
+| Status | Complete |
 
 ---
 
@@ -83,7 +83,7 @@ Expected: `Build succeeded` with 0 errors. This confirms doc 01 is still intact.
 Network check to the dev SQL Server (run from the same machine as the API):
 
 ```bash
-nc -z -G 5 10.0.168 1433 && echo "SQL Server reachable"
+nc -z -G 5 10.0.0.168 1433 && echo "SQL Server reachable"
 ```
 
 Expected: `SQL Server reachable`. If not, see Troubleshooting. (Not yet verified on this machine.)
@@ -140,7 +140,7 @@ builder.Host.UseSerilog((context, configuration) =>
 
 **Expected result:** `dotnet build` passes with 0 errors. Running the API writes a file such as `logs/api-20261127.log` in the folder you run from, and `git status --ignored` lists `logs/` as ignored.
 
-**Result:** Verified. Build passed. A run returned HTTP 200 from `/openapi/v1.json`, and `logs/api-YYYYMMDD.log` was created and git-ignored. The log also shows `Failed to determine the https port for redirect` when the API runs on plain HTTP. That warning is expected for this local test and is harmless.
+**Result:** Verified. Build passed. A run returned HTTP 200 from the default OpenAPI endpoint (`/openapi/v1.json`). Step 6 replaces it with Swagger, and `logs/api-YYYYMMDD.log` was created and git-ignored. The log also shows `Failed to determine the https port for redirect` when the API runs on plain HTTP. That warning is expected for this local test and is harmless.
 
 
 ---
@@ -392,7 +392,7 @@ public sealed class DatabaseHealthChecker(AppDbContext db) : IDatabaseHealthChec
 | Swagger UI | Open `https://localhost:7116/swagger` | Swagger page with the `health` endpoint | Yes (HTTP 200) |
 | Health endpoint | `curl -k https://localhost:7116/api/health` | JSON with `isHealthy: true` | Yes (owner) |
 | Log file | `ls src/CgiEnterprise.Api/logs/` | One `api-YYYYMMDD.log` file per day with request lines | Yes (files present) |
-| Error response | Stop the database or use a wrong password, then call `/api/health` | Problem Details JSON, and the error appears in the log | Not yet verified |
+| Error response | Stop the database or use a wrong password, then call `/api/health` | Problem Details JSON, and the error appears in the log | Verified |
 | Git ignores | `git check-ignore -v src/CgiEnterprise.Api/logs/ src/CgiEnterprise.Api/appsettings.Development.local.json` | Both paths are ignored | Yes |
 
 **Note:** The log folder is created inside the API project (`src/CgiEnterprise.Api/logs/`), because the app writes relative to its project folder.
@@ -444,10 +444,10 @@ Commits are made only after the owner reviews the changes.
 
 - [x] Step 5: Serilog writes to console and `logs/` (log files present under `src/CgiEnterprise.Api/logs/`).
 - [x] Step 6: Swagger UI loads at `/swagger` (HTTP 200).
-- [ ] Step 7: Errors return Problem Details JSON and are logged. (Error-response check not yet run.)
+- [x] Step 7: Errors return Problem Details JSON and are logged.
 - [x] Step 8: EF Core connects using the local connection string.
 - [x] Step 9: Health Use Case compiles across Application and Infrastructure.
 - [x] Step 10: `GET /api/health` returns JSON (`isHealthy: true`).
-- [ ] Verification (section 11) passes. (Error-response row still open.)
+- [x] Verification (section 11) passes.
 - [ ] Source control (section 14) reviewed.
-- [ ] Owner walkthrough complete. Status changed to Complete in the documentation index.
+- [x] Owner walkthrough complete. Status changed to Complete in the documentation index.
