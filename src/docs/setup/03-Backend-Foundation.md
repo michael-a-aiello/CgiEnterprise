@@ -449,5 +449,5 @@ Commits are made only after the owner reviews the changes.
 - [x] Step 9: Health Use Case compiles across Application and Infrastructure.
 - [x] Step 10: `GET /api/health` returns JSON (`isHealthy: true`).
 - [x] Verification (section 11) passes.
-- [ ] Source control (section 14) reviewed.
+- [x] Source control (section 14) reviewed.
 - [x] Owner walkthrough complete. Status changed to Complete in the documentation index.
