@@ -379,21 +379,23 @@ public sealed class DatabaseHealthChecker(AppDbContext db) : IDatabaseHealthChec
 
 **Expected result:** `curl -k https://localhost:7116/api/health` returns `{"isHealthy":true,...}` when the database is reachable.
 
-**Result:** Code builds with 0 errors and 0 warnings. Swagger returned 200. The health call returned HTTP 503 with `isHealthy: false` after about 30 seconds. The port 1433 test succeeds, so the failure is at login or the TDS handshake, not the network. The endpoint itself works. Its database check is still failing and is not yet verified end to end.
+**Result:** Code builds with 0 errors and 0 warnings. `GET /api/health` returns `{"isHealthy": true, "databaseName": "k2cosd"}` when the database login succeeds. Verified on the owner's machine. Earlier attempts returned HTTP 503 because the login failed. Section 12 covers that case.
 
 ---
 
 ## 11. Verification
 
-| Check | Command or action | Expected result |
-|---|---|---|
-| Build | `dotnet build CgiEnterprise.slnx` | `Build succeeded`, 0 errors |
-| API starts | `dotnet run --project src/CgiEnterprise.Api` | Listening on `https://localhost:7116` |
-| Swagger UI | Open `https://localhost:7116/swagger` | Swagger page with the `health` endpoint |
-| Health endpoint | `curl -k https://localhost:7116/api/health` | JSON with `isHealthy: true` |
-| Log file | `ls logs/` | One `api-YYYYMMDD.log` file with request lines |
-| Error response | Stop the database or use a wrong password, then call `/api/health` | Problem Details JSON, and the error appears in the log |
-| Git ignores | `git status --short` | No `logs/` and no `appsettings.Development.local.json` |
+| Check | Command or action | Expected result | Verified |
+|---|---|---|---|
+| Build | `dotnet build CgiEnterprise.slnx` | `Build succeeded`, 0 errors | Yes (0 warnings, 0 errors) |
+| API starts | `dotnet run --project src/CgiEnterprise.Api` | Listening on `https://localhost:7116` | Yes (owner, HTTPS profile) |
+| Swagger UI | Open `https://localhost:7116/swagger` | Swagger page with the `health` endpoint | Yes (HTTP 200) |
+| Health endpoint | `curl -k https://localhost:7116/api/health` | JSON with `isHealthy: true` | Yes (owner) |
+| Log file | `ls src/CgiEnterprise.Api/logs/` | One `api-YYYYMMDD.log` file per day with request lines | Yes (files present) |
+| Error response | Stop the database or use a wrong password, then call `/api/health` | Problem Details JSON, and the error appears in the log | Not yet verified |
+| Git ignores | `git check-ignore -v src/CgiEnterprise.Api/logs/ src/CgiEnterprise.Api/appsettings.Development.local.json` | Both paths are ignored | Yes |
+
+**Note:** The log folder is created inside the API project (`src/CgiEnterprise.Api/logs/`), because the app writes relative to its project folder.
 
 ---
 
@@ -405,6 +407,8 @@ public sealed class DatabaseHealthChecker(AppDbContext db) : IDatabaseHealthChec
 | `A network-related or instance-specific error` | SQL Server not reachable from this Mac | Run the network check in section 4. Confirm VPN or network access. (Not yet verified.) |
 | Swagger page is blank or 404 | `UseSwagger` not in the pipeline, or not in Development | Check `Program.cs` and `ASPNETCORE_ENVIRONMENT`. |
 | Certificate error with `curl` | Local HTTPS certificate not trusted | Use `curl -k` for local tests, or run `dotnet dev-certs https --trust`. |
+| `write EPROTO ... WRONG_VERSION_NUMBER` | An `https://` request sent to the plain HTTP port `5141` | Use `http://localhost:5141` for HTTP, or `https://localhost:7116` for HTTPS. |
+| `No route to host` (error 10065) from the app, but `nc -vz 10.0.0.168 1433` works in Terminal | macOS network state for the app process, not the route or the server | Restart the app. If it persists, reset the Wi‑Fi interface (`sudo ifconfig en0 down && sudo ifconfig en0 up`) or restart `mDNSResponder`. A reboot cleared it on the owner's Mac. |
 
 ---
 
@@ -438,12 +442,12 @@ Commits are made only after the owner reviews the changes.
 
 ## 15. Completion Checklist
 
-- [ ] Step 5: Serilog writes to console and `logs/`.
-- [ ] Step 6: Swagger UI loads at `/swagger`.
-- [ ] Step 7: Errors return Problem Details JSON and are logged.
-- [ ] Step 8: EF Core connects using the local connection string.
-- [ ] Step 9: Health Use Case compiles across Application and Infrastructure.
-- [ ] Step 10: `GET /api/health` returns JSON.
-- [ ] Verification (section 11) passes.
+- [x] Step 5: Serilog writes to console and `logs/` (log files present under `src/CgiEnterprise.Api/logs/`).
+- [x] Step 6: Swagger UI loads at `/swagger` (HTTP 200).
+- [ ] Step 7: Errors return Problem Details JSON and are logged. (Error-response check not yet run.)
+- [x] Step 8: EF Core connects using the local connection string.
+- [x] Step 9: Health Use Case compiles across Application and Infrastructure.
+- [x] Step 10: `GET /api/health` returns JSON (`isHealthy: true`).
+- [ ] Verification (section 11) passes. (Error-response row still open.)
 - [ ] Source control (section 14) reviewed.
 - [ ] Owner walkthrough complete. Status changed to Complete in the documentation index.

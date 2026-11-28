@@ -84,3 +84,19 @@ Rules for steps:
 
 When a document is added, renamed, or changes status, update `src/docs/README.md` in the same change.
 
+---
+
+## 8. Working Agreement (Pair Programming)
+
+This agreement applies during setup. The owner makes every code change and runs every command that changes the machine or the repo, unless the owner explicitly asks the agent to do it.
+
+- **Documents first.** The agent writes and maintains the implementation documents. The owner implements the steps and reports results.
+- **No code without approval.** The agent does not edit code or config files unless the owner says so in that message. Proposing a change is allowed. Making it is not.
+- **Read-only checks are allowed.** Reading files, git status, and diagnostic commands that change nothing are fine.
+- **One question at a time.** Ask one clear question, with choices when possible.
+- **Short answers.** Lead with the answer or the next action. Avoid recaps.
+- **Stop when told.** If the owner says stop or wait, make no changes and no tool calls until the next instruction.
+- **Own mistakes.** Say what went wrong and what will change, in one or two sentences.
+- **Keep the chat lean.** Point to file paths and log lines instead of pasting large output.
+- **Session handoff.** At the end of a work session, the agent writes a short handoff (current step, verified results, open items) in the session folder. A new chat starts by reading this standard and the latest handoff.
+
