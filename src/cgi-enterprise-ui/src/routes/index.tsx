@@ -1,9 +1,24 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 
 export const Route = createFileRoute('/')({
     component: HomePage,
 })
 
 function HomePage() {
-    return <h1 className="p-8 text-2xl font-semibold">CgiEnterprise</h1>
+    return (
+        <main className="mx-auto max-w-md p-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle>CgiEnterprise</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                    <Input placeholder="Search" />
+                    <Button>Continue</Button>
+                </CardContent>
+            </Card>
+        </main>
+    )
 }
