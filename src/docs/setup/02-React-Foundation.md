@@ -568,15 +568,15 @@ Commits are made only after the owner reviews the changes.
 
 ## 10. Completion Checklist
 
-- [ ] Step 4: Node and npm versions printed. Vite starter page loads.
-- [ ] Step 5: Tailwind packages installed. `npm run build` passes.
-- [ ] Step 6: `@/` alias works in TypeScript and Vite.
-- [ ] Step 7: shadcn preset chosen (Owner Decision 1). `index.css` contains the Tailwind import and theme variables.
-- [ ] Step 8: Button, Card, and Input files exist under `src/components/ui/`.
-- [ ] Step 9: `routeTree.gen.ts` generated. Home page renders.
-- [ ] Step 10: `App.tsx` and `App.css` removed. No references remain.
-- [ ] Step 11: Query provider wraps the app. Zustand store file exists.
-- [ ] Step 12: Proxy configured for `/api` to `https://localhost:7116`.
-- [ ] Verification (section 6) passes.
-- [ ] Source control (section 9) reviewed.
-- [ ] Owner walkthrough complete. Status changed to Complete in the documentation index.
+- [x] Step 4: Node and npm versions printed. Vite starter page loads.
+- [x] Step 5: Tailwind packages installed. `npm run build` passes.
+- [x] Step 6: `@/` alias works in TypeScript and Vite.
+- [x] Step 7: shadcn preset chosen (Owner Decision 1). `index.css` contains the Tailwind import and theme variables.
+- [x] Step 8: Button, Card, and Input files exist under `src/components/ui/`.
+- [x] Step 9: `routeTree.gen.ts` generated. Home page renders.
+- [x] Step 10: `App.tsx` and `App.css` removed. No references remain.
+- [x] Step 11: Query provider wraps the app. Zustand store file exists.
+- [x] Step 12: Proxy configured for `/api` to `https://localhost:7116`.
+- [x] Verification (section 6) passes.
+- [x] Source control (section 9) reviewed.
+- [x] Owner walkthrough complete. Status changed to Complete in the documentation index.

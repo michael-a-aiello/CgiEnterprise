@@ -11,8 +11,8 @@ This is the starting point for all project documentation. Each entry links only 
 | # | Document | Status |
 |---|---|---|
 | 01 | [Environment And Solution](setup/01-Environment-And-Solution.md) | Complete |
-| 02 | [React Foundation](setup/02-React-Foundation.md) | Draft, awaiting owner walkthrough |
-| 03 | Backend Foundation | Planned |
+| 02 | [React Foundation](setup/02-React-Foundation.md) | Complete |
+| 03 | [Backend Foundation](setup/03-Backend-Foundation.md) | Draft, awaiting owner walkthrough |
 | 04 | Identity And Authentication | Planned |
 | 05 | Foundation Validation | Planned |
 

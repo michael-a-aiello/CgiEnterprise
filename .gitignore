@@ -19,5 +19,8 @@ src/cgi-enterprise-ui/.tanstack/
 appsettings.Development.local.json
 secrets.json
 
+# Runtime logs written by Serilog (see 03)
+logs/
+
 # Rider per-user solution settings
 *.DotSettings.user
