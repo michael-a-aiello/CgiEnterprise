@@ -251,18 +251,28 @@ dotnet test tests/CgiEnterprise.UnitTests
 **How:**
 
 - The anonymous tests cover: health returns `200` with `databaseName` `k2cosd`; login with an unknown user returns `401`; login with `{}` returns `400`; `/me` and `/logout` without a cookie return `401`; Swagger JSON exposes the auth and health paths.
-- The authenticated tests read `K2_TEST_USERNAME` and `K2_TEST_PASSWORD`. If either is unset, the test is **skipped**, not passed. Only correct credentials are sent, so the account is never locked out.
+- The authenticated tests read `K2Test:UserName` and `K2Test:Password` from `appsettings.Development.local.json`, the same gitignored file that holds the connection string. If either is missing, the test is **skipped**, not passed. Only correct credentials are sent, so the account is never locked out.
 - The real database is used, so the machine needs `appsettings.Development.local.json`.
 
-Set the variables for the authenticated tests (macOS or Linux):
+Add the test user to that file once (it is never committed):
+
+```json
+{
+  "ConnectionStrings": { "...": "existing connection string" },
+  "K2Test": {
+    "UserName": "your.user",
+    "Password": "your-password"
+  }
+}
+```
+
+Then run:
 
 ```bash
-export K2_TEST_USERNAME="your.user"
-export K2_TEST_PASSWORD="your-password"
 dotnet test tests/CgiEnterprise.IntegrationTests
 ```
 
-**Expected result:** Six tests pass. Without the variables, the three authenticated tests show as skipped.
+**Expected result:** Six tests pass. Without the `K2Test` keys, the three authenticated tests show as skipped.
 
 **Result:** Implemented. Anonymous tests passing; authenticated tests pending owner run with credentials.
 
@@ -298,7 +308,7 @@ Then repeat steps 5.2 to 5.4 once.
 | Solution builds | `dotnet build` | 5.1 | Pending |
 | Unit tests | `dotnet test tests/CgiEnterprise.UnitTests` | 5.9 | 30 passed |
 | Integration tests (anonymous) | `dotnet test tests/CgiEnterprise.IntegrationTests` | 5.10 | 6 passed |
-| Integration tests (authenticated) | Set `K2_TEST_USERNAME` and `K2_TEST_PASSWORD` | 5.10 | Pending owner run |
+| Integration tests (authenticated) | Add `K2Test` keys to `appsettings.Development.local.json` | 5.10 | Pending owner run |
 | Backend runs and reports health | Swagger `GET /api/health` | 5.2 | Pending |
 | Frontend runs | Browser at `localhost:5173` | 5.3 | Pending |
 | Logging works | Log file contains entries | 5.8 | Pending |

@@ -2,25 +2,27 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CgiEnterprise.IntegrationTests.Endpoints;
 
 /// <summary>
 /// Covers the authenticated login, me, and logout paths.
-/// Requires K2_TEST_USERNAME and K2_TEST_PASSWORD to be set for a real k2cosd user; otherwise the tests are skipped.
+/// Reads K2Test:UserName and K2Test:Password from the gitignored appsettings.Development.local.json; if either is missing, the tests are skipped.
 /// Only correct credentials are sent, so the test user is never locked out.
 /// </summary>
 public class AuthSessionTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
-    private const string UserNameVariable = "Test@cgi.com";
-    private const string PasswordVariable = "Password123!";
+    private const string SkipReason = "Add K2Test:UserName and K2Test:Password to appsettings.Development.local.json to run authenticated tests.";
 
-    private static readonly string? UserName = Environment.GetEnvironmentVariable(UserNameVariable);
-    private static readonly string? Password = Environment.GetEnvironmentVariable(PasswordVariable);
+    private IConfiguration Configuration => factory.Services.GetRequiredService<IConfiguration>();
 
-    private static bool CredentialsMissing => string.IsNullOrWhiteSpace(UserName) || string.IsNullOrWhiteSpace(Password);
+    private string? UserName => Configuration["K2Test:UserName"];
 
-    private const string SkipReason = $"Set {UserNameVariable} and {PasswordVariable} to run authenticated tests.";
+    private string? Password => Configuration["K2Test:Password"];
+
+    private bool CredentialsMissing => string.IsNullOrWhiteSpace(UserName) || string.IsNullOrWhiteSpace(Password);
 
     // Cookies are handled by the client, so the session carries across requests.
     private HttpClient CreateClient() => factory.CreateClient(new WebApplicationFactoryClientOptions
@@ -29,7 +31,7 @@ public class AuthSessionTests(ApiFactory factory) : IClassFixture<ApiFactory>
         AllowAutoRedirect = false
     });
 
-    private static async Task LoginAsync(HttpClient client)
+    private async Task LoginAsync(HttpClient client)
     {
         HttpResponseMessage response = await client.PostAsJsonAsync("/api/auth/login",
             new { userName = UserName, password = Password });
