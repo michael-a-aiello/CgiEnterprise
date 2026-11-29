@@ -26,6 +26,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\CgiEnterprise.Application\CgiEnterprise.Application.csproj" />
     <ProjectReference Include="..\..\src\CgiEnterprise.Domain\CgiEnterprise.Domain.csproj" />
+    <ProjectReference Include="..\..\src\CgiEnterprise.Api\CgiEnterprise.Api.csproj" />
+    <ProjectReference Include="..\..\src\CgiEnterprise.Infrastructure\CgiEnterprise.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

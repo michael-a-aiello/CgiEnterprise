@@ -1,4 +1,5 @@
 using CgiEnterprise.Api.Auth;
+using CgiEnterprise.Api.Logging;
 using CgiEnterprise.Application;
 using CgiEnterprise.Application.Auth;
 using CgiEnterprise.Infrastructure;
@@ -63,8 +64,11 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+app.UseMiddleware<CorrelationLogMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }

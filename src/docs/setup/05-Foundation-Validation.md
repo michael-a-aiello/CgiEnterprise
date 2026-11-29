@@ -7,7 +7,7 @@
 | Document | 05-Foundation-Validation |
 | Scope | Confirm every platform-foundation criterion from the handoff, add identity correlation to the logs, and add one unit test and one integration test |
 | Out of scope | Business features, K2 table scaffolding (06), user administration, deployment |
-| Status | Draft, awaiting owner walkthrough |
+| Status | Code implemented, awaiting owner walkthrough |
 
 ---
 
@@ -175,7 +175,7 @@ fetch('/api/health').then(r => r.json()).then(console.log)
 
 **Expected result:** `dotnet build` reports `0 Error(s)`. The `Serilog` section validates, and the API starts.
 
-**Result:** Pending owner implementation.
+**Result:** Implemented. Pending owner check (build and log file).
 
 ---
 
@@ -199,20 +199,30 @@ fetch('/api/health').then(r => r.json()).then(console.log)
 
 ---
 
-### Step 5.9: Add the unit test
+### Step 5.9: Add the unit tests
 
-**What:** Add tests for `CorrelationUser.GetUserId` in `tests/CgiEnterprise.UnitTests`.
+**What:** Cover the logic and endpoints that do not need a running server or database.
 
-**Files:**
+**Files** (all in `tests/CgiEnterprise.UnitTests`, which references the Api and Infrastructure projects):
 
-- `tests/CgiEnterprise.UnitTests/Logging/CorrelationUserTests.cs` (new). Delete the template `UnitTest1.cs`.
+- `Fakes/Fakes.cs` (new): hand-written fakes for `ICurrentUser`, `IAuthGateway`, and `IDatabaseHealthChecker`. No mocking library is used.
+- `Logging/CorrelationUserTests.cs` (new): anonymous principal returns `anonymous`; a `NameIdentifier` claim is returned.
+- `Logging/CorrelationLogMiddlewareTests.cs` (new): the request id and user id are pushed to the log context and the next middleware runs.
+- `Application/Auth/AuthUseCaseTests.cs` (new): sign-in, sign-out, and current-user use cases.
+- `Application/Health/GetDatabaseHealthUseCaseTests.cs` (new): health use case.
+- `Api/Auth/HttpCurrentUserTests.cs` (new): maps claims to `ICurrentUser`.
+- `Api/Controllers/AuthControllerTests.cs` (new): login, logout, and me responses.
+- `Api/Controllers/HealthControllerTests.cs` (new): `200` when healthy, `503` when not.
+- `Infrastructure/InfrastructureDependencyInjectionTests.cs` (new): the Infrastructure registration resolves its services.
+- Delete the template `UnitTest1.cs`.
 
 **Why:** Pure logic is the fastest place to catch a regression. No database or server is needed.
 
-**How:** Two tests:
+**Setup gotchas found while building these:**
 
-- An unauthenticated `ClaimsPrincipal` returns `anonymous`.
-- A principal with a `NameIdentifier` claim returns that value.
+- `ControllerBase.Problem()` needs `ProblemDetailsFactory`, which `services.AddControllers()` registers. `AddProblemDetails()` alone is not enough.
+- Compare `CurrentUserResult` fields one by one. Record equality fails because the role lists are different instances.
+- The DI test needs `AddLogging()` and `AddHttpContextAccessor()`.
 
 Run:
 
@@ -220,39 +230,41 @@ Run:
 dotnet test tests/CgiEnterprise.UnitTests
 ```
 
-**Expected result:** Both tests pass.
+**Expected result:** 30 tests pass.
 
-**Result:** Pending owner implementation.
+**Result:** Implemented. Pending owner check.
 
 ---
 
-### Step 5.10: Add the integration test
+### Step 5.10: Add the integration tests
 
 **What:** Start the API in memory and call it over HTTP against the real `k2cosd` database.
 
-**Files:**
+**Files** (in `tests/CgiEnterprise.IntegrationTests`):
 
-- `tests/CgiEnterprise.IntegrationTests/Api/FoundationTests.cs` (new). Delete the template `UnitTest1.cs`.
-- `tests/CgiEnterprise.IntegrationTests/CgiEnterprise.IntegrationTests.csproj`: add the NuGet package `Microsoft.AspNetCore.Mvc.Testing` at version `11.0.0`.
+- `Endpoints/EndpointTests.cs` (new): `ApiFactory` (a `WebApplicationFactory<Program>` in `Development`) and six anonymous tests. Delete the template `UnitTest1.cs`.
+- `Endpoints/AuthSessionTests.cs` (new): three authenticated tests (login, `/me`, logout). They need a real user.
+- The project references `Microsoft.AspNetCore.Mvc.Testing` 11.0.0 and `Xunit.SkippableFact` 1.5.85.
 
 **Why:** Unit tests cannot prove the pipeline, routing, cookie auth, and database work together. The integration test does.
 
-**How:** Use `WebApplicationFactory<Program>` with the environment set to `Development`. Three tests:
+**How:**
 
-- `GET /api/health` returns `200`.
-- `GET /api/auth/me` without a cookie returns `401`.
-- `GET /swagger/v1/swagger.json` returns `200`.
+- The anonymous tests cover: health returns `200` with `databaseName` `k2cosd`; login with an unknown user returns `401`; login with `{}` returns `400`; `/me` and `/logout` without a cookie return `401`; Swagger JSON exposes the auth and health paths.
+- The authenticated tests read `K2_TEST_USERNAME` and `K2_TEST_PASSWORD`. If either is unset, the test is **skipped**, not passed. Only correct credentials are sent, so the account is never locked out.
+- The real database is used, so the machine needs `appsettings.Development.local.json`.
 
-The real database is used, so the test needs `appsettings.Development.local.json` on the machine that runs it. Run:
+Set the variables for the authenticated tests (macOS or Linux):
 
 ```bash
-dotnet add tests/CgiEnterprise.IntegrationTests package Microsoft.AspNetCore.Mvc.Testing --version 11.0.0
+export K2_TEST_USERNAME="your.user"
+export K2_TEST_PASSWORD="your-password"
 dotnet test tests/CgiEnterprise.IntegrationTests
 ```
 
-**Expected result:** All three tests pass.
+**Expected result:** Six tests pass. Without the variables, the three authenticated tests show as skipped.
 
-**Result:** Pending owner implementation.
+**Result:** Implemented. Anonymous tests passing; authenticated tests pending owner run with credentials.
 
 ---
 
@@ -284,13 +296,16 @@ Then repeat steps 5.2 to 5.4 once.
 | Criterion (from handoff) | Check | Step | Verified |
 |---|---|---|---|
 | Solution builds | `dotnet build` | 5.1 | Pending |
+| Unit tests | `dotnet test tests/CgiEnterprise.UnitTests` | 5.9 | 30 passed |
+| Integration tests (anonymous) | `dotnet test tests/CgiEnterprise.IntegrationTests` | 5.10 | 6 passed |
+| Integration tests (authenticated) | Set `K2_TEST_USERNAME` and `K2_TEST_PASSWORD` | 5.10 | Pending owner run |
 | Backend runs and reports health | Swagger `GET /api/health` | 5.2 | Pending |
 | Frontend runs | Browser at `localhost:5173` | 5.3 | Pending |
 | Logging works | Log file contains entries | 5.8 | Pending |
 | Database connectivity | Login reads `AspNetUsers` | 5.5 | Pending |
 | Authentication | Login, me, logout in Swagger | 5.6 | Verified in doc 04 |
 | Identity correlation | `RequestId` and `UserId` on log lines | 5.8 | Pending |
-| OpenAPI | `swagger.json` returns `200` | 5.10 | Pending |
+| OpenAPI | `swagger.json` returns `200` | 5.10 | 6 passed (anonymous suite) |
 | React calls the API | Proxy call from browser | 5.4 | Pending |
 | Auth/Me works | Signed-in `GET /api/auth/me` | 5.6 | Verified in doc 04 |
 

@@ -24,3 +24,6 @@ logs/
 
 # Rider per-user solution settings
 *.DotSettings.user
+
+# Test coverage and result output
+TestResults/
