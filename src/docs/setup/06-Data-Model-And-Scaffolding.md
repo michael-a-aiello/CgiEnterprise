@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document | 06-Data-Model-And-Scaffolding |
-| Scope | Generate EF Core entity classes from the existing `k2cosd` database for the non-Identity K2 tables, confirm the `AspNet*` tables match the Identity mapping, and map the 8 K2-added `AspNetUsers` columns through `ApplicationUser` |
+| Scope | Generate EF Core entity classes from the existing `k2cosd` database for the K2 tables in the `dbo`, `cal`, and `rep` schemas, confirm the `AspNet*` tables match the Identity mapping, and map the 8 K2-added `AspNetUsers` columns through `ApplicationUser` |
 | Out of scope | Writing or changing any business table, running EF migrations against `k2cosd`, changing the Identity login flow, feature modules |
 | Status | Draft, awaiting owner walkthrough |
 
@@ -15,7 +15,7 @@
 
 By the end of this document the platform has an EF Core data model that matches `k2cosd`. The reader can:
 
-- Regenerate the entity classes for the K2 tables from the database.
+- Regenerate the entity classes for the K2 tables from the database, one schema at a time (`dbo`, `cal`, `rep`).
 - Confirm the `AspNet*` tables still match the Identity mapping used for sign-in.
 - Use one `ApplicationUser` type for users, with the 8 K2 columns mapped.
 
@@ -23,9 +23,12 @@ Files created or changed in this document:
 
 | File | Step | Change |
 |---|---|---|
-| `src/CgiEnterprise.Infrastructure/Data/Scaffolded/*.cs` | 6.3 | Created by the scaffold command (entity classes for K2 tables) |
-| `src/CgiEnterprise.Infrastructure/Data/Identity/ApplicationUser.cs` | 6.5 | Created (`ApplicationUser : IdentityUser` with 8 K2 columns) |
-| `src/CgiEnterprise.Infrastructure/Data/AppDbContext.cs` | 6.5 | Changed (uses `ApplicationUser`) |
+| `src/CgiEnterprise.Infrastructure/Data/Entities/Dbo/*.cs` | 6.3 | Created by the scaffold command (entity classes, `dbo` schema) |
+| `src/CgiEnterprise.Infrastructure/Data/Entities/Cal/*.cs` | 6.4 | Created by the scaffold command (entity classes, `cal` schema) |
+| `src/CgiEnterprise.Infrastructure/Data/Entities/Rep/*.cs` | 6.5 | Created by the scaffold command (entity classes, `rep` schema) |
+| `src/CgiEnterprise.Infrastructure/Data/Contexts/K2DboContext.cs`, `K2CalContext.cs`, `K2RepContext.cs` | 6.3 to 6.5 | Created by the scaffold command (one context per schema) |
+| `src/CgiEnterprise.Infrastructure/Data/Identity/ApplicationUser.cs` | 6.7 | Created (`ApplicationUser : IdentityUser` with 8 K2 columns) |
+| `src/CgiEnterprise.Infrastructure/Data/AppDbContext.cs` | 6.7 | Changed (uses `ApplicationUser`) |
 | `src/CgiEnterprise.Infrastructure/CgiEnterprise.Infrastructure.csproj` | 6.2 | Changed (EF Core design package added) |
 | `src/docs/README.md` | this change | Changed (index row 06 status and link) |
 | `src/docs/setup/05-Foundation-Validation.md` | this change | Changed (next-document link) |
@@ -39,7 +42,9 @@ Not changed: the `AspNetUsers`, `AspNetRoles`, and `AspNetUserRoles` tables in `
 | Choice | Reason | Familiar .NET equivalent |
 |---|---|---|
 | Scaffold from the database, not from code-first | `k2cosd` is shared and already exists. Code-first migrations would try to create or change tables. | `Scaffold-DbContext` in Package Manager Console |
-| Scaffold only the non-Identity K2 tables into the project | Those tables have no existing C# types. Scaffolding them gives the app typed access. | Database-first entity generation |
+| Scaffold each schema separately (`dbo`, `cal`, `rep`) | Each schema gets its own folder, so the folder tells a developer which schema a class comes from. `--schema` limits each run to one schema. | Separate `Scaffold-DbContext` runs per schema |
+| One context per schema (`K2DboContext`, `K2CalContext`, `K2RepContext`) | Each scaffold run writes its own context file. Separate names stop one run from overwriting another. | One `DbContext` per database area |
+| Entity folders named `Entities/Dbo`, `Entities/Cal`, `Entities/Rep` | "Entities" is the EF term for these classes. Naming the folder after the schema matches the database. | Entity folders in a Clean Architecture project |
 | Keep the Identity types for `AspNet*` tables | Document 04 already maps those tables through `IdentityDbContext`. Replacing them would change sign-in. | Keeping the `IdentityUser` from ASP.NET Identity |
 | Scaffold `AspNet*` tables to a folder outside the repo | Used only to compare the generated shape with the Identity mapping. Nothing from this output is committed. | A throwaway diff of generated code |
 | `--no-onconfiguring` on scaffold | The connection string stays in `appsettings.Development.local.json`, not in code. | Passing the connection string through configuration |
@@ -51,6 +56,7 @@ Not changed: the `AspNetUsers`, `AspNetRoles`, and `AspNetUserRoles` tables in `
 
 - **Scaffolding:** EF Core reads the database schema and writes C# entity classes and a `DbContext`. It is a one-time (or repeatable) generator, not a runtime feature.
 - **Entity class:** a plain C# class that represents one row. EF Core maps its properties to columns.
+- **Schema:** a named group of tables inside one SQL Server database (`dbo`, `cal`, `rep`). Table names only need to be unique within a schema.
 - **Identity mapping:** the classes and column names that ASP.NET Identity expects. Document 04 covers it.
 - **Extra columns:** columns in a table that the C# type does not map. EF Core ignores them on read. They must be nullable, or inserts from the app fail.
 - **Design package:** `Microsoft.EntityFrameworkCore.Design` supplies the `dotnet ef` tool's runtime support. It is needed only at design time.
@@ -124,17 +130,17 @@ Confirm the reference has `PrivateAssets` set to `all`. If it does not, stop and
 
 ---
 
-### Step 6.3: Scaffold the non-Identity K2 tables
+### Step 6.3: Scaffold the `dbo` schema
 
-**What this step does:** generates entity classes for the K2 tables that are not part of Identity.
+**What this step does:** generates entity classes and `K2DboContext` for the K2 tables in the `dbo` schema.
 
-**Files changed:** new folder `src/CgiEnterprise.Infrastructure/Data/Scaffolded/` (created by the command). No existing file is overwritten, because the folder is new.
+**Files changed:** new folders `src/CgiEnterprise.Infrastructure/Data/Entities/Dbo/` and `src/CgiEnterprise.Infrastructure/Data/Contexts/` (created by the command). Nothing existing is overwritten.
 
-**Why:** These tables are the core of the data model. Typed entity classes let features use them without writing SQL.
+**Why:** `dbo` is the default schema and holds most K2 business tables. Typed entity classes let features use them without writing SQL.
 
-**Owner input needed first:** the list of table names to scaffold. See Owner Decision 1. Replace `<TABLE_1>` and `<TABLE_2>` below with the names. Do not include the `AspNet*` tables here.
+**Table list:** 54 K2 tables. The seven `AspNet*` tables and `__EFMigrationsHistory` are excluded. `AspNet*` belongs to Identity (document 04). Confirmed in `dbo` by the owner's query on 2026-11-29.
 
-**How:** from the repo root, with the database reachable. Replace `<CONNECTION_STRING>` with the value from `appsettings.Development.local.json`:
+**How:** the owner runs this from the repo root, with the database reachable. Replace `<CONNECTION_STRING>` with the value from `appsettings.Development.local.json`:
 
 ```bash
 dotnet ef dbcontext scaffold \
@@ -142,36 +148,128 @@ dotnet ef dbcontext scaffold \
   Microsoft.EntityFrameworkCore.SqlServer \
   --project src/CgiEnterprise.Infrastructure \
   --startup-project src/CgiEnterprise.Api \
-  --output-dir Data/Scaffolded \
-  --context K2Context \
-  --context-dir Data \
-  --namespace CgiEnterprise.Infrastructure.Data.Scaffolded \
+  --schema dbo \
+  --table activity --table application --table application_type \
+  --table attachments --table bug_attachment --table bug_report \
+  --table CAUT --table CAUT_reason --table ClaimCatalog \
+  --table comment --table comment_sync_queue --table comment_type \
+  --table comment_version --table customer --table department \
+  --table email_preference --table email_type --table FKModificationLog \
+  --table hold_reason --table inquiry_template --table leave \
+  --table leave_type --table member --table member_customer_xref \
+  --table member_department_xref --table member_timesheet_delegate_xref \
+  --table permission --table pool --table pool_application_xref \
+  --table pool_member_xref --table priority --table project_status \
+  --table PSA --table PSA_billing_action --table PSA_lock_override \
+  --table requirements_met_score --table resolution_contact_method \
+  --table security_role --table security_role_member_xref \
+  --table security_role_permission_xref --table setting \
+  --table swivel_change_detail --table swivel_updates --table tag \
+  --table task --table task_status --table task_type --table ticket \
+  --table ticket_status --table ticket_type --table TicketChangeHistory \
+  --table TicketHistoryChangeTypeLkp --table TicketHistoryEntityTypeLkp \
+  --table time \
+  --output-dir Data/Entities/Dbo \
+  --namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo \
+  --context K2DboContext \
+  --context-dir Data/Contexts \
+  --context-namespace CgiEnterprise.Infrastructure.Data.Contexts \
   --no-onconfiguring \
-  --use-database-names \
-  --table <TABLE_1> --table <TABLE_2>
+  --use-database-names
 ```
 
 Do not paste the password into a file or a commit.
 
 Notes:
 
-- `--no-onconfiguring` keeps the connection string out of the generated `K2Context`.
+- `--schema dbo` limits the run to one schema. Without `--table`, every table in the schema is scaffolded, including `AspNet*`. The command has no option to exclude tables, so the table list is the safe choice (Owner Decision 2).
+- `--no-onconfiguring` keeps the connection string out of the generated context.
 - `--use-database-names` keeps table and column names as they are in `k2cosd`.
-- `--context K2Context` is a separate context from `AppDbContext`. The two do not share a connection setup.
+- `K2DboContext` is separate from `AppDbContext`. The two do not share a connection setup.
 
-**Expected result:** a `Data/Scaffolded/` folder with one class per table and a `K2Context.cs`. `dotnet build` reports `0 Error(s)`.
+**Expected result:** `Data/Entities/Dbo/` has one class per listed table, and `Data/Contexts/K2DboContext.cs` exists. `dotnet build` reports `0 Error(s)`.
 
 **Result:** not yet verified.
 
 ---
 
-### Step 6.4: Scaffold the AspNet* tables to a comparison folder
+### Step 6.4: Scaffold the `cal` schema
+
+**What this step does:** generates entity classes and `K2CalContext` for the `cal` schema.
+
+**Files changed:** new folder `src/CgiEnterprise.Infrastructure/Data/Entities/Cal/` and new file `Data/Contexts/K2CalContext.cs` (created by the command).
+
+**Why:** Same reason as step 6.3. Each schema has its own folder so the folder name shows the schema.
+
+**Table list:** `calendar`, `holiday`, `month`, `week`.
+
+**How:** the owner runs this from the repo root. Replace `<CONNECTION_STRING>` as in step 6.3.
+
+```bash
+dotnet ef dbcontext scaffold \
+  "<CONNECTION_STRING>" \
+  Microsoft.EntityFrameworkCore.SqlServer \
+  --project src/CgiEnterprise.Infrastructure \
+  --startup-project src/CgiEnterprise.Api \
+  --schema cal \
+  --table calendar --table holiday --table month --table week \
+  --output-dir Data/Entities/Cal \
+  --namespace CgiEnterprise.Infrastructure.Data.Entities.Cal \
+  --context K2CalContext \
+  --context-dir Data/Contexts \
+  --context-namespace CgiEnterprise.Infrastructure.Data.Contexts \
+  --no-onconfiguring \
+  --use-database-names
+```
+
+**Expected result:** `Data/Entities/Cal/` has one class per listed table, and `Data/Contexts/K2CalContext.cs` exists. `dotnet build` reports `0 Error(s)`.
+
+**Result:** not yet verified.
+
+---
+
+### Step 6.5: Scaffold the `rep` schema
+
+**What this step does:** generates entity classes and `K2RepContext` for the `rep` schema.
+
+**Files changed:** new folder `src/CgiEnterprise.Infrastructure/Data/Entities/Rep/` and new file `Data/Contexts/K2RepContext.cs` (created by the command).
+
+**Why:** Same reason as step 6.3.
+
+**Table list:** `input_parm`, `output_parm`, `report`.
+
+**How:** the owner runs this from the repo root. Replace `<CONNECTION_STRING>` as in step 6.3.
+
+```bash
+dotnet ef dbcontext scaffold \
+  "<CONNECTION_STRING>" \
+  Microsoft.EntityFrameworkCore.SqlServer \
+  --project src/CgiEnterprise.Infrastructure \
+  --startup-project src/CgiEnterprise.Api \
+  --schema rep \
+  --table input_parm --table output_parm --table report \
+  --output-dir Data/Entities/Rep \
+  --namespace CgiEnterprise.Infrastructure.Data.Entities.Rep \
+  --context K2RepContext \
+  --context-dir Data/Contexts \
+  --context-namespace CgiEnterprise.Infrastructure.Data.Contexts \
+  --no-onconfiguring \
+  --use-database-names
+```
+
+**Expected result:** `Data/Entities/Rep/` has one class per listed table, and `Data/Contexts/K2RepContext.cs` exists. `dotnet build` reports `0 Error(s)`.
+
+**Result:** not yet verified.
+
+---
+
+### Step 6.6: Scaffold the AspNet* tables to a comparison folder
 
 **What this step does:** generates the `AspNet*` entity classes into a folder outside the repo, so the shape can be compared with the Identity mapping.
 
 **Files changed:** none in the repo. Output goes to `/tmp/k2-aspnet-compare`, which is deleted in item 4 of the How.
 
-**Why:** Document 04 maps these tables through Identity. The generated classes show what the database actually has, so the owner can confirm the two agree. Nothing from this output is used by the app.
+**Why:** Document 04 maps these tables through Identity. The generated classes show what the database actually has, so the owner can confirm the two agree. Nothing from this output is used by the app. The Identity tables are assumed to be in `dbo`. Step 6.8 checks this.
 
 **How:**
 
@@ -183,15 +281,16 @@ Notes:
      Microsoft.EntityFrameworkCore.SqlServer \
      --project src/CgiEnterprise.Infrastructure \
      --startup-project src/CgiEnterprise.Api \
+     --schema dbo \
+     --table AspNetUsers --table AspNetRoles --table AspNetUserRoles \
      --output-dir /tmp/k2-aspnet-compare \
      --context AspNetCompareContext \
      --no-onconfiguring \
-     --use-database-names \
-     --table AspNetUsers --table AspNetRoles --table AspNetUserRoles
+     --use-database-names
    ```
 
 2. Open `/tmp/k2-aspnet-compare/AspNetUsers.cs` and compare its properties with the expected column table in document 04, step 4.7, item 2. Names and types must match.
-3. Confirm the nullable K2 columns (`FirstName`, `LastName`, `ActiveInd`, `EnterpriseId`, `MemberPsaNumber`, `MemberTaxLocation`, `PsaSyncEnabledInd`, `ShortName`) appear in the generated class. They are used in step 6.5.
+3. Confirm the nullable K2 columns (`FirstName`, `LastName`, `ActiveInd`, `EnterpriseId`, `MemberPsaNumber`, `MemberTaxLocation`, `PsaSyncEnabledInd`, `ShortName`) appear in the generated class. They are used in step 6.7.
 4. Delete the folder when done:
 
    ```bash
@@ -204,7 +303,7 @@ Notes:
 
 ---
 
-### Step 6.5: Map ApplicationUser with the 8 K2 columns
+### Step 6.7: Map ApplicationUser with the 8 K2 columns
 
 **What this step does:** creates `ApplicationUser` as `IdentityUser` plus the 8 K2 columns, and tells `AppDbContext` to use it.
 
@@ -237,32 +336,33 @@ Notes:
 
 ---
 
-### Step 6.6: Confirm the data model against the database
+### Step 6.8: Confirm the data model against the database
 
-**What this step does:** checks that the mapped columns exist in `k2cosd` with the expected types.
+**What this step does:** checks that the mapped columns exist in `k2cosd` with the expected types, in the right schema.
 
 **Files changed:** none.
 
-**Why:** Scaffolding and mapping both read the database. A column renamed in the database would break the mapping only at query time, so this check runs first.
+**Why:** Scaffolding and mapping both read the database. A column renamed in the database would break the mapping only at query time, so this check runs first. It also confirms the `AspNet*` tables are in `dbo`, as step 6.6 assumes.
 
 **How:** in DataGrip, run:
 
 ```sql
-SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, IS_NULLABLE
+SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, IS_NULLABLE
 FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_NAME IN ('AspNetUsers', <TABLE_1>, <TABLE_2>)
-ORDER BY TABLE_NAME, ORDINAL_POSITION;
+WHERE (TABLE_SCHEMA = 'dbo' AND TABLE_NAME IN ('AspNetUsers', 'AspNetRoles', 'AspNetUserRoles'))
+   OR TABLE_SCHEMA IN ('cal', 'rep')
+ORDER BY TABLE_SCHEMA, TABLE_NAME, ORDINAL_POSITION;
 ```
 
-Compare the output with the scaffolded classes from steps 6.3 and 6.4. The K2 columns must all be nullable (`IS_NULLABLE = 'YES'`).
+Compare the output with the scaffolded classes from steps 6.3 to 6.6. The K2 columns in `AspNetUsers` must all be nullable (`IS_NULLABLE = 'YES'`). If the query returns columns from `cal` or `rep` tables that are not in the scaffold lists, tell the owner. They may be missing from the scaffold.
 
-**Expected result:** every scaffolded property has a matching column with the same type. Any mismatch is reported to the owner before the mapping is used.
+**Expected result:** every scaffolded property has a matching column with the same type, in the matching schema. Any mismatch is reported to the owner before the mapping is used.
 
 **Result:** not yet verified.
 
 ---
 
-### Step 6.7: Run the existing tests
+### Step 6.9: Run the existing tests
 
 **What this step does:** runs the unit and integration tests after the changes.
 
@@ -289,36 +389,38 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 |---|---|---|---|
 | EF tool installed | `dotnet ef --version` starts with `11.` | 6.1 | Pending |
 | Design package added | `dotnet build` reports `0 Error(s)` | 6.2 | Pending |
-| K2 tables scaffolded | `Data/Scaffolded/` exists, build passes | 6.3 | Pending |
-| Identity columns match | `AspNetUsers.cs` in the compare folder matches document 04 | 6.4 | Pending |
-| ApplicationUser mapped | Login returns `200`; K2 columns readable | 6.5 | Pending |
-| Database matches the model | SQL in step 6.6 matches the classes | 6.6 | Pending |
-| Tests still pass | Commands in step 6.7 | 6.7 | Pending |
+| K2 tables scaffolded | `Data/Entities/Dbo`, `Cal`, `Rep` exist; build passes | 6.3 to 6.5 | Pending |
+| Identity columns match | `AspNetUsers.cs` in the compare folder matches document 04 | 6.6 | Pending |
+| ApplicationUser mapped | Login returns `200`; K2 columns readable | 6.7 | Pending |
+| Database matches the model | SQL in step 6.8 matches the classes | 6.8 | Pending |
+| Tests still pass | Commands in step 6.9 | 6.9 | Pending |
 
 ## 7. Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `dotnet ef` not found | Tool not installed | Run step 6.1 |
-| `Unable to create an object of type 'K2Context'` | Design-time startup cannot read the connection string | Check the `--startup-project` path and that `appsettings.Development.local.json` exists |
-| Scaffold writes classes into the wrong folder | `--output-dir` or `--project` path is wrong | Run from the repo root and check the paths in step 6.3 |
-| `Invalid column name` at runtime after step 6.5 | The mapped column does not exist in `k2cosd` | Stop. Run step 6.6 and tell the owner. Do not change the database |
-| Login returns `500` after step 6.5 | Document 04 code still uses `IdentityUser` | Complete Owner Decision 3 and the dependent change |
-| Scaffold overwrites a file | `--force` was used, or the output folder already had files | Delete the generated folder, then re-run. Check `git status` first |
+| `Unable to create an object of type 'K2DboContext'` (or `K2CalContext`, `K2RepContext`) | Design-time startup cannot read the connection string | Check the `--startup-project` path and that `appsettings.Development.local.json` exists |
+| Scaffold writes classes into the wrong folder | `--output-dir` or `--project` path is wrong | Run from the repo root and check the paths in steps 6.3 to 6.5 |
+| A table is missing from a schema folder | The table was not in that schema's `--table` list | Add it to the list and re-run only that schema, with `--force`, after checking `git status` |
+| `Invalid column name` at runtime after step 6.7 | The mapped column does not exist in `k2cosd` | Stop. Run step 6.8 and tell the owner. Do not change the database |
+| Login returns `500` after step 6.7 | Document 04 code still uses `IdentityUser` | Complete Owner Decision 3 and the dependent change |
+| Scaffold overwrites a file | `--force` was used, or the output folder already had files | Re-run only the affected schema. Check `git status` first |
 
 ## 8. Owner Decisions
 
 | # | Decision | Options | Step | Status |
 |---|---|---|---|---|
-| 1 | Which tables are K2 business tables | Owner lists the table names | 6.3 | Open |
-| 2 | Scaffold scope for K2 tables | Scaffold all listed tables now (recommended) / Scaffold one table first, then the rest | 6.3 | Open |
-| 3 | When Document 04 code switches to `ApplicationUser` | In this document (with 6.5) / In a separate change after 6.5 is verified | 6.5 | Open |
-| 4 | Commit the scaffolded entity classes | Commit them (generated code in repo) / Keep them uncommitted and regenerate on each machine | 6.3 | Open |
-| 5 | Where the `K2Context` connection string comes from at runtime | `AppDbContext` connection (recommended) / A separate configuration key | 6.3 | Open |
+| 1 | Table names for each schema (`dbo`, `cal`, `rep`) | Resolved: `dbo` 54, `cal` 4, `rep` 3 (listed in steps 6.3 to 6.5). `AspNet*` excluded from `dbo` | 6.3 to 6.5 | Resolved |
+| 2 | Scope per schema | Resolved: explicit table list per schema, owner-approved | 6.3 to 6.5 | Resolved |
+| 3 | When Document 04 code switches to `ApplicationUser` | In this document (with 6.7) / In a separate change after 6.7 is verified | 6.7 | Open |
+| 4 | Commit the scaffolded entity classes and contexts | Commit them (generated code in repo) / Keep them uncommitted and regenerate on each machine | 6.3 to 6.5 | Open |
+| 5 | Where the per-schema contexts' connection string comes from at runtime | `AppDbContext` connection (recommended) / A separate configuration key per schema | 6.3 to 6.5 | Open |
+| 6 | Context per schema or one shared context | One context per schema (recommended, regenerate one schema at a time) / One context for all three schemas (one scaffold run with all three `--schema` values) | 6.3 to 6.5 | Open |
 
 ## 9. Source Control
 
-**Files to commit:** the `dotnet-ef` reference change (if any), the `Infrastructure.csproj` change, the scaffolded folder (if Owner Decision 4 says commit), the `ApplicationUser.cs` file, the `AppDbContext.cs` change, and the two docs (`README.md` and `05-Foundation-Validation.md` links) together with this document.
+**Files to commit:** the `dotnet-ef` reference change (if any), the `Infrastructure.csproj` change, the entity folders and contexts (if Owner Decision 4 says commit), the `ApplicationUser.cs` file, the `AppDbContext.cs` change, and the two docs (`README.md` and `05-Foundation-Validation.md` links) together with this document.
 
 **Do not commit:** `appsettings.Development.local.json`, anything under `/tmp`, `bin/`, or `obj/`, and any file containing the connection string or password.
 
@@ -328,8 +430,10 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 
 - [ ] Step 6.1: `dotnet ef --version` starts with `11.`
 - [ ] Step 6.2: `Microsoft.EntityFrameworkCore.Design` added with `PrivateAssets`; build passes
-- [ ] Step 6.3: K2 tables scaffolded into `Data/Scaffolded/`; build passes
-- [ ] Step 6.4: `AspNet*` shape compared with document 04; compare folder deleted
-- [ ] Step 6.5: `ApplicationUser` with 8 K2 columns mapped; `AppDbContext` updated
-- [ ] Step 6.6: Database columns match the model
-- [ ] Step 6.7: Unit and integration tests pass
+- [ ] Step 6.3: `dbo` tables scaffolded into `Data/Entities/Dbo/` with `K2DboContext`; build passes
+- [ ] Step 6.4: `cal` tables scaffolded into `Data/Entities/Cal/` with `K2CalContext`; build passes
+- [ ] Step 6.5: `rep` tables scaffolded into `Data/Entities/Rep/` with `K2RepContext`; build passes
+- [ ] Step 6.6: `AspNet*` shape compared with document 04; compare folder deleted
+- [ ] Step 6.7: `ApplicationUser` with 8 K2 columns mapped; `AppDbContext` updated
+- [ ] Step 6.8: Database columns match the model, in the right schema
+- [ ] Step 6.9: Unit and integration tests pass
