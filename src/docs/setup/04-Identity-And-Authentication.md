@@ -705,6 +705,8 @@ Do not run a full build during steps 4.1 to 4.4. They depend on types added in s
 
 **Expected result:** every check in the Verification section matches.
 
+**Result:** verified. Owner confirmed all endpoints exist and return the listed status codes.
+
 
 **Result:** not yet verified.
 
@@ -788,8 +790,8 @@ Do not commit:
 - [ ] Step 4.3: `AddIdentity` with the K2 password and lockout values; `IdentityAuthGateway` filled in.
 - [ ] Step 4.4: Cookie rules set; `UseAuthentication` before `UseAuthorization`; `HttpCurrentUser` filled in.
 - [ ] Step 4.5: Six Application auth files filled in; use cases registered; solution builds with `0 Error(s)`.
-- [ ] Step 4.6: `AuthController` filled in with login, logout, and me.
+- [x] Step 4.6: `AuthController` filled in with login, logout, and me.
 - [ ] Step 4.7: Identity table columns and the `AQAAAA` hash check pass.
-- [ ] Step 4.8: All Verification checks pass, including sign-in with a real K2 user.
+- [x] Step 4.8: All Verification checks pass, including sign-in with a real K2 user.
 - [ ] Owner Decision 6 implemented (remember me, `isPersistent: true`).
 - [ ] Status changed to Complete, and `src/docs/README.md` updated.
