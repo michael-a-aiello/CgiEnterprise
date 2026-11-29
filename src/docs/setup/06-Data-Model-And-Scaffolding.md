@@ -107,22 +107,22 @@ dotnet tool update --global dotnet-ef --version 11.0.0
 
 ---
 
-### Step 6.2: Add the EF Core design package to Infrastructure
+### Step 6.2: Add the EF Core design package to Infrastructure and the startup project
 
-**What this step does:** adds `Microsoft.EntityFrameworkCore.Design` to the Infrastructure project.
+**What this step does:** adds `Microsoft.EntityFrameworkCore.Design` to the Infrastructure project and to the startup project (`CgiEnterprise.Api`).
 
-**Files changed:** `src/CgiEnterprise.Infrastructure/CgiEnterprise.Infrastructure.csproj` (package reference added).
+**Files changed:** `src/CgiEnterprise.Infrastructure/CgiEnterprise.Infrastructure.csproj` and `src/CgiEnterprise.Api/CgiEnterprise.Api.csproj` (package references added).
 
-**Why:** The `dotnet ef` tool loads the project and needs the design-time services. The runtime API does not need this package, so it is marked `PrivateAssets`.
+**Why:** The `dotnet ef` tool loads the startup project and requires the design package in it. The error `Your startup project 'CgiEnterprise.Api' doesn't reference Microsoft.EntityFrameworkCore.Design` appears when it is missing. Infrastructure needs the package too, because the scaffolded contexts live there.
 
-**How:**
+**How:** from the repo root:
 
 ```bash
-cd src/CgiEnterprise.Infrastructure
-dotnet add package Microsoft.EntityFrameworkCore.Design --version 11.0.0
+dotnet add src/CgiEnterprise.Infrastructure package Microsoft.EntityFrameworkCore.Design --version 11.0.0
+dotnet add src/CgiEnterprise.Api package Microsoft.EntityFrameworkCore.Design --version 11.0.0
 ```
 
-Confirm the reference has `PrivateAssets` set to `all`. If it does not, stop and tell the owner.
+Confirm the Infrastructure reference has `PrivateAssets` set to `all`. If it does not, stop and tell the owner.
 
 **Expected result:** `dotnet build` from the repo root reports `0 Error(s)`.
 
