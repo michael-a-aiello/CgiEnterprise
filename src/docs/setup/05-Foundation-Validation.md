@@ -1,6 +1,6 @@
 # 05 - Foundation Validation
 
-**Navigation:** [Documentation Index](../README.md) | [Documentation Standard](../Documentation-Standard.md) | [Master Handoff](../CgiEnterprise_Master_Handoff_For_Claude.md) | Previous: [04-Identity-And-Authentication](04-Identity-And-Authentication.md) | Next: [06-Data-Model-And-Scaffolding](06-Data-Model-And-Scaffolding.md) (planned)
+**Navigation:** [Documentation Index](../README.md) | [Documentation Standard](../Documentation-Standard.md) | [Master Handoff](../CgiEnterprise_Master_Handoff_For_Claude.md) | Previous: [04-Identity-And-Authentication](04-Identity-And-Authentication.md) | Next: [06-Data-Model-And-Scaffolding](06-Data-Model-And-Scaffolding.md)
 
 | Field | Value |
 |---|---|

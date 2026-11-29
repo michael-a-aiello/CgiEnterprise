@@ -15,7 +15,7 @@ This is the starting point for all project documentation. Each entry links only 
 | 03 | [Backend Foundation](setup/03-Backend-Foundation.md) | Complete |
 | 04 | [Identity And Authentication](setup/04-Identity-And-Authentication.md) | Complete |
 | 05 | Foundation Validation | Code implemented, awaiting owner walkthrough |
-| 06 | Data Model And Scaffolding | Planned |
+| 06 | [Data Model And Scaffolding](setup/06-Data-Model-And-Scaffolding.md) | Draft, awaiting owner walkthrough |
 
 ## Later
 
