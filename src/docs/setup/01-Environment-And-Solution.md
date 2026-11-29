@@ -7,7 +7,7 @@
 | Document | 01-Environment-And-Solution |
 | Scope | Developer machine, .NET 11 SDK pin, shared build settings, Clean Architecture solution, project references, build and test validation, Rider, Git ignore rules |
 | Out of scope | React/Vite/Tailwind (02), backend packages, Serilog, Swagger, EF Core, health check (03), authentication (04), end-to-end validation (05) |
-| Status | Draft, awaiting owner walkthrough |
+| Status | Complete |
 
 ---
 
