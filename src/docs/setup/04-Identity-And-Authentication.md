@@ -757,7 +757,7 @@ Do not run a full build during steps 4.1 to 4.4. They depend on types added in s
 | 5 | Cookie lifetime | 12 hours sliding (legacy K2), or other | Approved: 12 hours, sliding. Step 4.4 |
 | 6 | Sign-in persistence | Browser-session cookie (ends when the browser closes), or "remember me" | Approved: remember me (`isPersistent: true`), limited by the 12-hour sliding lifetime. Step 4.3 |
 | 7 | Where the current-user reader lives | Api (HTTP layer), or Infrastructure | Approved: Api, because it reads `HttpContext`. Step 4.4 |
-| 8 | Mapping K2-added `AspNetUsers` columns | Map now, or later with their own document | Open: not mapped in document 04. Step 4.7, item 2 |
+| 8 | Mapping K2-added `AspNetUsers` columns | Map now, or later with their own document | Approved: `ApplicationUser : IdentityUser` with the 8 K2 columns, mapped once and used by Auth and the rest of the app. Not mapped in document 04. Planned for a later document. Non-Identity K2 tables are scaffolded from the database in that document. Step 4.7, item 2 |
 
 ---
 
