@@ -1,12 +1,14 @@
 using CgiEnterprise.Application.Auth;
-using CgiEnterprise.Application.Health;
-using CgiEnterprise.Infrastructure.Auth;
+using CgiEnterprise.Infrastructure.Data.Identity;
 using CgiEnterprise.Infrastructure.Health;
 using CgiEnterprise.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using CgiEnterprise.Application.Health;
+using CgiEnterprise.Infrastructure.Auth;
 
 namespace CgiEnterprise.Infrastructure;
 
@@ -19,7 +21,7 @@ public static class DependencyInjection
 
         services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
 
-        services.AddIdentity<IdentityUser, IdentityRole>(options =>
+        services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
             {
                 options.Password.RequireDigit = true;
                 options.Password.RequireLowercase = true;
@@ -34,8 +36,15 @@ public static class DependencyInjection
 
                 options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
                 options.User.RequireUniqueEmail = false;
-            })
-            .AddEntityFrameworkStores<AppDbContext>();
+            });
+
+        // The Identity context uses the custom claim, role, and token types from Data/Identity.
+        // The default AddEntityFrameworkStores would bind the stock IdentityUserClaim and related types, so the stores are registered explicitly.
+        services.AddScoped<IUserStore<ApplicationUser>, UserStore<
+            ApplicationUser, ApplicationRole, AppDbContext, string,
+            ApplicationUserClaim, ApplicationUserRole, ApplicationUserLogin, ApplicationUserToken, ApplicationRoleClaim>>();
+        services.AddScoped<IRoleStore<ApplicationRole>, RoleStore<
+            ApplicationRole, AppDbContext, string, ApplicationUserRole, ApplicationRoleClaim>>();
 
         services.AddScoped<IDatabaseHealthChecker, DatabaseHealthChecker>();
         services.AddScoped<IAuthGateway, IdentityAuthGateway>();

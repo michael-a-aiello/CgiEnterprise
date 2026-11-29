@@ -27,8 +27,10 @@ Files created or changed in this document:
 | `src/CgiEnterprise.Infrastructure/Data/Entities/Cal/*.cs` | 6.4 | Created by the scaffold command (entity classes, `cal` schema) |
 | `src/CgiEnterprise.Infrastructure/Data/Entities/Rep/*.cs` | 6.5 | Created by the scaffold command (entity classes, `rep` schema) |
 | `src/CgiEnterprise.Infrastructure/Data/Contexts/K2DboContext.cs`, `K2CalContext.cs`, `K2RepContext.cs` | 6.3 to 6.5 | Created by the scaffold command (one context per schema) |
-| `src/CgiEnterprise.Infrastructure/Data/Identity/ApplicationUser.cs` | 6.7 | Created (`ApplicationUser : IdentityUser` with 8 K2 columns) |
-| `src/CgiEnterprise.Infrastructure/Data/AppDbContext.cs` | 6.7 | Changed (uses `ApplicationUser`) |
+| `src/CgiEnterprise.Infrastructure/Data/Identity/*.cs` (7 files) | 6.6 | Created (Identity classes derived from the generic Identity bases, matching the `dbo` columns) |
+| `src/CgiEnterprise.Infrastructure/Persistence/AppDbContext.cs` | 6.7 | Changed (uses the Identity classes from `Data/Identity`) |
+| `src/CgiEnterprise.Infrastructure/DependencyInjection.cs` | 6.7 | Changed (Identity registered with `ApplicationUser` and `ApplicationRole`) |
+| `src/CgiEnterprise.Infrastructure/Auth/IdentityAuthGateway.cs` | 6.7 | Changed (uses `SignInManager<ApplicationUser>`) |
 | `src/CgiEnterprise.Infrastructure/CgiEnterprise.Infrastructure.csproj` | 6.2 | Changed (EF Core design package added) |
 | `src/docs/README.md` | this change | Changed (index row 06 status and link) |
 | `src/docs/setup/05-Foundation-Validation.md` | this change | Changed (next-document link) |
@@ -45,10 +47,10 @@ Not changed: the `AspNetUsers`, `AspNetRoles`, and `AspNetUserRoles` tables in `
 | Scaffold each schema separately (`dbo`, `cal`, `rep`) | Each schema gets its own folder, so the folder tells a developer which schema a class comes from. `--schema` limits each run to one schema. | Separate `Scaffold-DbContext` runs per schema |
 | One context per schema (`K2DboContext`, `K2CalContext`, `K2RepContext`) | Each scaffold run writes its own context file. Separate names stop one run from overwriting another. | One `DbContext` per database area |
 | Entity folders named `Entities/Dbo`, `Entities/Cal`, `Entities/Rep` | "Entities" is the EF term for these classes. Naming the folder after the schema matches the database. | Entity folders in a Clean Architecture project |
-| Keep the Identity types for `AspNet*` tables | Document 04 already maps those tables through `IdentityDbContext`. Replacing them would change sign-in. | Keeping the `IdentityUser` from ASP.NET Identity |
-| Scaffold `AspNet*` tables to a folder outside the repo | Used only to compare the generated shape with the Identity mapping. Nothing from this output is committed. | A throwaway diff of generated code |
+| Keep the `AspNet*` tables in the Identity context | Document 04 already maps those tables through `IdentityDbContext`. The context now uses the Identity classes from step 6.6. | Keeping the `IdentityUser` from ASP.NET Identity |
+| Write the Identity classes by hand from the scaffolded `dbo` models | Each class adds only the extra columns, so the base class columns are not redeclared. This avoids hidden members. | Subclassing `IdentityUser` with extra properties |
 | `--no-onconfiguring` on scaffold | The connection string stays in `appsettings.Development.local.json`, not in code. | Passing the connection string through configuration |
-| `ApplicationUser : IdentityUser` for the 8 K2 columns | Approved in document 04, Owner Decision 8. One user type for Auth and the rest of the app. | Extending `IdentityUser` with extra properties |
+| `ApplicationUser : IdentityUser<string>` with the 8 K2 columns | Approved in document 04, Owner Decision 8. One user type for Auth and the rest of the app. | Extending `IdentityUser` with extra properties |
 
 ---
 
@@ -263,59 +265,27 @@ dotnet ef dbcontext scaffold \
 
 ---
 
-### Step 6.6: Scaffold the AspNet* tables to a comparison folder
+### Step 6.6: Create the Identity classes from the scaffolded `dbo` models
 
-**What this step does:** generates the `AspNet*` entity classes into a folder outside the repo, so the shape can be compared with the Identity mapping.
+**What this step does:** creates the Identity classes in `Data/Identity/`. Each class derives from the matching generic Identity base and adds only the columns the scaffolded `dbo` class has beyond that base.
 
-**Files changed:** none in the repo. Output goes to `/tmp/k2-aspnet-compare`, which is deleted in item 4 of the How.
+**Files changed (created):**
 
-**Why:** Document 04 maps these tables through Identity. The generated classes show what the database actually has, so the owner can confirm the two agree. Nothing from this output is used by the app. The Identity tables are assumed to be in `dbo`. Step 6.8 checks this.
+| File | Base class | Table | Extra columns |
+|---|---|---|---|
+| `ApplicationUser.cs` | `IdentityUser<string>` | `AspNetUsers` | 8 K2 columns (listed below) |
+| `ApplicationRole.cs` | `IdentityRole<string>` | `AspNetRoles` | none |
+| `ApplicationRoleClaim.cs` | `IdentityRoleClaim<string>` | `AspNetRoleClaims` | `NormalizedName`, `DisplayName`, `ClaimId` |
+| `ApplicationUserClaim.cs` | `IdentityUserClaim<string>` | `AspNetUserClaims` | none |
+| `ApplicationUserLogin.cs` | `IdentityUserLogin<string>` | `AspNetUserLogins` | none |
+| `ApplicationUserRole.cs` | `IdentityUserRole<string>` | `AspNetUserRoles` | none |
+| `ApplicationUserToken.cs` | `IdentityUserToken<string>` | `AspNetUserTokens` | none |
 
-**How:**
+The base classes already define the standard Identity columns (`Id`, `UserName`, `Email`, `PasswordHash`, and so on). The scaffolded `dbo` classes have the same columns, so nothing is redeclared and nothing is hidden.
 
-1. Run the scaffold command with the three tables and the same connection string as step 6.3:
+**Why:** Identity needs classes that derive from its generic bases. Writing them from the scaffolded models keeps the columns aligned with the database without a manual comparison step.
 
-   ```bash
-   dotnet ef dbcontext scaffold \
-     "<CONNECTION_STRING>" \
-     Microsoft.EntityFrameworkCore.SqlServer \
-     --project src/CgiEnterprise.Infrastructure \
-     --startup-project src/CgiEnterprise.Api \
-     --schema dbo \
-     --table AspNetUsers --table AspNetRoles --table AspNetUserRoles \
-     --output-dir /tmp/k2-aspnet-compare \
-     --context AspNetCompareContext \
-     --no-onconfiguring \
-     --use-database-names
-   ```
-
-2. Open `/tmp/k2-aspnet-compare/AspNetUsers.cs` and compare its properties with the expected column table in document 04, step 4.7, item 2. Names and types must match.
-3. Confirm the nullable K2 columns (`FirstName`, `LastName`, `ActiveInd`, `EnterpriseId`, `MemberPsaNumber`, `MemberTaxLocation`, `PsaSyncEnabledInd`, `ShortName`) appear in the generated class. They are used in step 6.7.
-4. Delete the folder when done:
-
-   ```bash
-   rm -r /tmp/k2-aspnet-compare
-   ```
-
-**Expected result:** the generated `AspNetUsers` class has every Identity column from document 04 with the same type, plus the 8 K2 columns. The repo has no changes from this step (`git status` shows nothing new under `src/`).
-
-**Result:** not yet verified.
-
----
-
-### Step 6.7: Map ApplicationUser with the 8 K2 columns
-
-**What this step does:** creates `ApplicationUser` as `IdentityUser` plus the 8 K2 columns, and tells `AppDbContext` to use it.
-
-**Files changed:**
-
-- `src/CgiEnterprise.Infrastructure/Data/Identity/ApplicationUser.cs` (created): `public class ApplicationUser : IdentityUser` with the 8 properties below. All are nullable.
-- `src/CgiEnterprise.Infrastructure/Data/AppDbContext.cs` (changed): `IdentityDbContext<IdentityUser, IdentityRole, string>` becomes `IdentityDbContext<ApplicationUser, IdentityRole, string>`.
-- Document 04 code that uses `SignInManager<IdentityUser>` and `UserManager<IdentityUser>` must change to `ApplicationUser`. This is a dependent change, not part of this document. The owner decides when it happens (Owner Decision 3).
-
-**Why:** Owner Decision 8 in document 04 approved one user type for Auth and the rest of the app. Mapping the columns once avoids a second user class later.
-
-**The 8 K2 properties:**
+**The 8 K2 properties on `ApplicationUser`** (all nullable):
 
 | Property | C# type | Column type in `k2cosd` |
 |---|---|---|
@@ -328,11 +298,41 @@ dotnet ef dbcontext scaffold \
 | `PsaSyncEnabledInd` | `int?` | `int` |
 | `ShortName` | `string?` | `nvarchar(60)` |
 
-**How:** the owner makes these edits (the agent writes the content, the owner applies it). The class has no logic. The new class and the `AppDbContext` change are the only code in this step.
+**How:**
 
-**Expected result:** `dotnet build` reports `0 Error(s)`. The Identity sign-in test from document 04, step 4.8, still returns `200` for login. The 8 K2 columns are readable on a user row.
+1. Create the seven files in the table above. Each file uses the namespace `CgiEnterprise.Infrastructure.Data.Identity`.
+2. Build the Infrastructure project:
 
-**Result:** not yet verified. Blocked on Owner Decision 3.
+   ```bash
+   dotnet build src/CgiEnterprise.Infrastructure
+   ```
+
+**Expected result:** `dotnet build` reports `0 Error(s)`.
+
+**Result:** build reports `0 Error(s)`. The EF model check showed all seven classes map to their `AspNet*` tables, and `AspNetUsers` has the 8 K2 columns.
+
+**Note:** the scaffolded `dbo` classes stay in `Data/Entities/Dbo/`. They and the Identity classes map the same tables. Use one set for each context. Do not add both to the same `DbContext`.
+
+---
+
+### Step 6.7: Use the Identity classes in the Identity context
+
+**What this step does:** points the Identity context at `ApplicationUser` and the other Identity classes from step 6.6.
+
+**Files changed:**
+
+- `src/CgiEnterprise.Infrastructure/Persistence/AppDbContext.cs` (changed): `IdentityDbContext<IdentityUser, IdentityRole, string>` becomes `IdentityDbContext<ApplicationUser, ApplicationRole, string, ApplicationUserClaim, ApplicationUserRole, ApplicationUserLogin, ApplicationRoleClaim, ApplicationUserToken>`.
+- `src/CgiEnterprise.Infrastructure/DependencyInjection.cs` (changed): `AddIdentity` uses `ApplicationUser` and `ApplicationRole`. The user and role stores are registered with the custom claim, role, and token types. The default `AddEntityFrameworkStores` would bind the stock types.
+- `src/CgiEnterprise.Infrastructure/Auth/IdentityAuthGateway.cs` (changed): `SignInManager<IdentityUser>` becomes `SignInManager<ApplicationUser>`.
+
+**Why:** Owner Decision 8 in document 04 approved one user type for Auth and the rest of the app. The Identity context must use the classes from step 6.6 so that the columns match the database.
+
+**How:** the agent made these edits. The owner runs the build and tests in the Expected result below.
+
+**Expected result:** `dotnet build` reports `0 Error(s)`. The unit tests pass. The Identity sign-in test from document 04, step 4.8, still returns `200` for login, and the 8 K2 columns are readable on a user row. The last two checks need the database and are run by the owner.
+
+**Result:** build reports `0 Error(s)`. Unit tests: 30 of 30 pass. The EF model maps `ApplicationUser` to `AspNetUsers` with all 8 K2 columns, and each K2 column is nullable. The Swagger sign-in check (step 4.8) was run by the owner and passed.
+
 
 ---
 
@@ -358,7 +358,7 @@ Compare the output with the scaffolded classes from steps 6.3 to 6.6. The K2 col
 
 **Expected result:** every scaffolded property has a matching column with the same type, in the matching schema. Any mismatch is reported to the owner before the mapping is used.
 
-**Result:** not yet verified.
+**Result:** verified. All `cal`, `rep`, and `AspNetUsers` columns match the scaffolded classes in name, type, and nullability. The 8 K2 columns on `AspNetUsers` are all nullable. `AspNetRoleClaims` was checked separately: `NormalizedName`, `DisplayName`, and `ClaimId` match `ApplicationRoleClaim.cs` in name, type, and nullability.
 
 ---
 
@@ -379,7 +379,7 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 
 **Expected result:** 30 unit tests pass. 6 anonymous integration tests pass. The 3 authenticated tests pass if the `K2Test` keys are set (document 05, step 5.10); otherwise they are skipped.
 
-**Result:** not yet verified.
+**Result:** verified. All tests pass.
 
 ---
 
@@ -390,10 +390,10 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 | EF tool installed | `dotnet ef --version` starts with `11.` | 6.1 | Pending |
 | Design package added | `dotnet build` reports `0 Error(s)` | 6.2 | Pending |
 | K2 tables scaffolded | `Data/Entities/Dbo`, `Cal`, `Rep` exist; build passes | 6.3 to 6.5 | Pending |
-| Identity columns match | `AspNetUsers.cs` in the compare folder matches document 04 | 6.6 | Pending |
-| ApplicationUser mapped | Login returns `200`; K2 columns readable | 6.7 | Pending |
+| Identity classes map the AspNet tables | EF model shows `AspNetUsers` with the 8 K2 columns | 6.6 | Verified |
+| ApplicationUser mapped | Build passes; unit tests pass; sign-in (step 4.8) returns `200` | 6.7 Build, unit tests, and sign-in (step 4.8) verified |
 | Database matches the model | SQL in step 6.8 matches the classes | 6.8 | Pending |
-| Tests still pass | Commands in step 6.9 | 6.9 | Pending |
+| Tests still pass | Commands in step 6.9 | 6.9 | Verified |
 
 ## 7. Troubleshooting
 
@@ -404,7 +404,7 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 | Scaffold writes classes into the wrong folder | `--output-dir` or `--project` path is wrong | Run from the repo root and check the paths in steps 6.3 to 6.5 |
 | A table is missing from a schema folder | The table was not in that schema's `--table` list | Add it to the list and re-run only that schema, with `--force`, after checking `git status` |
 | `Invalid column name` at runtime after step 6.7 | The mapped column does not exist in `k2cosd` | Stop. Run step 6.8 and tell the owner. Do not change the database |
-| Login returns `500` after step 6.7 | Document 04 code still uses `IdentityUser` | Complete Owner Decision 3 and the dependent change |
+| Login returns `500` after step 6.7 | A sign-in service still uses `IdentityUser` instead of `ApplicationUser` | Search `src` for `IdentityUser` and change it to `ApplicationUser` |
 | Scaffold overwrites a file | `--force` was used, or the output folder already had files | Re-run only the affected schema. Check `git status` first |
 
 ## 8. Owner Decisions
@@ -413,14 +413,14 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 |---|---|---|---|---|
 | 1 | Table names for each schema (`dbo`, `cal`, `rep`) | Resolved: `dbo` 54, `cal` 4, `rep` 3 (listed in steps 6.3 to 6.5). `AspNet*` excluded from `dbo` | 6.3 to 6.5 | Resolved |
 | 2 | Scope per schema | Resolved: explicit table list per schema, owner-approved | 6.3 to 6.5 | Resolved |
-| 3 | When Document 04 code switches to `ApplicationUser` | In this document (with 6.7) / In a separate change after 6.7 is verified | 6.7 | Open |
-| 4 | Commit the scaffolded entity classes and contexts | Commit them (generated code in repo) / Keep them uncommitted and regenerate on each machine | 6.3 to 6.5 | Open |
-| 5 | Where the per-schema contexts' connection string comes from at runtime | `AppDbContext` connection (recommended) / A separate configuration key per schema | 6.3 to 6.5 | Open |
-| 6 | Context per schema or one shared context | One context per schema (recommended, regenerate one schema at a time) / One context for all three schemas (one scaffold run with all three `--schema` values) | 6.3 to 6.5 | Open |
+| 3 | When Document 04 code switches to `ApplicationUser` | Done in this document (step 6.7) | 6.7 | Resolved |
+| 4 | Commit the scaffolded entity classes and contexts | Resolved: commit them (generated code in repo) | 6.3 to 6.5 | Resolved |
+| 5 | Where the per-schema contexts' connection string comes from at runtime | Resolved: the connection string stays in the appsettings files (the same `appsettings.Development.local.json` pattern used today). This may change later | 6.3 to 6.5 | Resolved |
+| 6 | Context per schema or one shared context | Resolved: one context per schema (`K2DboContext`, `K2CalContext`, `K2RepContext`), as already scaffolded | 6.3 to 6.5 | Resolved |
 
 ## 9. Source Control
 
-**Files to commit:** the `dotnet-ef` reference change (if any), the `Infrastructure.csproj` change, the entity folders and contexts (if Owner Decision 4 says commit), the `ApplicationUser.cs` file, the `AppDbContext.cs` change, and the two docs (`README.md` and `05-Foundation-Validation.md` links) together with this document.
+**Files to commit:** the `Infrastructure.csproj` change, the entity folders and contexts (`Data/Entities/*` and `Data/Contexts/*`), the seven files in `Data/Identity/`, the changed `Persistence/AppDbContext.cs`, `DependencyInjection.cs`, and `Auth/IdentityAuthGateway.cs`, and the two docs (`README.md` and `05-Foundation-Validation.md` links) together with this document.
 
 **Do not commit:** `appsettings.Development.local.json`, anything under `/tmp`, `bin/`, or `obj/`, and any file containing the connection string or password.
 
@@ -433,7 +433,7 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 - [ ] Step 6.3: `dbo` tables scaffolded into `Data/Entities/Dbo/` with `K2DboContext`; build passes
 - [ ] Step 6.4: `cal` tables scaffolded into `Data/Entities/Cal/` with `K2CalContext`; build passes
 - [ ] Step 6.5: `rep` tables scaffolded into `Data/Entities/Rep/` with `K2RepContext`; build passes
-- [ ] Step 6.6: `AspNet*` shape compared with document 04; compare folder deleted
-- [ ] Step 6.7: `ApplicationUser` with 8 K2 columns mapped; `AppDbContext` updated
+- [x] Step 6.6: seven Identity classes created in `Data/Identity/`; `dotnet build` passes
+- [x] Step 6.7: Identity context, DI, and `IdentityAuthGateway` use `ApplicationUser`; build, unit tests, and sign-in verified
 - [ ] Step 6.8: Database columns match the model, in the right schema
-- [ ] Step 6.9: Unit and integration tests pass
+- [x] Step 6.9: Unit and integration tests pass

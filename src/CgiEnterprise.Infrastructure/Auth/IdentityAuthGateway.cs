@@ -1,9 +1,10 @@
 using CgiEnterprise.Application.Auth;
+using CgiEnterprise.Infrastructure.Data.Identity;
 using Microsoft.AspNetCore.Identity;
 
 namespace CgiEnterprise.Infrastructure.Auth;
 
-public sealed class IdentityAuthGateway(SignInManager<IdentityUser> signInManager) : IAuthGateway
+public sealed class IdentityAuthGateway(SignInManager<ApplicationUser> signInManager) : IAuthGateway
 {
     public async Task<CurrentUserResult?> PasswordSignInAsync(string userName, string password)
     {
@@ -15,7 +16,7 @@ public sealed class IdentityAuthGateway(SignInManager<IdentityUser> signInManage
             return null;
         }
 
-        IdentityUser user = await signInManager.UserManager.FindByNameAsync(userName)
+        ApplicationUser user = await signInManager.UserManager.FindByNameAsync(userName)
                             ?? throw new InvalidOperationException($"User '{userName}' disappeared after sign-in.");
 
         IList<string> roles = await signInManager.UserManager.GetRolesAsync(user);
