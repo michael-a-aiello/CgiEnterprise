@@ -19,7 +19,7 @@ When this document is complete, the API can:
 - Send the browser an HTTP-only cookie after a successful sign-in.
 - Read that cookie on later requests and return the signed-in user from `GET api/auth/me`, including roles.
 - Sign the user out with `POST api/auth/logout`.
-- Return `401 Unauthorized` (not a redirect) to any request without a valid cookie.
+- Return `401 Unauthorized` (not a redirect) to any `[Authorize]` request without a valid cookie.
 
 No existing data changes. No migration runs against `k2cosd`.
 
@@ -27,7 +27,7 @@ No existing data changes. No migration runs against `k2cosd`.
 
 | File | Step | Action |
 |---|---|---|
-| `src/CgiEnterprise.Infrastructure/CgiEnterprise.Infrastructure.csproj` | 4.1 | Changed (package added by `dotnet add`) |
+| `src/CgiEnterprise.Infrastructure/CgiEnterprise.Infrastructure.csproj` | 4.1 | Changed (ASP.NET Core framework reference added) |
 | `src/CgiEnterprise.Infrastructure/Persistence/AppDbContext.cs` | 4.2 | Changed (inherits `IdentityDbContext`) |
 | `src/CgiEnterprise.Infrastructure/DependencyInjection.cs` | 4.3 | Changed (Identity registered) |
 | `src/CgiEnterprise.Infrastructure/Auth/IdentityAuthGateway.cs` | 4.3 | Created |
@@ -80,7 +80,7 @@ Not changed: `HealthController.cs`, `DatabaseHealthChecker.cs`, `appsettings.Dev
 | Documents 01 to 03 complete | Status in [the index](../README.md) | Done |
 | Database reachable | `curl -i https://localhost:7116/api/health` returns `200` with `"isHealthy": true` | Verified in document 03 |
 | API runs with the `https` launch profile | Run from Rider, or `dotnet run --project src/CgiEnterprise.Api --launch-profile https` | Verified in document 03 |
-| Existing password hashes use the V3 format | Step 4.7 query returns one group, `AQAAAA` | Verified by owner: 116 rows, all `AQAAAA` |
+| Existing password hashes use the V3 format | Step 4.7, item 4 query returns one row, `AQAAAA` | Verified by owner: 116 rows, all `AQAAAA` |
 
 If any requirement is not met, stop and fix it first. Do not continue with this document.
 
@@ -88,39 +88,43 @@ If any requirement is not met, stop and fix it first. Do not continue with this 
 
 ## 5. Steps
 
-Run each step in order. Each step ends with a build, so errors appear one step at a time.
+Run each step in order. Some files already exist as empty templates from section 1.1. In those steps, "Create" means replace the template's whole contents with the code shown.
+
+Do not run a full build during steps 4.1 to 4.4. They depend on types added in step 4.5. The first full build is item 8 of step 4.5.
 
 ### 4.1 Step: Add The Identity Package To Infrastructure
 
-**What this step does:** adds the ASP.NET Identity Entity Framework Core package to the Infrastructure project.
+**What this step does:** gives the Infrastructure project the ASP.NET Core Identity types and the EF Core Identity store.
 
-**Files changed:** `CgiEnterprise.Infrastructure.csproj` (changed by `dotnet add`).
+**Files changed:** `CgiEnterprise.Infrastructure.csproj` (framework reference and EF Identity package added by hand).
 
-**Why:** Infrastructure owns the database and EF Core mapping. The Identity store (the code that reads `AspNetUsers`) belongs in the same project. Api and Application do not need this package directly.
+**Why:** Infrastructure owns the database and EF Core mapping. The Identity store (the code that reads `AspNetUsers`) belongs in the same project. Api and Application do not need these references directly. Two references are needed. `Microsoft.AspNetCore.App` (framework) supplies `SignInManager`, `IdentityUser`, and `IdentityRole`. The NuGet package `Microsoft.AspNetCore.Identity.EntityFrameworkCore` supplies `IdentityDbContext`, which is not in the framework.
 
 **How:**
 
 1. Open Terminal at the repository root (`/Users/maiello/Dev/CgiEnterprise`).
-2. Add the package:
+2. Add both references to `CgiEnterprise.Infrastructure.csproj`, inside the existing `<Project>` element. Keep `Microsoft.EntityFrameworkCore.SqlServer` from document 03.
 
-   ```bash
-   dotnet add src/CgiEnterprise.Infrastructure package Microsoft.AspNetCore.Identity.EntityFrameworkCore
+   ```xml
+   <ItemGroup>
+     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.0" />
+   </ItemGroup>
+
+   <ItemGroup>
+     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+   </ItemGroup>
    ```
 
-3. Check the version. The Identity package should have the same major version as the `Microsoft.EntityFrameworkCore.SqlServer` package already in the project (`11.0.0`):
+   If you added the package from the Rider NuGet window and it shows a different version, use `11.0.0` so it matches the .NET 11 SDK.
+
+3. Restore to confirm the project file is valid. Do not build yet, because the build fails until step 4.5 is finished:
 
    ```bash
-   dotnet list src/CgiEnterprise.Infrastructure package
+   dotnet restore CgiEnterprise.slnx
    ```
 
-4. If the Identity major version is not `11`, stop and tell the owner. Do not pin an older version yourself.
-5. Build:
+**Expected result:** the `.csproj` has the `PackageReference` and the `FrameworkReference`. `dotnet restore` reports no errors. Compile errors such as `SignInManager` not found are expected until step 4.5.
 
-   ```bash
-   dotnet build CgiEnterprise.slnx
-   ```
-
-**Expected result:** the `.csproj` lists `Microsoft.AspNetCore.Identity.EntityFrameworkCore` at version 11.x. The build reports `0 Error(s)`.
 
 **Result:** not yet verified.
 
@@ -154,7 +158,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 2. The three type arguments are: the user type (`IdentityUser`), the role type (`IdentityRole`), and the key type (`string`). The key is `string` because K2 stores user ids as text (`nvarchar(450)`). Step 4.7 confirms this.
 3. Do not add a migration. Do not call `Database.Migrate()` or `Database.EnsureCreated()`.
 
-**Expected result:** the project builds. Nothing connects to the database.
+**Expected result:** the file matches the code above. Do not build yet. The build is checked at the end of step 4.5. Nothing connects to the database.
 
 **Result:** not yet verified.
 
@@ -224,7 +228,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 
    These password, lockout, and user-name values come from the legacy K2 app (Owner Decisions, item 4). Copy them exactly.
 
-2. Create `src/CgiEnterprise.Infrastructure/Auth/IdentityAuthGateway.cs` with this content:
+2. Replace the template contents of `src/CgiEnterprise.Infrastructure/Auth/IdentityAuthGateway.cs` with this:
 
    ```csharp
    using CgiEnterprise.Application.Auth;
@@ -260,9 +264,9 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 
    The gateway returns `null` for both a wrong password and a locked account. This keeps the message the same, so the API does not reveal which case happened.
 
-3. Build the solution. `IdentityAuthGateway` depends on `CurrentUserResult` and `IAuthGateway`, which are created in step 4.5. The build will fail with missing types until step 4.5 is done. This is expected. Continue to step 4.4 and 4.5 before you build.
+3. Do not build yet. `IdentityAuthGateway` depends on `CurrentUserResult` and `IAuthGateway`, which step 4.5 fills in.
 
-**Expected result (after step 4.5):** the Infrastructure project builds.
+**Expected result (checked at item 8 of step 4.5):** the Infrastructure project builds.
 
 **Result:** not yet verified.
 
@@ -280,7 +284,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 
 **How:**
 
-1. Create `src/CgiEnterprise.Api/Auth/HttpCurrentUser.cs` with this content:
+1. Replace the template contents of `src/CgiEnterprise.Api/Auth/HttpCurrentUser.cs` with this:
 
    ```csharp
    using System.Security.Claims;
@@ -385,7 +389,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 
 3. Do not add a global "require login" policy. Health stays anonymous, and only controllers marked `[Authorize]` need a cookie.
 
-**Expected result (after step 4.5 and 4.6):** the Api project builds. `GET /api/health` still works without a cookie.
+**Expected result:** nothing runs yet. The Api project builds only after step 4.5 item 8. The health check (`GET /api/health`) is verified in step 4.8, after the API can start.
 
 **Result:** not yet verified.
 
@@ -396,14 +400,14 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 **What this step does:** adds the sign-in, sign-out, and current-user Use Cases, plus the interfaces they depend on.
 
 **Files changed:**
-- Created in `src/CgiEnterprise.Application/Auth/`: `ICurrentUser.cs`, `CurrentUserResult.cs`, `IAuthGateway.cs`, `SignInUseCase.cs`, `SignOutUseCase.cs`, `GetCurrentUserUseCase.cs`.
+- Template contents replaced in `src/CgiEnterprise.Application/Auth/`: `ICurrentUser.cs`, `CurrentUserResult.cs`, `IAuthGateway.cs`, `SignInUseCase.cs`, `SignOutUseCase.cs`, `GetCurrentUserUseCase.cs`.
 - Changed: `src/CgiEnterprise.Application/DependencyInjection.cs`.
 
 **Why:** the rules for "who may sign in" and "who is the current user" belong in Application. Application cannot reference `SignInManager` or `HttpContext`. So it defines two interfaces (`IAuthGateway` and `ICurrentUser`) and Infrastructure and Api provide the implementations. This matches the pattern in the health feature (`IDatabaseHealthChecker`).
 
 **How:**
 
-1. Create `src/CgiEnterprise.Application/Auth/ICurrentUser.cs`:
+1. Replace the template contents of `src/CgiEnterprise.Application/Auth/ICurrentUser.cs` with this:
 
    ```csharp
    namespace CgiEnterprise.Application.Auth;
@@ -417,7 +421,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
    }
    ```
 
-2. Create `src/CgiEnterprise.Application/Auth/CurrentUserResult.cs`. This is the shape the API returns:
+2. Replace the template contents of `src/CgiEnterprise.Application/Auth/CurrentUserResult.cs`. This is the shape the API returns:
 
    ```csharp
    namespace CgiEnterprise.Application.Auth;
@@ -425,7 +429,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
    public sealed record CurrentUserResult(string Id, string UserName, IReadOnlyList<string> Roles);
    ```
 
-3. Create `src/CgiEnterprise.Application/Auth/IAuthGateway.cs`:
+3. Replace the template contents of `src/CgiEnterprise.Application/Auth/IAuthGateway.cs` with this:
 
    ```csharp
    namespace CgiEnterprise.Application.Auth;
@@ -439,7 +443,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
    }
    ```
 
-4. Create `src/CgiEnterprise.Application/Auth/SignInUseCase.cs`:
+4. Replace the template contents of `src/CgiEnterprise.Application/Auth/SignInUseCase.cs` with this:
 
    ```csharp
    namespace CgiEnterprise.Application.Auth;
@@ -451,7 +455,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
    }
    ```
 
-5. Create `src/CgiEnterprise.Application/Auth/SignOutUseCase.cs`:
+5. Replace the template contents of `src/CgiEnterprise.Application/Auth/SignOutUseCase.cs` with this:
 
    ```csharp
    namespace CgiEnterprise.Application.Auth;
@@ -462,7 +466,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
    }
    ```
 
-6. Create `src/CgiEnterprise.Application/Auth/GetCurrentUserUseCase.cs`:
+6. Replace the template contents of `src/CgiEnterprise.Application/Auth/GetCurrentUserUseCase.cs` with this:
 
    ```csharp
    namespace CgiEnterprise.Application.Auth;
@@ -503,15 +507,13 @@ Run each step in order. Each step ends with a build, so errors appear one step a
    }
    ```
 
-8. Build:
+8. This is the first full build. Build the solution:
 
    ```bash
    dotnet build CgiEnterprise.slnx
    ```
 
-**Expected result:** the solution builds with `0 Error(s)`. Steps 4.3 and 4.4 compile after this step.
-
-**Result:** not yet verified.
+**Result:** verified. `dotnet build CgiEnterprise.slnx` reports `0 Error(s)`.
 
 ---
 
@@ -525,7 +527,7 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 
 **How:**
 
-1. Create `src/CgiEnterprise.Api/Controllers/AuthController.cs`:
+1. Replace the template contents of `src/CgiEnterprise.Api/Controllers/AuthController.cs` with this:
 
    ```csharp
    using CgiEnterprise.Application.Auth;
@@ -630,23 +632,46 @@ Run each step in order. Each step ends with a build, so errors appear one step a
    | `LockoutEnabled` | `bit` |
    | `AccessFailedCount` | `int` |
 
+   The table may have extra columns that K2 added. These are expected and do not break Identity. Identity maps only the columns above, so EF Core ignores the rest. All extras are nullable, so inserts still work:
+
+   | K2 column | Type |
+   |---|---|
+   | `FirstName` | `nvarchar(128)` |
+   | `LastName` | `nvarchar(128)` |
+   | `ActiveInd` | `int` |
+   | `EnterpriseId` | `nvarchar(60)` |
+   | `MemberPsaNumber` | `nvarchar(60)` |
+   | `MemberTaxLocation` | `nvarchar(60)` |
+   | `PsaSyncEnabledInd` | `int` |
+   | `ShortName` | `nvarchar(60)` |
+
+   Mapping these columns is a later decision (Owner Decision 8). Do not add them in this step.
+
 3. `AspNetRoles` must have `Id`, `Name`, `NormalizedName`, and `ConcurrencyStamp`. `AspNetUserRoles` must have `UserId` and `RoleId`.
 
-4. If a column is missing, has a different type, or the table is named differently, **stop and tell the owner**. Do not change the database or the mapping yourself. The fix depends on the real schema.
+4. Check the password hash format. Every row must start with `AQAAAA` (ASP.NET Identity V3):
 
-**Expected result:** every expected column appears with the expected type. Any difference is reported to the owner before step 4.8.
+   ```sql
+   SELECT LEFT(PasswordHash, 6) AS HashPrefix, COUNT(*) AS Users
+   FROM AspNetUsers
+   GROUP BY LEFT(PasswordHash, 6);
+   ```
 
-**Result:** not yet verified.
+5. If a column is missing, has a different type, or the table is named differently, **stop and tell the owner**. Do not change the database or the mapping yourself. The fix depends on the real schema.
+
+**Expected result:** every expected column appears with the expected type (item 2). The hash query returns one row, `AQAAAA`. Any difference is reported to the owner before step 4.8.
+
+**Result:** verified. Column check passes (Identity columns match; the eight K2 extras are expected). Hash check returns one row, `AQAAAA`, 116 users.
 
 ---
 
 ### 4.8 Step: Build And Smoke-Test The Endpoints
 
-**What this step does:** runs the API and checks sign-in, the current user, and sign-out with real HTTP calls.
+**What this step does:** runs the API and checks sign-in, the current user, and sign-out in Swagger.
 
-**Files changed:** none. A temporary cookie file is created in `/tmp` and deleted at the end.
+**Files changed:** none.
 
-**Why:** the build proves the code compiles. Only a real login proves the password check, the cookie, and the `401` behavior work together.
+**Why:** the build proves the code compiles. Only a real login proves the password check, the cookie, and the `401` behavior work together. Swagger sends the cookie the same way the React app will, so it is the right tool here.
 
 **How:**
 
@@ -662,55 +687,24 @@ Run each step in order. Each step ends with a build, so errors appear one step a
    dotnet run --project src/CgiEnterprise.Api --launch-profile https
    ```
 
-3. In a second Terminal window, run each command. The expected results are in the Verification section.
+3. Open `https://localhost:7116/swagger` in the browser. For each check, click the endpoint, click **Try it out**, then **Execute**. The expected results are in the Verification section.
 
-   a. No cookie. Expect `401`:
+   a. Before sign-in. `GET /api/auth/me`. Expect `401`. Nothing is stored in the browser yet, so no cookie is sent.
 
-   ```bash
-   curl -i https://localhost:7116/api/auth/me
-   ```
+   b. Sign in. `POST /api/auth/login`. In the request body, enter a real K2 user name and password, for example `{"userName": "<your user name>", "password": "<your password>"}`. Do not paste the password anywhere shared. Expect `200`. The login response sets the cookie in the browser. You do not add or type a cookie anywhere. Swagger sends it automatically on every later call.
 
-   b. Sign in. Replace the placeholders with a real K2 user name and password. Do not paste the password anywhere shared. The cookie is saved to `/tmp/k2-cookies.txt`:
+   c. After sign-in. `GET /api/auth/me`. Expect `200` with the same user. Nothing else to enter.
 
-   ```bash
-   curl -i -c /tmp/k2-cookies.txt -H "Content-Type: application/json" \
-     -d '{"userName":"<your user name>","password":"<your password>"}' \
-     https://localhost:7116/api/auth/login
-   ```
+   d. Sign out. `POST /api/auth/logout`. Expect `204`. The API removes the cookie.
 
-   c. Current user with the cookie. Expect `200`:
+   e. After sign-out. `GET /api/auth/me`. Expect `401`.
 
-   ```bash
-   curl -i -b /tmp/k2-cookies.txt https://localhost:7116/api/auth/me
-   ```
+   f. Health check. `GET /api/health`. Expect `200` with `"isHealthy": true`.
 
-   d. Sign out. `-c` and `-b` both use the same file, so the cookie is cleared in the file:
-
-   ```bash
-   curl -i -b /tmp/k2-cookies.txt -c /tmp/k2-cookies.txt -X POST https://localhost:7116/api/auth/logout
-   ```
-
-   e. Current user after sign-out. Expect `401`:
-
-   ```bash
-   curl -i -b /tmp/k2-cookies.txt https://localhost:7116/api/auth/me
-   ```
-
-   f. Health still works without a cookie. Expect `200`:
-
-   ```bash
-   curl -i https://localhost:7116/api/health
-   ```
-
-4. Delete the cookie file:
-
-   ```bash
-   rm /tmp/k2-cookies.txt
-   ```
-
-5. Stop the API with `Ctrl+C`.
+4. Stop the API with `Ctrl+C`.
 
 **Expected result:** every check in the Verification section matches.
+
 
 **Result:** not yet verified.
 
@@ -722,13 +716,13 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 |---|---|---|
 | Solution builds | `dotnet build CgiEnterprise.slnx` | `0 Error(s)` |
 | Identity tables match | Step 4.7 query | Every expected column present with the expected type |
-| `me` without cookie | Step 4.8 (a) | `401` |
+| `me` before sign-in | Step 4.8 (a) | `401` |
 | Sign in with a real user | Step 4.8 (b) | `200` with `{"id": ..., "userName": ..., "roles": [...]}` |
-| `me` with cookie | Step 4.8 (c) | `200` with the same user |
+| `me` after sign-in | Step 4.8 (c) | `200` with the same user |
 | Roles returned | Step 4.8 (c) | `roles` lists the user's roles (empty array is valid if the user has none) |
 | Sign out | Step 4.8 (d) | `204` |
 | `me` after sign out | Step 4.8 (e) | `401` |
-| Health without cookie | Step 4.8 (f) | `200` with `"isHealthy": true` |
+| Health check | Step 4.8 (f) | `200` with `"isHealthy": true` |
 | Wrong password | Replace the password in (b) with a wrong one | `401` with a Problem Details body |
 
 ---
@@ -738,11 +732,13 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Build error: type `IAuthGateway`, `CurrentUserResult`, or `ICurrentUser` not found | Step 4.5 not finished | Finish step 4.5, then rebuild |
-| Build error: `SignInManager` or `IHttpContextAccessor` not found in Infrastructure | The Identity package did not restore, or the framework reference is missing | Check step 4.1. Stop and tell the owner before adding any framework reference |
-| `401` for a known user with the right password | Account locked after 5 failed attempts (wait 5 minutes), or the password hash format differs | Wait 5 minutes and retry. If it still fails, re-run step 4.7 hash check |
-| Login returns `200`, but `me` returns `401` | Cookie not stored or not sent | Use the `https` launch profile. Check that `/tmp/k2-cookies.txt` contains `CgiEnterprise.Auth` |
+| Build error: `CS0246` `IdentityDbContext<,,>` could not be found, then `CS0311` on `AppDbContext` | The `using Microsoft.AspNetCore.Identity.EntityFrameworkCore;` line is missing from `AppDbContext.cs` | Add that line (step 4.2, item 1). The `CS0311` error goes away with it |
+| Build error: `'CurrentUserResult' does not contain a constructor that takes 3 arguments` | `CurrentUserResult.cs` is still the empty template from section 1.1 | Replace the whole file with the record in step 4.5, item 2 (`public sealed record CurrentUserResult(string Id, string UserName, IReadOnlyList<string> Roles);`), then rebuild |
+| Build error: `SignInManager` or `IHttpContextAccessor` not found in Infrastructure | The `FrameworkReference` is missing from the csproj | Check step 4.1, item 2 |
+| `401` for a known user with the right password | Account locked after 5 failed attempts (wait 5 minutes), or the password hash format differs | Wait 5 minutes and retry. If it still fails, re-run the step 4.7, item 4 hash query |
+| Login returns `200`, but `me` returns `401` | Cookie not stored or not sent | Use the `https` launch profile and open Swagger at `https://localhost:7116/swagger`. Check the browser's cookies for `localhost` contain `CgiEnterprise.Auth` |
 | `me` returns `200` with an empty `roles` array | The user has no rows in `AspNetUserRoles` | Check the user's rows in DataGrip. This is a data question, not a code bug |
-| `302` redirect to `/Account/Login` | The cookie event handlers in `Program.cs` are missing | Re-check step 4.4 part 2 |
+| `302` redirect to `/Account/Login` | The cookie event handlers in `Program.cs` are missing | Re-check step 4.4, item 2 |
 | Runtime error `Invalid column name` on login or `me` | Table shape does not match the mapping | Stop. Compare with step 4.7 and tell the owner |
 | `500` on login with a database error | Connection or schema problem | Check `/api/health` first, then step 4.7 |
 
@@ -754,11 +750,12 @@ Run each step in order. Each step ends with a build, so errors appear one step a
 |---|---|---|---|
 | 1 | Auth method | Identity username and password, or Windows Auth now | Approved: Identity now. Windows Auth deferred. Steps 4.1 to 4.6 |
 | 2 | Session type | Cookie, or JWT | Approved: cookie. Step 4.4 |
-| 3 | Existing passwords | Keep working, or reset | Approved: keep working. Step 4.7 and the step 4.7 hash check |
+| 3 | Existing passwords | Keep working, or reset | Approved: keep working. Step 4.7, items 2 and 4 |
 | 4 | Password and lockout policy | Values from the legacy K2 `IdentityOptions` | Approved. Step 4.3 |
 | 5 | Cookie lifetime | 12 hours sliding (legacy K2), or other | Approved: 12 hours, sliding. Step 4.4 |
 | 6 | Sign-in persistence | Browser-session cookie (ends when the browser closes), or "remember me" | Approved: remember me (`isPersistent: true`), limited by the 12-hour sliding lifetime. Step 4.3 |
-| 7 | Where the current-user reader lives | Api (HTTP layer), or Infrastructure | Design decision, made in this document: Api, because it reads `HttpContext`. Confirm at walkthrough |
+| 7 | Where the current-user reader lives | Api (HTTP layer), or Infrastructure | Approved: Api, because it reads `HttpContext`. Step 4.4 |
+| 8 | Mapping K2-added `AspNetUsers` columns | Map now, or later with their own document | Open: not mapped in document 04. Step 4.7, item 2 |
 
 ---
 
@@ -781,19 +778,18 @@ Commit these files together:
 Do not commit:
 
 - `src/CgiEnterprise.Api/appsettings.Development.local.json` (already Git-ignored; holds the database password).
-- `/tmp/k2-cookies.txt` (outside the repository, but do not copy it into it).
 
 ---
 
 ## 10. Completion Checklist
 
-- [ ] Step 4.1: Identity package added, version 11.x.
+- [ ] Step 4.1: `FrameworkReference` and `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 11.0.0 added; `dotnet restore` clean.
 - [ ] Step 4.2: `AppDbContext` inherits `IdentityDbContext<IdentityUser, IdentityRole, string>`.
-- [ ] Step 4.3: `AddIdentity` with the K2 password and lockout values; `IdentityAuthGateway` created.
-- [ ] Step 4.4: Cookie rules set; `UseAuthentication` before `UseAuthorization`; `HttpCurrentUser` created.
-- [ ] Step 4.5: Six Application auth files created; use cases registered.
-- [ ] Step 4.6: `AuthController` created with login, logout, and me.
-- [ ] Step 4.7: Identity table columns match the expected list.
+- [ ] Step 4.3: `AddIdentity` with the K2 password and lockout values; `IdentityAuthGateway` filled in.
+- [ ] Step 4.4: Cookie rules set; `UseAuthentication` before `UseAuthorization`; `HttpCurrentUser` filled in.
+- [ ] Step 4.5: Six Application auth files filled in; use cases registered; solution builds with `0 Error(s)`.
+- [ ] Step 4.6: `AuthController` filled in with login, logout, and me.
+- [ ] Step 4.7: Identity table columns and the `AQAAAA` hash check pass.
 - [ ] Step 4.8: All Verification checks pass, including sign-in with a real K2 user.
 - [ ] Owner Decision 6 implemented (remember me, `isPersistent: true`).
 - [ ] Status changed to Complete, and `src/docs/README.md` updated.

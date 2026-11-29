@@ -91,6 +91,9 @@ When a document is added, renamed, or changes status, update `src/docs/README.md
 This agreement applies during setup. The owner makes every code change and runs every command that changes the machine or the repo, unless the owner explicitly asks the agent to do it.
 
 - **Documents first.** The agent writes and maintains the implementation documents. The owner implements the steps and reports results.
+- **Scope is the request.** When the owner asks for one change, make only that change. Do not change other files, do not run builds or package commands to "check" things, and do not start the next step on your own.
+- **Explain, don't act.** When something fails, explain the cause and write the exact fix into the document. Show the owner how to apply it. Do not apply it to code or config.
+- **No questions about code scope.** Do not use ask_user to request permission to change code. Documentation updates need no permission.
 - **No code without approval.** The agent does not edit code or config files unless the owner says so in that message. Proposing a change is allowed. Making it is not.
 - **Read-only checks are allowed.** Reading files, git status, and diagnostic commands that change nothing are fine.
 - **One question at a time.** Ask one clear question, with choices when possible.
