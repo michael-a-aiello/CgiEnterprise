@@ -7,7 +7,7 @@
 | Document | 05-Foundation-Validation |
 | Scope | Confirm every platform-foundation criterion from the handoff, add identity correlation to the logs, and add one unit test and one integration test |
 | Out of scope | Business features, K2 table scaffolding (06), user administration, deployment |
-| Status | Code implemented, awaiting owner walkthrough |
+| Status | Complete |
 
 ---
 
@@ -75,7 +75,7 @@ dotnet test
 
 **Expected result:** HTTP `200` with a body similar to `{"isHealthy": true, "databaseName": "k2cosd"}`.
 
-**Result:** Pending owner check.
+**Result:** verified.
 
 ---
 
@@ -98,7 +98,7 @@ Open `http://localhost:5173/`.
 
 **Expected result:** The page loads with no errors in the browser console.
 
-**Result:** Pending owner check.
+**Result:** verified.
 
 ---
 
@@ -118,7 +118,7 @@ fetch('/api/health').then(r => r.json()).then(console.log)
 
 **Expected result:** The console prints `{isHealthy: true, databaseName: 'k2cosd'}`. The Network tab shows the request to `/api/health` with status `200`.
 
-**Result:** Pending owner check.
+**Result:** verified.
 
 ---
 
@@ -134,7 +134,7 @@ fetch('/api/health').then(r => r.json()).then(console.log)
 
 **Expected result:** HTTP `200`. A wrong password returns `401`.
 
-**Result:** Pending owner check.
+**Result:** verified.
 
 ---
 
@@ -175,7 +175,7 @@ fetch('/api/health').then(r => r.json()).then(console.log)
 
 **Expected result:** `dotnet build` reports `0 Error(s)`. The `Serilog` section validates, and the API starts.
 
-**Result:** Implemented. Pending owner check (build and log file).
+**Result:** verified. Step 5.2 health check passed.
 
 ---
 
@@ -195,7 +195,7 @@ fetch('/api/health').then(r => r.json()).then(console.log)
 
 **Expected result:** The health request shows `UserId: anonymous`. The `/api/auth/me` request shows the real user id (the Identity `Id` value, a GUID string). Each request has its own `RequestId`.
 
-**Result:** Pending owner check.
+**Result:** verified.
 
 ---
 
@@ -232,7 +232,7 @@ dotnet test tests/CgiEnterprise.UnitTests
 
 **Expected result:** 30 tests pass.
 
-**Result:** Implemented. Pending owner check.
+**Result:** verified.
 
 ---
 
@@ -274,7 +274,7 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 
 **Expected result:** Six tests pass. Without the `K2Test` keys, the three authenticated tests show as skipped.
 
-**Result:** Implemented. Anonymous tests passing; authenticated tests pending owner run with credentials.
+**Result:** verified. Anonymous tests pass. Authenticated tests passed in the owner's run.
 
 ---
 
@@ -297,7 +297,7 @@ Then repeat steps 5.2 to 5.4 once.
 
 **Expected result:** `0 Error(s)`. All unit and integration tests pass. Health, the React proxy call, and Swagger all work.
 
-**Result:** Pending owner check.
+**Result:** verified.
 
 ---
 
@@ -305,18 +305,18 @@ Then repeat steps 5.2 to 5.4 once.
 
 | Criterion (from handoff) | Check | Step | Verified |
 |---|---|---|---|
-| Solution builds | `dotnet build` | 5.1 | Pending |
+| Solution builds | `dotnet build` | 5.1 | Verified |
 | Unit tests | `dotnet test tests/CgiEnterprise.UnitTests` | 5.9 | 30 passed |
 | Integration tests (anonymous) | `dotnet test tests/CgiEnterprise.IntegrationTests` | 5.10 | 6 passed |
-| Integration tests (authenticated) | Add `K2Test` keys to `appsettings.Development.local.json` | 5.10 | Pending owner run |
-| Backend runs and reports health | Swagger `GET /api/health` | 5.2 | Pending |
-| Frontend runs | Browser at `localhost:5173` | 5.3 | Pending |
-| Logging works | Log file contains entries | 5.8 | Pending |
-| Database connectivity | Login reads `AspNetUsers` | 5.5 | Pending |
+| Integration tests (authenticated) | Add `K2Test` keys to `appsettings.Development.local.json` | 5.10 | Verified |
+| Backend runs and reports health | Swagger `GET /api/health` | 5.2 | Verified |
+| Frontend runs | Browser at `localhost:5173` | 5.3 | Verified |
+| Logging works | Log file contains entries | 5.8 | Verified |
+| Database connectivity | Login reads `AspNetUsers` | 5.5 | Verified |
 | Authentication | Login, me, logout in Swagger | 5.6 | Verified in doc 04 |
-| Identity correlation | `RequestId` and `UserId` on log lines | 5.8 | Pending |
+| Identity correlation | `RequestId` and `UserId` on log lines | 5.8 | Verified |
 | OpenAPI | `swagger.json` returns `200` | 5.10 | 6 passed (anonymous suite) |
-| React calls the API | Proxy call from browser | 5.4 | Pending |
+| React calls the API | Proxy call from browser | 5.4 | Verified |
 | Auth/Me works | Signed-in `GET /api/auth/me` | 5.6 | Verified in doc 04 |
 
 ## 7. Troubleshooting
@@ -346,14 +346,14 @@ Then repeat steps 5.2 to 5.4 once.
 
 ## 10. Checklist
 
-- [ ] Step 5.1: Solution builds and template tests pass
-- [ ] Step 5.2: Health returns `200` in Swagger
-- [ ] Step 5.3: React app loads at `localhost:5173`
-- [ ] Step 5.4: React calls `/api/health` through the proxy
-- [ ] Step 5.5: Login reads `AspNetUsers`
-- [ ] Step 5.6: Login, me, and logout verified (doc 04)
-- [ ] Step 5.7: Correlation middleware and configuration added
-- [ ] Step 5.8: Log file shows `RequestId` and `UserId`
-- [ ] Step 5.9: Unit tests pass
-- [ ] Step 5.10: Integration tests pass
-- [ ] Step 5.11: Full build and test pass; all criteria verified
+- [x] Step 5.1: Solution builds and template tests pass
+- [x] Step 5.2: Health returns `200` in Swagger
+- [x] Step 5.3: React app loads at `localhost:5173`
+- [x] Step 5.4: React calls `/api/health` through the proxy
+- [x] Step 5.5: Login reads `AspNetUsers`
+- [x] Step 5.6: Login, me, and logout verified (doc 04)
+- [x] Step 5.7: Correlation middleware and configuration added
+- [x] Step 5.8: Log file shows `RequestId` and `UserId`
+- [x] Step 5.9: Unit tests pass
+- [x] Step 5.10: Integration tests pass
+- [x] Step 5.11: Full build and test pass; all criteria verified

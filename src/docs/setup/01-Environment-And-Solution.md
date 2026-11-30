@@ -447,15 +447,14 @@ Run each command from the repository root. The owner runs these.
 
 ## 13. Completion Checklist
 
-- [ ] .NET 11.0.100 SDK installed. `dotnet --list-sdks` shows it.
-- [ ] `global.json` pins 11.0.100 with `latestFeature`.
-- [ ] `Directory.Build.props` exists at the repository root.
-- [ ] Six projects exist. `dotnet sln CgiEnterprise.slnx list` shows all six.
-- [ ] Template `Class1.cs`, `WeatherForecast.cs`, and `WeatherForecastController.cs` are removed.
-- [ ] Project references match section 7 and section 9.
-- [ ] `.gitignore` has the rules from step 8.1.
-- [ ] `dotnet build CgiEnterprise.slnx` succeeds with 0 errors. (Owner runs.)
-- [ ] `dotnet test CgiEnterprise.slnx` passes. (Owner runs.)
-- [ ] Rider opens the solution, indexes, and builds. (Owner runs.)
-
+- [x] .NET 11.0.100 SDK installed. `dotnet --list-sdks` shows it.
+- [x] `global.json` pins 11.0.100 with `latestFeature`.
+- [x] `Directory.Build.props` exists at the repository root.
+- [x] Six projects exist. `dotnet sln CgiEnterprise.slnx list` shows all six.
+- [x] Template `Class1.cs`, `WeatherForecast.cs`, and `WeatherForecastController.cs` are removed.
+- [x] Project references match section 7 and section 9.
+- [x] `.gitignore` has the rules from step 8.1.
+- [x] `dotnet build CgiEnterprise.slnx` succeeds with 0 errors. (Owner runs.)
+- [x] `dotnet test CgiEnterprise.slnx` passes. (Owner runs.)
+- [x] Rider opens the solution, indexes, and builds. (Owner runs.)
 When every box is checked, continue to [02-React-Foundation](02-React-Foundation.md).

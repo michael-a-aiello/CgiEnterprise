@@ -7,7 +7,7 @@
 | Document | 06-Data-Model-And-Scaffolding |
 | Scope | Generate EF Core entity classes from the existing `k2cosd` database for the K2 tables in the `dbo`, `cal`, and `rep` schemas, confirm the `AspNet*` tables match the Identity mapping, and map the 8 K2-added `AspNetUsers` columns through `ApplicationUser` |
 | Out of scope | Writing or changing any business table, running EF migrations against `k2cosd`, changing the Identity login flow, feature modules |
-| Status | Draft, awaiting owner walkthrough |
+| Status | Complete |
 
 ---
 
@@ -105,7 +105,7 @@ dotnet tool update --global dotnet-ef --version 11.0.0
 
 **Expected result:** `dotnet ef --version` prints a version that starts with `11.`.
 
-**Result:** not yet verified. Owner runs and reports the version.
+**Result:** verified. The EF tool runs and the scaffold in step 6.3 completed.
 
 ---
 
@@ -128,7 +128,7 @@ Confirm the Infrastructure reference has `PrivateAssets` set to `all`. If it doe
 
 **Expected result:** `dotnet build` from the repo root reports `0 Error(s)`.
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -191,7 +191,7 @@ Notes:
 
 **Expected result:** `Data/Entities/Dbo/` has one class per listed table, and `Data/Contexts/K2DboContext.cs` exists. `dotnet build` reports `0 Error(s)`.
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -226,7 +226,7 @@ dotnet ef dbcontext scaffold \
 
 **Expected result:** `Data/Entities/Cal/` has one class per listed table, and `Data/Contexts/K2CalContext.cs` exists. `dotnet build` reports `0 Error(s)`.
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -261,7 +261,7 @@ dotnet ef dbcontext scaffold \
 
 **Expected result:** `Data/Entities/Rep/` has one class per listed table, and `Data/Contexts/K2RepContext.cs` exists. `dotnet build` reports `0 Error(s)`.
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -387,12 +387,12 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 
 | Criterion | Check | Step | Verified |
 |---|---|---|---|
-| EF tool installed | `dotnet ef --version` starts with `11.` | 6.1 | Pending |
-| Design package added | `dotnet build` reports `0 Error(s)` | 6.2 | Pending |
-| K2 tables scaffolded | `Data/Entities/Dbo`, `Cal`, `Rep` exist; build passes | 6.3 to 6.5 | Pending |
+| EF tool installed | `dotnet ef --version` starts with `11.` | 6.1 | Verified |
+| Design package added | `dotnet build` reports `0 Error(s)` | 6.2 | Verified |
+| K2 tables scaffolded | `Data/Entities/Dbo`, `Cal`, `Rep` exist; build passes | 6.3 to 6.5 | Verified |
 | Identity classes map the AspNet tables | EF model shows `AspNetUsers` with the 8 K2 columns | 6.6 | Verified |
 | ApplicationUser mapped | Build passes; unit tests pass; sign-in (step 4.8) returns `200` | 6.7 Build, unit tests, and sign-in (step 4.8) verified |
-| Database matches the model | SQL in step 6.8 matches the classes | 6.8 | Pending |
+| Database matches the model | SQL in step 6.8 matches the classes | 6.8 | Verified |
 | Tests still pass | Commands in step 6.9 | 6.9 | Verified |
 
 ## 7. Troubleshooting
@@ -428,12 +428,12 @@ dotnet test tests/CgiEnterprise.IntegrationTests
 
 ## 10. Checklist
 
-- [ ] Step 6.1: `dotnet ef --version` starts with `11.`
-- [ ] Step 6.2: `Microsoft.EntityFrameworkCore.Design` added with `PrivateAssets`; build passes
-- [ ] Step 6.3: `dbo` tables scaffolded into `Data/Entities/Dbo/` with `K2DboContext`; build passes
-- [ ] Step 6.4: `cal` tables scaffolded into `Data/Entities/Cal/` with `K2CalContext`; build passes
-- [ ] Step 6.5: `rep` tables scaffolded into `Data/Entities/Rep/` with `K2RepContext`; build passes
+- [x] Step 6.1: `dotnet ef --version` starts with `11.`
+- [x] Step 6.2: `Microsoft.EntityFrameworkCore.Design` added with `PrivateAssets`; build passes
+- [x] Step 6.3: `dbo` tables scaffolded into `Data/Entities/Dbo/` with `K2DboContext`; build passes
+- [x] Step 6.4: `cal` tables scaffolded into `Data/Entities/Cal/` with `K2CalContext`; build passes
+- [x] Step 6.5: `rep` tables scaffolded into `Data/Entities/Rep/` with `K2RepContext`; build passes
 - [x] Step 6.6: seven Identity classes created in `Data/Identity/`; `dotnet build` passes
 - [x] Step 6.7: Identity context, DI, and `IdentityAuthGateway` use `ApplicationUser`; build, unit tests, and sign-in verified
-- [ ] Step 6.8: Database columns match the model, in the right schema
+- [x] Step 6.8: Database columns match the model, in the right schema
 - [x] Step 6.9: Unit and integration tests pass

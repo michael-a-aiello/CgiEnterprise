@@ -1,0 +1,472 @@
+# 01 - Navigation Bar
+
+**Navigation:** [Documentation Index](../../README.md) | [Feature Index](README.md) | [Documentation Standard](../../Documentation-Standard.md) | Previous: none | Next: [02 - Footer](02-Footer.md)
+
+| | |
+|---|---|
+| Document | Feature 01 - Login Page, document 01 - Navigation Bar |
+| Scope | The theme tokens the header needs, the header bar with the brand, the navigation item list, and a mobile menu |
+| Out of scope | Footer (document 02), the sign-in form (document 03), the login route (document 04), sign-in state and Logout (later feature) |
+| Status | Draft, awaiting owner walkthrough |
+
+---
+
+## 1. Purpose
+
+When this document is complete, every page in the React app shows a 48 pixel header with the red **CGI** brand. The header has a navigation list that is empty until features add items. On narrow screens, a menu button opens a side panel. The colors and font come from one place, `src/index.css`, so every later component uses the same theme.
+
+### 1.1 Files Created Or Changed
+
+Paths are relative to `src/cgi-enterprise-ui/`.
+
+| File | Action | Step |
+|---|---|---|
+| `src/index.css` | Changed: brand tokens added, starter variables removed | 2 |
+| `src/components/ui/sheet.tsx` | Created by `shadcn add sheet` | 3 |
+| `src/config/nav-items.ts` | Created | 4 |
+| `src/components/layout/site-header.tsx` | Created | 5 |
+| `src/components/layout/mobile-nav.tsx` | Created | 6 |
+| `src/routes/__root.tsx` | Changed: renders the header above the page | 7 |
+
+Not changed: `src/routes/index.tsx` (the home page). Its card stays until document 04 decides what happens to it.
+
+---
+
+## 2. Why These Choices
+
+The legacy navigation is a React app inside an MVC page. It uses Material UI (MUI). The new app uses Tailwind and shadcn/ui, as set in document 02. We copy the layout and the look. We do not copy the MUI code.
+
+| Legacy (MUI) | New (Tailwind and shadcn) | Why |
+|---|---|---|
+| `AppBar` + `Toolbar` | `<header>` with Tailwind classes | A header is plain HTML. Tailwind sets the height and spacing. |
+| `Drawer` | shadcn `Sheet` | `Sheet` is a side panel built on an accessible base. It handles focus and the Escape key. |
+| `useMediaQuery` (JavaScript decides the layout) | `md:hidden` and `hidden md:flex` (CSS decides the layout) | Less code. No JavaScript runs on resize. |
+| `createTheme` (JavaScript object) | CSS variables in `index.css` | One source of colors that Tailwind and shadcn both read. |
+| `NavLink reloadDocument` (each click reloads the page) | TanStack Router `Link` (page changes without a reload) | The new app is a single page app. Document 04 explains this. |
+| Items passed in as an array | Items passed in as an array | Same idea. The header does not know what the items are. |
+| `Typography`, `Box`, `Stack` | Plain HTML elements with classes | Fewer wrapper components. |
+
+### 2.1 Concepts For A .NET Developer
+
+| React term | Closest .NET idea | What it means here |
+|---|---|---|
+| Component | Razor partial view or ViewComponent | A function that returns markup. `SiteHeader` returns the header. |
+| Props | Constructor parameters or a record DTO | The data a component receives. `items` is a list of nav items. |
+| Default value (`items = []`) | Optional parameter with a default | If the caller passes nothing, the list is empty. |
+| JSX | Razor markup | Markup mixed with code. `{item.label}` writes a value, like `@item.Label`. |
+| `.map(...)` | `foreach` that returns markup | One element is produced per item. Every item needs a unique `key`. |
+| Tailwind class (`bg-white`) | Named style utility | A class name, not a stylesheet rule you write. The CSS is generated from the names you use. |
+| `md:hidden` | `@media (min-width: 768px)` | Applies a style only at or above a breakpoint. |
+| CSS variable in `@theme` | Shared constant in a ResourceDictionary | Defined once, used by name in any component. |
+| `export` | `public` | Makes a function or type available to other files. |
+
+**Rule for Tailwind class names:** write each class name in full in the source code. Tailwind finds classes by scanning the text, so `"text-" + color` does not work. Use `text-brand`, not a built string.
+
+---
+
+## 3. Legacy Reference
+
+These values come from the legacy files in `K2.Presentation/wwwroot/react/apps/navigation/`. They are the starting point for the look. The owner decides the final palette (see Section 9).
+
+| Part | Legacy value | Source |
+|---|---|---|
+| Header height | 48 px | `navigation.scss`, `TicketNavigation.tsx` |
+| Horizontal padding | 16 px below 600 px wide, 24 px above | `TicketNavigation.tsx` |
+| Brand text | "CGI", 24 px, weight 800, red `#e2001a` | `TicketNavigation.tsx` |
+| Link text | `#1B2733`, weight 500 | `nav-index.tsx` (`text.secondary`) |
+| Link hover | Underline, background `#edf1f7` | `TicketNavigation.tsx` |
+| Active link | Weight 700, 2 px red bottom border, background `#dce7f5` | `TicketNavigation.tsx` |
+| Mobile breakpoint | Below 900 px (MUI `md`) | MUI default |
+| Mobile panel | Left side, 280 px wide | `TicketNavigation.tsx` |
+| Font | "Source Sans 3", fallback Source Sans Pro, sans-serif | `nav-index.tsx` |
+| Nav items | Home, Tickets, Timesheet, Inquiries, Assignments, Reports, Swivel, Admin (Admin needs the Admin role) | `model/navigation.types.ts` |
+
+**Legacy issues found while reading (not carried forward):**
+
+- `TicketNavigation.tsx` and `navigation.interfaces.ts` import from `../types/navigation.types`. The folder is `model/`, not `types/`. The legacy build must work around this.
+- The nav items point to MVC pages such as `/Tickets` and `/TimeKeeping/Index`. None of these pages exist in the new app yet. Per the master handoff, features are designed one at a time, so this document does not invent them (see Section 9, Decision 1).
+
+---
+
+## 4. Prerequisites
+
+| Requirement | Check | Expected |
+|---|---|---|
+| Document 02 complete | Open [02-React-Foundation](../../setup/02-React-Foundation.md) | Status Complete |
+| `@/` alias works | `grep -n "@/" tsconfig.json` in `src/cgi-enterprise-ui` | Shows the `paths` entry |
+| Dev server starts | `npm run dev` in `src/cgi-enterprise-ui` | Home page loads at `http://localhost:5173/` |
+| Build passes | `npm run build` | Ends with no errors |
+
+---
+
+## 5. Current State Of The Theme (Read Before Step 2)
+
+`src/index.css` currently has three parts:
+
+1. `@import` lines for Tailwind, `tw-animate-css`, shadcn, and the Geist font. The Geist font is the shadcn default.
+2. A `:root` block with shadcn's neutral colors (`--background`, `--primary`, and so on). Tailwind and shadcn read these.
+3. A block of **starter variables** left over from the Vite template: `--text`, `--text-h`, `--bg`, `--code-bg`, `--accent`, `--accent-bg`, `--accent-border`, `--social-bg`, `--shadow`, `--sans`, `--heading`, `--mono`. These use purple (`170, 59, 255`). Nothing in shadcn reads them.
+
+Document 02 said the starter colors were removed. They were not removed completely. Step 2 removes them. Step 2 checks that nothing still uses them first.
+
+---
+
+## 6. Steps
+
+### 6.1 Theme Tokens
+
+#### Step 1: Confirm The Font And Starting Palette
+
+**What this step does:** The owner confirms the two theme choices in Section 9 (Decisions 2 and 3). Step 2 uses the answers.
+
+**Files changed:** None.
+
+**Why:** Colors and fonts are the first things users see. Every later component reads them, so they are decided first.
+
+**How:** Answer Decisions 2 and 3 in Section 9.
+
+**Expected result:** Both decisions show a choice in the Status column.
+
+**Result:** The theme inputs are known.
+
+---
+
+#### Step 2: Add Brand Tokens And Remove The Starter Variables
+
+**What this step does:** Adds the brand colors and font to Tailwind's `@theme inline` block. Removes the unused starter variables.
+
+**Files changed:** `src/index.css` (changed). The shadcn `:root` and `.dark` blocks are not changed.
+
+**Why:** Tailwind v4 reads `@theme inline` and creates a class for each token. A token named `--color-brand` creates `text-brand`, `bg-brand`, and `border-brand`. Putting the colors here means the header, footer, and login page all use one source.
+
+**How:**
+
+1. Check that nothing uses the starter variables. Run this in `src/cgi-enterprise-ui`:
+
+   ```bash
+   grep -rn "var(--text\|var(--bg\|var(--accent\|var(--social\|var(--code\|var(--sans\|var(--heading\|var(--mono\|var(--shadow" src
+   ```
+
+   Expected result: no output. If any file prints, stop. Do not delete the variable until the file is changed.
+
+2. Open `src/index.css`. Find the existing `@theme inline { ... }` block that shadcn created. Add these lines inside it. Do not add a second `@theme inline` block.
+
+   ```css
+   --color-brand: #e2001a;
+   --color-brand-ink: #1b2733;
+   --color-nav-hover: #edf1f7;
+   --color-nav-active: #dce7f5;
+   --color-divider: #c6d6e9;
+   --color-footer: #f8f9fa;
+   --font-sans: "Source Sans 3", "Source Sans Pro", sans-serif;
+   ```
+
+   If Decision 2 chooses Geist, leave `--font-sans` out. The Geist font is already set.
+
+3. In the same file, delete the starter variables from the `:root` block (the list in Section 5, item 3). Delete the `font:`, `letter-spacing`, `color`, `background`, `color-scheme`, `font-synthesis`, `text-rendering`, and `-webkit-` lines that belong to that starter block. Keep the shadcn variables (`--background`, `--primary`, and so on).
+
+4. If Decision 2 chooses Source Sans 3, install the font package once:
+
+   ```bash
+   npm install @fontsource-variable/source-sans-3
+   ```
+
+   Then replace the `@import "@fontsource-variable/geist";` line with `@import "@fontsource-variable/source-sans-3";`.
+
+**Expected result:** `grep -n "brand" src/index.css` shows the new tokens. The starter purple does not appear anywhere. The file still starts with the Tailwind import.
+
+**Result:** Tailwind creates the classes `text-brand`, `bg-brand`, `text-brand-ink`, `bg-nav-hover`, `bg-nav-active`, `border-divider`, and `bg-footer`. The font is set for the whole page.
+
+---
+
+### 6.2 Header Layout
+
+#### Step 3: Add The shadcn Sheet Component
+
+**What this step does:** Adds the side panel component used by the mobile menu.
+
+**Files changed:** `src/components/ui/sheet.tsx` (created by the shadcn CLI).
+
+**Why:** The mobile menu needs a panel that slides in from the left, traps focus, and closes on Escape. `Sheet` already does this. Writing it by hand would be error-prone.
+
+**How:** In `src/cgi-enterprise-ui`, run:
+
+```bash
+npx shadcn@latest add sheet
+```
+
+**Expected result:** The command prints `src/components/ui/sheet.tsx`. The file exists.
+
+**Result:** `Sheet`, `SheetTrigger`, `SheetContent`, and `SheetClose` can be imported from `@/components/ui/sheet`.
+
+---
+
+#### Step 4: Create The Navigation Item List
+
+**What this step does:** Creates one file that lists the nav items. The file is empty at first.
+
+**Files changed:** `src/config/nav-items.ts` (created).
+
+**Why:** The header renders whatever list it is given. The list lives in one place, so adding a feature means adding one line here. The legacy list is not copied (see Section 3, issues).
+
+**How:** Create `src/config/nav-items.ts` with this content:
+
+```ts
+// One entry per page in the app. Each feature adds its own entry when it is built.
+export type NavItem = {
+  label: string
+  to: string
+  requireAdmin?: boolean
+}
+
+export const navItems: readonly NavItem[] = []
+```
+
+**Expected result:** The file exists. `npm run build` still passes.
+
+**Result:** The list exists and is empty. The header shows only the brand until a feature adds an entry. Section 9, Decision 1 controls this.
+
+---
+
+#### Step 5: Create The Header Component
+
+**What this step does:** Creates the header with the brand on the left and the nav links next to it. The links are shown only on wide screens.
+
+**Files changed:** `src/components/layout/site-header.tsx` (created).
+
+**Why:** The header is the top of every page. Its layout is simple, so it is one component with no state. The mobile menu is a separate component (Step 6) so the header stays readable.
+
+**How:** Create `src/components/layout/site-header.tsx` with this content:
+
+```tsx
+import { Link } from '@tanstack/react-router'
+import { MobileNav } from '@/components/layout/mobile-nav'
+import type { NavItem } from '@/config/nav-items'
+
+type SiteHeaderProps = {
+  items?: readonly NavItem[]
+}
+
+export function SiteHeader({ items = [] }: SiteHeaderProps) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-divider bg-white">
+      <div className="flex h-12 items-center gap-2 px-4 sm:px-6">
+        <MobileNav items={items} />
+
+        <Link to="/" className="text-2xl font-extrabold leading-none text-brand">
+          CGI
+        </Link>
+
+        {items.length > 0 && (
+          <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
+            {items.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="rounded-none border-b-2 border-transparent px-3 py-1 font-medium text-brand-ink hover:bg-nav-hover hover:underline"
+                activeProps={{
+                  className:
+                    'rounded-none border-b-2 border-brand px-3 py-1 font-bold text-brand-ink bg-nav-active',
+                }}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </div>
+    </header>
+  )
+}
+```
+
+Notes on the code:
+
+- `h-12` is 48 pixels. It matches the legacy header.
+- `hidden md:flex` means the nav is hidden below 768 pixels and shown above it. The mobile menu takes over below that width.
+- `activeProps` applies its classes when the link matches the current page. It replaces the legacy `isPathActive` function.
+- The two class strings are written out in full on purpose (see Section 2.1).
+
+**Expected result:** The file exists. `npm run build` shows an error only about the missing `mobile-nav` file. That error goes away in Step 6.
+
+**Result:** The header is ready. It is not yet shown on any page.
+
+---
+
+### 6.3 Mobile Menu
+
+#### Step 6: Create The Mobile Menu
+
+**What this step does:** Creates a menu button for narrow screens. It opens a panel with the same nav items.
+
+**Files changed:** `src/components/layout/mobile-nav.tsx` (created).
+
+**Why:** Below 768 pixels there is no room for the nav links. A menu button keeps them reachable. The legacy app used the same approach at 900 pixels.
+
+**How:** Create `src/components/layout/mobile-nav.tsx` with this content:
+
+```tsx
+import { Link } from '@tanstack/react-router'
+import { Menu } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet'
+import type { NavItem } from '@/config/nav-items'
+
+type MobileNavProps = {
+  items: readonly NavItem[]
+}
+
+export function MobileNav({ items }: MobileNavProps) {
+  if (items.length === 0) {
+    return null
+  }
+
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation">
+          <Menu />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-[280px]">
+        <div className="px-4 pt-6 text-2xl font-extrabold text-brand">CGI</div>
+        <nav aria-label="Main mobile" className="mt-4 flex flex-col">
+          {items.map((item) => (
+            <SheetClose asChild key={item.to}>
+              <Link
+                to={item.to}
+                className="px-4 py-3 font-medium text-brand-ink hover:bg-nav-hover"
+                activeProps={{ className: 'px-4 py-3 font-bold text-brand-ink bg-nav-active' }}
+              >
+                {item.label}
+              </Link>
+            </SheetClose>
+          ))}
+        </nav>
+      </SheetContent>
+    </Sheet>
+  )
+}
+```
+
+Notes on the code:
+
+- `if (items.length === 0) return null` means nothing renders. A component that returns `null` renders nothing, like an empty Razor partial.
+- `SheetClose asChild` wraps each link. Tapping a link closes the panel as the page changes.
+- `lucide-react` provides the icon. It is already installed by shadcn.
+
+**Expected result:** The file exists. With `items` empty, no menu button appears.
+
+**Result:** The mobile menu is ready. It appears once an item exists.
+
+---
+
+### 6.4 Wire The Header Into The App
+
+#### Step 7: Show The Header On Every Page
+
+**What this step does:** Puts the header above the page content in the root route.
+
+**Files changed:** `src/routes/__root.tsx` (changed).
+
+**Why:** The root route wraps every page. Putting the header here means every page gets it with no extra code.
+
+**How:** Replace the contents of `src/routes/__root.tsx` with:
+
+```tsx
+import { createRootRoute, Outlet } from '@tanstack/react-router'
+import { SiteHeader } from '@/components/layout/site-header'
+
+export const Route = createRootRoute({
+  component: () => (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <Outlet />
+    </div>
+  ),
+})
+```
+
+Notes on the code:
+
+- `min-h-screen` makes the layout at least the height of the window. Document 04 adds the footer to the same layout with `mt-auto`.
+- `<Outlet />` is where the current page appears. It is the same role as `@RenderBody()` in a Razor layout.
+
+**Expected result:** Run `npm run dev`. Open `http://localhost:5173/`. The header shows the red **CGI** on the left. The home card appears under it.
+
+**Result:** The header shows on every page.
+
+---
+
+## 7. Verification
+
+Run these in `src/cgi-enterprise-ui` unless stated otherwise.
+
+| Check | Command or action | Expected result |
+|---|---|---|
+| Build | `npm run build` | Ends with no errors |
+| Starter variables gone | `grep -rn "var(--accent\|var(--text\|var(--sans" src` | No output |
+| Header height | Open the dev server. In browser dev tools, select the `header` element. | Computed height is 48 px |
+| Brand color | Inspect the "CGI" text | Color is `rgb(226, 0, 26)` |
+| Font | Inspect the body | Font family starts with the chosen font |
+| Empty nav | Look at the header on a wide window | Only the brand is shown. No nav links, no menu button. |
+| Mobile menu (test only) | Temporarily add two items to `navItems` (for example `{ label: 'Test', to: '/' }` and `{ label: 'Test 2', to: '/' }`). Resize the window below 768 pixels. | Menu button appears. Panel opens from the left and is 280 pixels wide. Clicking an item closes the panel. |
+| Active link (test only) | With the two test items, open `/` | "Test" is bold with a red bottom border. |
+| Remove test items | Set `navItems` back to `[]` | Menu button and links disappear again. |
+
+The mobile and active-link checks use test items on purpose. The real list stays empty until a feature adds one.
+
+---
+
+## 8. Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `text-brand` has no effect | Token name wrong | The token must be `--color-brand` inside `@theme inline`. Check spelling. |
+| Header scrolls away | A parent element has `overflow: hidden` | Check `__root.tsx`. The header has `sticky`, so its parent must not clip it. |
+| Active link is not bold | `activeProps` not set, or the path does not match | Confirm the `to` value equals the route path. |
+| `Cannot find module '@/components/ui/sheet'` | Step 3 not run | Run `npx shadcn@latest add sheet`. |
+| `Cannot find module '@/config/nav-items'` | Alias missing | See document 02, Step 6. |
+| Font looks like the system font | Font package not imported, or `--font-sans` not set | Check Step 2, item 4. Restart `npm run dev`. |
+| `Each child in a list should have a unique "key" prop` | Two items share a `to` value | Give each nav item a unique `to`. |
+
+---
+
+## 9. Owner Decisions
+
+| # | Decision | Options | Recommended | Needed before | Status |
+|---|---|---|---|---|---|
+| 1 | Which nav items exist, and which show before sign-in | (a) Start empty. Each feature adds its item. (b) Copy the legacy list. | (a). Legacy pages do not exist in the new app. Showing them would lead to pages that do not work. | Step 4 | Decided: (a) |
+| 2 | Font | (a) Source Sans 3, matches K2 users. (b) Geist, the shadcn default. | (a) | Step 2 | Decided: (a) |
+| 3 | Starting palette | (a) Legacy colors (red `#e2001a`, slate text). (b) shadcn neutral palette, change later. | (a). Matches legacy. The full custom palette is still open in document 02, Decision 2. | Step 2 | Decided: (a) |
+| 4 | Remove the starter variables in `index.css` | (a) Remove, after the grep check. (b) Keep. | (a) | Step 2 | Decided: (a) |
+
+---
+
+## 10. Source Control
+
+| File or folder | Commit? | Why |
+|---|---|---|
+| `src/index.css` | Yes | Theme source |
+| `src/components/ui/sheet.tsx` | Yes | Generated shadcn component. The project owns it. |
+| `src/config/nav-items.ts` | Yes | App config |
+| `src/components/layout/*.tsx` | Yes | App components |
+| `src/routes/__root.tsx` | Yes | App route |
+| `node_modules/` | No | Ignored by the root `.gitignore` |
+
+---
+
+## 11. Completion Checklist
+
+- [ ] Decisions 1 to 4 answered in Section 9.
+- [ ] Step 1: Font and palette confirmed.
+- [ ] Step 2: Brand tokens added. Starter variables removed. The grep in Step 2 prints nothing.
+- [ ] Step 3: `sheet.tsx` created.
+- [ ] Step 4: `nav-items.ts` created with an empty list.
+- [ ] Step 5: `site-header.tsx` created.
+- [ ] Step 6: `mobile-nav.tsx` created.
+- [ ] Step 7: `__root.tsx` shows the header. `npm run dev` shows the CGI brand.
+- [ ] Verification table in Section 7 passed, including the test-item checks.
+- [ ] Test items removed from `navItems`.
+
+When every box is checked, continue to [02 - Footer](02-Footer.md).

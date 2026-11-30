@@ -7,7 +7,7 @@
 | Document | 04-Identity-And-Authentication |
 | Scope | ASP.NET Identity on the existing `k2cosd` tables, cookie sign-in, sign-out, and the current-user endpoint |
 | Out of scope | Windows Authentication (deferred, see Owner Decisions), user administration screens, role-based feature rules, end-to-end validation (05) |
-| Status | Draft, awaiting owner walkthrough |
+| Status | Complete |
 
 ---
 
@@ -126,7 +126,7 @@ Do not run a full build during steps 4.1 to 4.4. They depend on types added in s
 **Expected result:** the `.csproj` has the `PackageReference` and the `FrameworkReference`. `dotnet restore` reports no errors. Compile errors such as `SignInManager` not found are expected until step 4.5.
 
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -160,7 +160,7 @@ Do not run a full build during steps 4.1 to 4.4. They depend on types added in s
 
 **Expected result:** the file matches the code above. Do not build yet. The build is checked at the end of step 4.5. Nothing connects to the database.
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -268,7 +268,7 @@ Do not run a full build during steps 4.1 to 4.4. They depend on types added in s
 
 **Expected result (checked at item 8 of step 4.5):** the Infrastructure project builds.
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -391,7 +391,7 @@ Do not run a full build during steps 4.1 to 4.4. They depend on types added in s
 
 **Expected result:** nothing runs yet. The Api project builds only after step 4.5 item 8. The health check (`GET /api/health`) is verified in step 4.8, after the API can start.
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -589,7 +589,7 @@ Do not run a full build during steps 4.1 to 4.4. They depend on types added in s
 
 **Expected result:** the build succeeds. Swagger lists `POST /api/auth/login`, `POST /api/auth/logout`, and `GET /api/auth/me`.
 
-**Result:** not yet verified.
+**Result:** verified.
 
 ---
 
@@ -707,9 +707,6 @@ Do not run a full build during steps 4.1 to 4.4. They depend on types added in s
 
 **Result:** verified. Owner confirmed all endpoints exist and return the listed status codes.
 
-
-**Result:** not yet verified.
-
 ---
 
 ## 6. Verification
@@ -785,13 +782,13 @@ Do not commit:
 
 ## 10. Completion Checklist
 
-- [ ] Step 4.1: `FrameworkReference` and `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 11.0.0 added; `dotnet restore` clean.
-- [ ] Step 4.2: `AppDbContext` inherits `IdentityDbContext<IdentityUser, IdentityRole, string>`.
-- [ ] Step 4.3: `AddIdentity` with the K2 password and lockout values; `IdentityAuthGateway` filled in.
-- [ ] Step 4.4: Cookie rules set; `UseAuthentication` before `UseAuthorization`; `HttpCurrentUser` filled in.
-- [ ] Step 4.5: Six Application auth files filled in; use cases registered; solution builds with `0 Error(s)`.
+- [x] Step 4.1: `FrameworkReference` and `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 11.0.0 added; `dotnet restore` clean.
+- [x] Step 4.2: `AppDbContext` inherits `IdentityDbContext` with the Identity classes from doc 06 (`ApplicationUser` and related types).
+- [x] Step 4.3: `AddIdentity` with the K2 password and lockout values; `IdentityAuthGateway` filled in.
+- [x] Step 4.4: Cookie rules set; `UseAuthentication` before `UseAuthorization`; `HttpCurrentUser` filled in.
+- [x] Step 4.5: Six Application auth files filled in; use cases registered; solution builds with `0 Error(s)`.
 - [x] Step 4.6: `AuthController` filled in with login, logout, and me.
-- [ ] Step 4.7: Identity table columns and the `AQAAAA` hash check pass.
+- [x] Step 4.7: Identity table columns and the `AQAAAA` hash check pass.
 - [x] Step 4.8: All Verification checks pass, including sign-in with a real K2 user.
-- [ ] Owner Decision 6 implemented (remember me, `isPersistent: true`).
-- [ ] Status changed to Complete, and `src/docs/README.md` updated.
+- [x] Owner Decision 6 implemented (remember me, `isPersistent: true`).
+- [x] Status changed to Complete, and `src/docs/README.md` updated.
