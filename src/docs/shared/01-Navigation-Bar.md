@@ -1,6 +1,6 @@
 # 01 - Navigation Bar
 
-**Navigation:** [Documentation Index](../../README.md) | [Feature Index](README.md) | [Documentation Standard](../../Documentation-Standard.md) | Previous: none | Next: [02 - Footer](02-Footer.md)
+**Navigation:** [Documentation Index](../README.md) | [Feature Index](../features/login/README.md) | [Documentation Standard](../Documentation-Standard.md) | Previous: [00 - Theme Primer](00-Theme-Primer.md) | Next: [02 - Footer](02-Footer.md)
 
 | | |
 |---|---|
@@ -92,7 +92,7 @@ These values come from the legacy files in `K2.Presentation/wwwroot/react/apps/n
 
 | Requirement | Check | Expected |
 |---|---|---|
-| Document 02 complete | Open [02-React-Foundation](../../setup/02-React-Foundation.md) | Status Complete |
+| Document 02 complete | Open [02-React-Foundation](../setup/02-React-Foundation.md) | Status Complete |
 | `@/` alias works | `grep -n "@/" tsconfig.json` in `src/cgi-enterprise-ui` | Shows the `paths` entry |
 | Dev server starts | `npm run dev` in `src/cgi-enterprise-ui` | Home page loads at `http://localhost:5173/` |
 | Build passes | `npm run build` | Ends with no errors |
@@ -139,39 +139,15 @@ Document 02 said the starter colors were removed. They were not removed complete
 
 **Why:** Tailwind v4 reads `@theme inline` and creates a class for each token. A token named `--color-brand` creates `text-brand`, `bg-brand`, and `border-brand`. Putting the colors here means the header, footer, and login page all use one source.
 
-**How:**
+**How:** Follow [00 - Theme Primer](00-Theme-Primer.md) in this order:
 
-1. Check that nothing uses the starter variables. Run this in `src/cgi-enterprise-ui`:
+1. Section 6.1: run the starter-token check. Expected result: no output.
+2. Section 6.2: remove the starter element rules (`#root`, `h1`, `p`, `code`, and so on).
+3. Section 6.3: remove the starter block in `:root` and the OS dark-mode block.
+4. Section 6.4: apply the font decision (Source Sans 3, Decision 2 in Section 9).
+5. Sections 6.5 and 7: add the brand tokens inside the existing `@theme inline` block.
 
-   ```bash
-   grep -rn "var(--text\|var(--bg\|var(--accent\|var(--social\|var(--code\|var(--sans\|var(--heading\|var(--mono\|var(--shadow" src
-   ```
-
-   Expected result: no output. If any file prints, stop. Do not delete the variable until the file is changed.
-
-2. Open `src/index.css`. Find the existing `@theme inline { ... }` block that shadcn created. Add these lines inside it. Do not add a second `@theme inline` block.
-
-   ```css
-   --color-brand: #e2001a;
-   --color-brand-ink: #1b2733;
-   --color-nav-hover: #edf1f7;
-   --color-nav-active: #dce7f5;
-   --color-divider: #c6d6e9;
-   --color-footer: #f8f9fa;
-   --font-sans: "Source Sans 3", "Source Sans Pro", sans-serif;
-   ```
-
-   If Decision 2 chooses Geist, leave `--font-sans` out. The Geist font is already set.
-
-3. In the same file, delete the starter variables from the `:root` block (the list in Section 5, item 3). Delete the `font:`, `letter-spacing`, `color`, `background`, `color-scheme`, `font-synthesis`, `text-rendering`, and `-webkit-` lines that belong to that starter block. Keep the shadcn variables (`--background`, `--primary`, and so on).
-
-4. If Decision 2 chooses Source Sans 3, install the font package once:
-
-   ```bash
-   npm install @fontsource-variable/source-sans-3
-   ```
-
-   Then replace the `@import "@fontsource-variable/geist";` line with `@import "@fontsource-variable/source-sans-3";`.
+Each group is checked before the next. The primer explains what every line does.
 
 **Expected result:** `grep -n "brand" src/index.css` shows the new tokens. The starter purple does not appear anywhere. The file still starts with the Tailwind import.
 
