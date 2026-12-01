@@ -17,6 +17,18 @@ This is the starting point for all project documentation. Each entry links only 
 | 05 | [Foundation Validation](setup/05-Foundation-Validation.md) | Complete |
 | 06 | [Data Model And Scaffolding](setup/06-Data-Model-And-Scaffolding.md) | Complete |
 
+## Shared Foundations
+
+| # | Document | Status |
+|---|---|---|
+| 00 | [Theme Primer](shared/00-Theme-Primer.md) | Code implemented, browser check pending |
+| 01 | [Navigation Bar](shared/01-Navigation-Bar.md) | Code implemented, browser check pending |
+| 02 | [Footer](shared/02-Footer.md) | Code implemented, browser check pending |
+
+## Features
+
+- [Login](features/login/README.md)
+
 ## Later
 
 - Architecture

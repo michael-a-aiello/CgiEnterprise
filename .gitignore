@@ -14,6 +14,7 @@ riderModule.iml
 node_modules/
 src/cgi-enterprise-ui/dist/
 src/cgi-enterprise-ui/.tanstack/
+src/cgi-enterprise-ui/.env.local
 
 # Local secrets and overrides (see 03)
 appsettings.Development.local.json

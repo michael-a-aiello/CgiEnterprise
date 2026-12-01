@@ -3,7 +3,7 @@
      BUTTON BASE TOKENS
      ========================= */
   --btn-radius: 8px;
-  --btn-border: var(--bg-color-border);
+  --btn-border: var(--cgi-color-border);
 
   /* Core Midnight palette – deep navy surfaces */
   --btn-gradient-1: #3a536f;
@@ -71,85 +71,86 @@
   --shadow-elev-1: 0 2px 6px rgba(0, 0, 0, 0.35);
 
   /* Midnight base */
-  --bg-primary-text: #d7dfeb;
-  --bg-color-text: #d7dfeb;
-  --bg-color-header-text: #e6efff;
-  --bg-color-border: #31435a;
-  --bg-color-border-soft: #3b4f68;
-  --bg-color-border-subtle: #2b3b51;
-  --bg-color-text-subtle: #b7c2d3;
-  --bg-color-text-muted: #c1ccdb;
-  --bg-color-text-meta: #9fb0c8;
-  --bg-color-text-strong: #f0f6ff;
-  --bg-color-text-title: #d9e4f2;
-  --bg-surface: #1c2635;
-  --bg-background: linear-gradient(180deg, #11171d 0%, #0f1419 60%, #0d1116 100%);
+  --primary-text: #d7dfeb;
+  --color-text: #d7dfeb;
+  --color-header-text: #e6efff;
+  --cgi-color-border: #31435a;
+  --color-border-soft: #3b4f68;
+  --color-border-subtle: #2b3b51;
+  --color-text-subtle: #b7c2d3;
+  --color-text-muted: #c1ccdb;
+  --color-text-meta: #9fb0c8;
+  --color-text-strong: #f0f6ff;
+  --color-text-title: #d9e4f2;
+  --cgi-surface: #1c2635;
+  --footer: #1c2635;
+  --cgi-background: linear-gradient(180deg, #11171d 0%, #0f1419 60%, #0d1116 100%);
 
   /* Midnight header gradient */
-  --bg-header-grad-start: #31455f;
-  --bg-header-grad-mid: #2b3c52;
-  --bg-header-grad-end: #243347;
-  --bg-header-hover-start: #3a536f;
-  --bg-header-hover-end: #2f445c;
-  --bg-header-sorted-start: #28486b;
-  --bg-header-sorted-end: #203a56;
+  --header-grad-start: #31455f;
+  --header-grad-mid: #2b3c52;
+  --header-grad-end: #243347;
+  --header-hover-start: #3a536f;
+  --header-hover-end: #2f445c;
+  --header-sorted-start: #28486b;
+  --header-sorted-end: #203a56;
 
   /* Midnight rows */
-  --bg-row-base: #1f2b3c;
-  --bg-row-odd: #223146;
-  --bg-row-even-start: #27384e;
-  --bg-row-even-end: #233247;
-  --bg-row-hover-start: #315175;
-  --bg-row-hover-end: #2b4361;
-  --bg-row-selected-start: #31496a;
-  --bg-row-selected-end: #2a3f59;
+  --row-base: #1f2b3c;
+  --row-odd: #223146;
+  --row-even-start: #27384e;
+  --row-even-end: #233247;
+  --row-hover-start: #315175;
+  --row-hover-end: #2b4361;
+  --row-selected-start: #31496a;
+  --row-selected-end: #2a3f59;
 
   /* Midnight accents */
-  --bg-focus-ring: #4ea1ff;
-  --bg-focus-ring-soft: rgba(78, 161, 255, 0.35);
-  --bg-filter-active: #274f7f;
-  --bg-filter-highlight: #4f4a2d;
-  --bg-filter-border-active: #4b89cc;
+  --focus-ring: #4ea1ff;
+  --focus-ring-soft: rgba(78, 161, 255, 0.35);
+  --filter-active: #274f7f;
+  --filter-highlight: #4f4a2d;
+  --filter-border-active: #4b89cc;
 
   /* Midnight neutrals */
-  --bg-control-icon: #9bb0c8;
-  --bg-surface-hover: #2a3a4f;
-  --bg-surface-hover-soft: #30435a;
-  --bg-surface-hover-subtle: #354a63;
+  --control-icon: #9bb0c8;
+  --surface-hover: #2a3a4f;
+  --surface-hover-soft: #30435a;
+  --surface-hover-subtle: #354a63;
 
   /* Midnight shadows */
-  --bg-shadow-inset-light: rgba(255, 255, 255, 0.08);
-  --bg-shadow-inset-medium: rgba(255, 255, 255, 0.1);
-  --bg-shadow-inset-strong: rgba(255, 255, 255, 0.14);
-  --bg-shadow-elev-1: rgba(0, 0, 0, 0.35);
-  --bg-shadow-elev-2: rgba(0, 0, 0, 0.45);
-  --bg-shadow-divider-strong: rgba(0, 0, 0, 0.45);
+  --shadow-inset-light: rgba(255, 255, 255, 0.08);
+  --shadow-inset-medium: rgba(255, 255, 255, 0.1);
+  --shadow-inset-strong: rgba(255, 255, 255, 0.14);
+  --cgi-shadow-elev-1: rgba(0, 0, 0, 0.35);
+  --shadow-elev-2: rgba(0, 0, 0, 0.45);
+  --shadow-divider-strong: rgba(0, 0, 0, 0.45);
 
   /* Midnight select */
-  --bg-select-border-hover: #5f7da0;
-  --bg-select-focus: #6e99c8;
-  --bg-select-focus-ring: rgba(110, 153, 200, 0.25);
-  --bg-select-focus-ring-soft: rgba(110, 153, 200, 0.35);
-  --bg-select-grad-mid: #334860;
-  --bg-select-grad-end: #2b3c52;
-  --bg-select-placeholder: #9ab0cb;
-  --bg-select-arrow: #9bb4d0;
-  --bg-select-panel-shadow: rgb(222 33 33 / 0.45);
-  --bg-select-search-wrap: #243246;
-  --bg-select-search-border: #415a78;
-  --bg-select-search-placeholder: #9bb0c7;
-  --bg-select-list-divider: #32465f;
-  --bg-select-scroll-thumb: #4d6684;
-  --bg-select-option-hover: #2f4f72;
-  --bg-select-option-hover-text: #edf4ff;
-  --bg-select-option-selected: #365d87;
-  --bg-select-option-selected-hover: #4271a3;
-  --bg-select-check: #a5c8ef;
-  --bg-select-no-results: #9fb1c8;
+  --select-border-hover: #5f7da0;
+  --select-focus: #6e99c8;
+  --select-focus-ring: rgba(110, 153, 200, 0.25);
+  --select-focus-ring-soft: rgba(110, 153, 200, 0.35);
+  --select-grad-mid: #334860;
+  --select-grad-end: #2b3c52;
+  --select-placeholder: #9ab0cb;
+  --select-arrow: #9bb4d0;
+  --select-panel-shadow: rgb(222 33 33 / 0.45);
+  --select-search-wrap: #243246;
+  --select-search-border: #415a78;
+  --select-search-placeholder: #9bb0c7;
+  --select-list-divider: #32465f;
+  --select-scroll-thumb: #4d6684;
+  --select-option-hover: #2f4f72;
+  --select-option-hover-text: #edf4ff;
+  --select-option-selected: #365d87;
+  --select-option-selected-hover: #4271a3;
+  --select-check: #a5c8ef;
+  --select-no-results: #9fb1c8;
 
   /* Midnight extra shadows */
-  --bg-shadow-elev-soft: rgba(0, 0, 0, 0.28);
-  --bg-shadow-inset-field: rgba(0, 0, 0, 0.35);
+  --shadow-elev-soft: rgba(0, 0, 0, 0.28);
+  --shadow-inset-field: rgba(0, 0, 0, 0.35);
 
   /* =========================
      ALERT TOKENS - Midnight Theme

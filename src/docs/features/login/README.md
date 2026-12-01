@@ -90,7 +90,7 @@ Paths are relative to `src/cgi-enterprise-ui/`. Each file is listed with the doc
 | `src/index.css` | Changed (brand tokens, starter cleanup, shadcn mapping) | 00, 01 (shared) |
 | `src/themes/*.css` | Created (six themes converted from SCSS, `k2` renamed `default`) | 00 (shared), Section 7.1 |
 | `src/config/themes.ts` | Created (theme registry: id, label, mode) | 00 (shared), Section 7.1 |
-| `src/components/theme/theme-provider.tsx` | Created (sets `data-theme` and `dark` class) | 00 (shared), Section 7.1 |
+| `src/components/theme/theme-provider.tsx` | Created (sets the `data-theme` attribute on the root element) | 00 (shared), Section 7.1 |
 | `src/components/theme/use-theme.ts` | Created (hook for the provider) | 00 (shared), Section 7.1 |
 | `src/components/ui/dropdown-menu.tsx` | Created by `shadcn add dropdown-menu` | 01 (shared), 6.4 |
 | `src/components/layout/settings-menu.tsx` | Created (gear icon, Theme submenu, User Settings) | 01 (shared), 6.4 |

@@ -3,7 +3,7 @@
      BUTTON BASE TOKENS
      ========================= */
   --btn-radius: 8px;
-  --btn-border: var(--bg-color-border);
+  --btn-border: var(--cgi-color-border);
 
   /* Core Ocean palette */
   --btn-gradient-1: #e6edf7;
@@ -81,87 +81,88 @@
   --shadow-elev-1: 0 2px 5px rgba(30, 60, 100, 0.15);
 
   /* Ocean base text and neutrals (renamed from the storybook source) */
-  --bg-primary-text: #0f1419;
-  --bg-color-text: #1e2327;
-  --bg-color-header-text: #2f4f84;
-  --bg-color-border: #b8c4d2;
-  --bg-color-border-soft: #d6dde6;
-  --bg-color-border-subtle: #eef3f9;
-  --bg-color-text-subtle: #5f6b75;
-  --bg-color-text-muted: #6b7782;
-  --bg-color-text-meta: #8fa1b2;
-  --bg-color-text-strong: #1a1d20;
-  --bg-color-text-title: #243340;
-  --bg-surface: #ffffff;
-  --bg-search-content: #f5f7fa;
-  --bg-background: linear-gradient(to top, #b8cfe5, #eaf1fb);
+  --primary-text: #0f1419;
+  --color-text: #1e2327;
+  --color-header-text: #2f4f84;
+  --cgi-color-border: #b8c4d2;
+  --color-border-soft: #d6dde6;
+  --color-border-subtle: #eef3f9;
+  --color-text-subtle: #5f6b75;
+  --color-text-muted: #6b7782;
+  --color-text-meta: #8fa1b2;
+  --color-text-strong: #1a1d20;
+  --color-text-title: #243340;
+  --cgi-surface: #ffffff;
+  --footer: #eef3f9;
+  --search-content: #f5f7fa;
+  --cgi-background: linear-gradient(to top, #b8cfe5, #eaf1fb);
 
   /* PROPOSED – not in the storybook source. Review in the design review. */
-  --bg-surface-ghost: #eef3f9;
+  --surface-ghost: #eef3f9;
 
   /* PROPOSED – header gradients (ocean blues) */
-  --bg-header-grad-start: #e6edf7;
-  --bg-header-grad-mid: #c7d6ea;
-  --bg-header-grad-end: #d6e1ef;
-  --bg-header-hover-start: #dde7f2;
-  --bg-header-hover-end: #a9c1dc;
-  --bg-header-sorted-start: #c7d6ea;
-  --bg-header-sorted-end: #b8cbe2;
+  --header-grad-start: #e6edf7;
+  --header-grad-mid: #c7d6ea;
+  --header-grad-end: #d6e1ef;
+  --header-hover-start: #dde7f2;
+  --header-hover-end: #a9c1dc;
+  --header-sorted-start: #c7d6ea;
+  --header-sorted-end: #b8cbe2;
 
   /* PROPOSED – table rows */
-  --bg-row-base: #ffffff;
-  --bg-row-odd: #eef3f9;
-  --bg-row-even-start: #e6edf7;
-  --bg-row-even-end: #e6edf7;
-  --bg-row-hover-start: #eef3f9;
-  --bg-row-hover-end: #dde7f2;
-  --bg-row-selected-start: #fff3cd;
-  --bg-row-selected-end: #fff3cd;
+  --row-base: #ffffff;
+  --row-odd: #eef3f9;
+  --row-even-start: #e6edf7;
+  --row-even-end: #e6edf7;
+  --row-hover-start: #eef3f9;
+  --row-hover-end: #dde7f2;
+  --row-selected-start: #fff3cd;
+  --row-selected-end: #fff3cd;
 
   /* PROPOSED – accents and focus */
-  --bg-focus-ring: #6382bf;
-  --bg-focus-ring-soft: rgba(99, 130, 191, 0.25);
-  --bg-filter-active: #dde7f2;
-  --bg-filter-highlight: #eee8aa;
-  --bg-filter-border-active: #6382bf;
+  --focus-ring: #6382bf;
+  --focus-ring-soft: rgba(99, 130, 191, 0.25);
+  --filter-active: #dde7f2;
+  --filter-highlight: #eee8aa;
+  --filter-border-active: #6382bf;
 
   /* PROPOSED – neutrals */
-  --bg-control-icon: #8fa1b2;
-  --bg-surface-hover: #eef3f9;
-  --bg-surface-hover-soft: #f3f6fa;
-  --bg-surface-hover-subtle: #f8fafc;
+  --control-icon: #8fa1b2;
+  --surface-hover: #eef3f9;
+  --surface-hover-soft: #f3f6fa;
+  --surface-hover-subtle: #f8fafc;
 
   /* PROPOSED – shadows */
-  --bg-shadow-inset-light: rgba(255, 255, 255, 0.55);
-  --bg-shadow-inset-medium: rgba(255, 255, 255, 0.35);
-  --bg-shadow-inset-strong: rgba(255, 255, 255, 0.65);
-  --bg-shadow-elev-1: rgba(30, 60, 100, 0.15);
-  --bg-shadow-elev-2: rgba(30, 60, 100, 0.25);
-  --bg-shadow-divider-strong: rgba(99, 130, 191, 0.35);
-  --bg-shadow-elev-soft: rgba(30, 60, 100, 0.1);
-  --bg-shadow-inset-field: rgba(0, 0, 0, 0.06);
+  --shadow-inset-light: rgba(255, 255, 255, 0.55);
+  --shadow-inset-medium: rgba(255, 255, 255, 0.35);
+  --shadow-inset-strong: rgba(255, 255, 255, 0.65);
+  --cgi-shadow-elev-1: rgba(30, 60, 100, 0.15);
+  --shadow-elev-2: rgba(30, 60, 100, 0.25);
+  --shadow-divider-strong: rgba(99, 130, 191, 0.35);
+  --shadow-elev-soft: rgba(30, 60, 100, 0.1);
+  --shadow-inset-field: rgba(0, 0, 0, 0.06);
 
   /* PROPOSED – select and dropdown surfaces */
-  --bg-select-border-hover: #8fa1b2;
-  --bg-select-focus: #6382bf;
-  --bg-select-focus-ring: rgba(99, 130, 191, 0.2);
-  --bg-select-focus-ring-soft: rgba(99, 130, 191, 0.3);
-  --bg-select-grad-mid: #c7d6ea;
-  --bg-select-grad-end: #eef3f9;
-  --bg-select-placeholder: #8fa1b2;
-  --bg-select-arrow: #243340;
-  --bg-select-panel-shadow: rgba(30, 60, 100, 0.25);
-  --bg-select-search-wrap: #f5f7fa;
-  --bg-select-search-border: #d6dde6;
-  --bg-select-search-placeholder: #6b7782;
-  --bg-select-list-divider: #dde7f2;
-  --bg-select-scroll-thumb: #a9c1dc;
-  --bg-select-option-hover: #dde7f2;
-  --bg-select-option-hover-text: #1e2327;
-  --bg-select-option-selected: #c7d6ea;
-  --bg-select-option-selected-hover: #a9c1dc;
-  --bg-select-check: #4f6d9a;
-  --bg-select-no-results: #6b7782;
+  --select-border-hover: #8fa1b2;
+  --select-focus: #6382bf;
+  --select-focus-ring: rgba(99, 130, 191, 0.2);
+  --select-focus-ring-soft: rgba(99, 130, 191, 0.3);
+  --select-grad-mid: #c7d6ea;
+  --select-grad-end: #eef3f9;
+  --select-placeholder: #8fa1b2;
+  --select-arrow: #243340;
+  --select-panel-shadow: rgba(30, 60, 100, 0.25);
+  --select-search-wrap: #f5f7fa;
+  --select-search-border: #d6dde6;
+  --select-search-placeholder: #6b7782;
+  --select-list-divider: #dde7f2;
+  --select-scroll-thumb: #a9c1dc;
+  --select-option-hover: #dde7f2;
+  --select-option-hover-text: #1e2327;
+  --select-option-selected: #c7d6ea;
+  --select-option-selected-hover: #a9c1dc;
+  --select-check: #4f6d9a;
+  --select-no-results: #6b7782;
 
   /* =========================
      ALERT TOKENS - Ocean Theme

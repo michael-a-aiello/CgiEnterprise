@@ -3,7 +3,7 @@
      BUTTON BASE TOKENS
      ========================= */
   --btn-radius: 8px;
-  --btn-border: var(--bg-color-border);
+  --btn-border: var(--cgi-color-border);
 
   /* Core CGI palette – neutral steel with red accent */
   --btn-gradient-1: #f3f4f6;
@@ -71,99 +71,100 @@
   --shadow-elev-1: 0 1px 3px rgba(0, 0, 0, 0.08);
 
   /* === CGI base text & neutrals === */
-  --bg-primary-text: #0f1419;
-  --bg-color-text: #3a3a3a;
-  --bg-color-header-text: #e31937;
-  --bg-color-border: #bfc7cd;
-  --bg-color-border-soft: #d6dbe0;
-  --bg-color-border-subtle: #eaedf0;
-  --bg-color-text-subtle: #666;
-  --bg-color-text-muted: #555;
-  --bg-color-text-meta: #888;
-  --bg-color-text-strong: #2e2e2e;
-  --bg-color-text-title: #333;
-  --bg-surface: #ffffff;
-  --bg-background: linear-gradient(180deg, #f3f4f6 0%, #f0f2f4 55%, #e9ecf0 100%);
+  --primary-text: #0f1419;
+  --color-text: #3a3a3a;
+  --color-header-text: #e31937;
+  --cgi-color-border: #bfc7cd;
+  --color-border-soft: #d6dbe0;
+  --color-border-subtle: #eaedf0;
+  --color-text-subtle: #666;
+  --color-text-muted: #555;
+  --color-text-meta: #888;
+  --color-text-strong: #2e2e2e;
+  --color-text-title: #333;
+  --cgi-surface: #ffffff;
+  --footer: #f8f9fa;
+  --cgi-background: linear-gradient(180deg, #f3f4f6 0%, #f0f2f4 55%, #e9ecf0 100%);
 
   /* === Header surfaces (Steel, CGI-compatible) === */
-  --bg-header-grad-start: #f6f7f9;
-  --bg-header-grad-mid: #e3e7eb;
-  --bg-header-grad-end: #f0f2f5;
+  --header-grad-start: #f6f7f9;
+  --header-grad-mid: #e3e7eb;
+  --header-grad-end: #f0f2f5;
 
-  --bg-header-hover-start: #ffffff;
-  --bg-header-hover-end: #edf1f5;
+  --header-hover-start: #ffffff;
+  --header-hover-end: #edf1f5;
 
   /* Sorted header gets CGI accent wash */
-  --bg-header-sorted-start: #fdebed;
-  --bg-header-sorted-end: #f9d2d7;
+  --header-sorted-start: #fdebed;
+  --header-sorted-end: #f9d2d7;
 
   /* === Table rows === */
-  --bg-row-base: #fafbfc;
-  --bg-row-odd: #ffffff;
+  --row-base: #fafbfc;
+  --row-odd: #ffffff;
 
-  --bg-row-even-start: #f0f2f5;
-  --bg-row-even-end: #e6eaee;
+  --row-even-start: #f0f2f5;
+  --row-even-end: #e6eaee;
 
-  --bg-row-hover-start: #fdebed;
-  --bg-row-hover-end: #f7c7ce;
-  --bg-row-selected-start: #fce1e4;
-  --bg-row-selected-end: #f3c3cb;
+  --row-hover-start: #fdebed;
+  --row-hover-end: #f7c7ce;
+  --row-selected-start: #fce1e4;
+  --row-selected-end: #f3c3cb;
 
   /* === CGI accents & focus === */
-  --bg-focus-ring: #e31937;
-  --bg-focus-ring-soft: rgba(227, 25, 55, 0.35);
+  --focus-ring: #e31937;
+  --focus-ring-soft: rgba(227, 25, 55, 0.35);
 
-  --bg-filter-active: #fdebed;
-  --bg-filter-highlight: #fff3f4;
-  --bg-filter-border-active: #e31937;
+  --filter-active: #fdebed;
+  --filter-highlight: #fff3f4;
+  --filter-border-active: #e31937;
 
   /* === Neutrals === */
-  --bg-control-icon: #888;
-  --bg-surface-hover: #ededed;
-  --bg-surface-hover-soft: #f3f3f3;
-  --bg-surface-hover-subtle: #f7f7f7;
+  --control-icon: #888;
+  --surface-hover: #ededed;
+  --surface-hover-soft: #f3f3f3;
+  --surface-hover-subtle: #f7f7f7;
 
   /* === Shadows (desktop, not web) === */
-  --bg-shadow-inset-light: rgba(255, 255, 255, 0.85);
-  --bg-shadow-inset-medium: rgba(255, 255, 255, 0.8);
-  --bg-shadow-inset-strong: rgba(255, 255, 255, 0.9);
+  --shadow-inset-light: rgba(255, 255, 255, 0.85);
+  --shadow-inset-medium: rgba(255, 255, 255, 0.8);
+  --shadow-inset-strong: rgba(255, 255, 255, 0.9);
 
-  --bg-shadow-elev-1: rgba(0, 0, 0, 0.08);
-  --bg-shadow-elev-2: rgba(0, 0, 0, 0.12);
-  --bg-shadow-divider-strong: rgba(150, 150, 150, 0.35);
+  --cgi-shadow-elev-1: rgba(0, 0, 0, 0.08);
+  --shadow-elev-2: rgba(0, 0, 0, 0.12);
+  --shadow-divider-strong: rgba(150, 150, 150, 0.35);
 
   /* === Select / inputs (CGI tuned) === */
-  --bg-select-border-hover: #e31937;
-  --bg-select-focus: #e31937;
-  --bg-select-focus-ring: rgba(227, 25, 55, 0.2);
-  --bg-select-focus-ring-soft: rgba(227, 25, 55, 0.3);
+  --select-border-hover: #e31937;
+  --select-focus: #e31937;
+  --select-focus-ring: rgba(227, 25, 55, 0.2);
+  --select-focus-ring-soft: rgba(227, 25, 55, 0.3);
 
-  --bg-select-grad-mid: #e6eaee;
-  --bg-select-grad-end: #f3f5f7;
+  --select-grad-mid: #e6eaee;
+  --select-grad-end: #f3f5f7;
 
-  --bg-select-placeholder: #999;
-  --bg-select-arrow: #6a6a6a;
+  --select-placeholder: #999;
+  --select-arrow: #6a6a6a;
 
-  --bg-select-panel-shadow: rgba(0, 0, 0, 0.16);
-  --bg-select-search-wrap: #f6f7f9;
-  --bg-select-search-border: #cfd6dc;
-  --bg-select-search-placeholder: #aaa;
+  --select-panel-shadow: rgba(0, 0, 0, 0.16);
+  --select-search-wrap: #f6f7f9;
+  --select-search-border: #cfd6dc;
+  --select-search-placeholder: #aaa;
 
-  --bg-select-list-divider: #dde2e7;
-  --bg-select-scroll-thumb: #c7cdd3;
+  --select-list-divider: #dde2e7;
+  --select-scroll-thumb: #c7cdd3;
 
-  --bg-select-option-hover: #fdebed;
-  --bg-select-option-hover-text: #3a3a3a;
+  --select-option-hover: #fdebed;
+  --select-option-hover-text: #3a3a3a;
 
-  --bg-select-option-selected: #f9d2d7;
-  --bg-select-option-selected-hover: #f4b9c1;
+  --select-option-selected: #f9d2d7;
+  --select-option-selected-hover: #f4b9c1;
 
-  --bg-select-check: #e31937;
-  --bg-select-no-results: #999;
+  --select-check: #e31937;
+  --select-no-results: #999;
 
   /* === Extra === */
-  --bg-shadow-elev-soft: rgba(0, 0, 0, 0.06);
-  --bg-shadow-inset-field: rgba(0, 0, 0, 0.05);
+  --shadow-elev-soft: rgba(0, 0, 0, 0.06);
+  --shadow-inset-field: rgba(0, 0, 0, 0.05);
 
   /* =========================
      ALERT TOKENS - CGI Theme
