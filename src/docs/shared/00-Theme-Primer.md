@@ -328,7 +328,7 @@ Delete the lines marked **Remove** in Section 5.2, and the `@media (prefers-colo
 
 ### 6.4 Replace The Font Line
 
-If Decision 2 chooses Source Sans 3, follow document 01, Step 2, Item 4 (install the package, change the import, change `--font-sans`).
+The font change is in document 01, Step 2, Item 4. It installs the package, changes the import, and changes `--font-sans`.
 
 ### 6.5 Add The Brand Tokens
 
@@ -370,7 +370,7 @@ The owner has six themes in `k2-storybook/src/themes`. Each one is a block of CS
 
 ```css
 :root[data-bg-theme="cgi"] {
-  --bg-surface: #ffffff;
+  --cgi-surface: #ffffff;
   --btn-primary-mid: #e2001a;
   /* ... about 130 more ... */
 }
@@ -387,40 +387,40 @@ The owner has six themes in `k2-storybook/src/themes`. Each one is a block of CS
 | `cgi-dark.scss` | 134 | Dark | |
 | `midnight.scss` | 133 | Dark | |
 | `nimbus.scss` | 134 | Light | |
-| `ocean.scss` | 88 | Light | Incomplete, see Step 5 |
+| `ocean.css` | 88 | Light | Complete. All tokens match the storybook values. |
 
 **Step 3 - Rename `k2` to `default`.** Rename the file to `default.css`, change the selector to `data-theme="default"`, and use `default` everywhere else. The other names stay as they are.
 
 **Step 4 - Convert from SCSS to CSS.** The project has no Sass. Rename the files to `.css` and fix these lines:
-- `cgi.scss` line 149 `//--bg-select-panel-shadow: ...` must become `/* ... */`. Plain CSS does not support `//` comments.
-- `cgi.scss` line 150 `--bg-select-panel-shadow: rgb(255 0 0);` is a leftover test value. It makes the dropdown shadow bright red. Line 149 holds the real value, `rgba(0, 0, 0, 0.16)`, commented out. **Decided:** delete line 150 and uncomment line 149.
+- `cgi.scss` line 149 `//--select-panel-shadow: ...` must become `/* ... */`. Plain CSS does not support `//` comments.
+- `cgi.scss` line 150 `--select-panel-shadow: rgb(255 0 0);` is a leftover test value. It makes the dropdown shadow bright red. Line 149 holds the real value, `rgba(0, 0, 0, 0.16)`, commented out. **Decided:** delete line 150 and uncomment line 149.
 
 **Step 5 - Fix `ocean`.** `ocean` is the weakest file:
-- It uses unprefixed names (`--primary-text`, `--background`, `--surface`) that do not match the other five. Rename them to the `--bg-*` and `--btn-*` names.
-- `--background` is a gradient. shadcn also uses `--background` for a plain color, so the two clash. Rename it to `--bg-background`.
+- It uses unprefixed names (`--primary-text`, `--background`, `--surface`) that do not match the other five. Rename them to the generic and `--btn-*` names.
+- `--background` is a gradient. shadcn also uses `--background` for a plain color, so the two clash. Rename it to `--cgi-background`.
 - It has 88 tokens, while the others have about 133. The missing tokens fall back to nothing. **Owner decision:** complete it or drop it.
 
 **Step 6 - Avoid the `--color-` clash.** Tailwind v4 reserves `--color-*` for its theme namespace. Every theme file sets `--color-border`, and `ocean` also sets `--color-text`, `--color-text-muted`, and others. These names have two problems:
 1. Because `:root[data-theme]` has higher specificity than `@theme inline` on `:root`, they replace the Tailwind mapping. The `border-border` class used by shadcn would then point to the wrong color.
 2. `ocean.scss` line 34 `--btn-border: var(--color-border)` depends on the clash.
 
-Fix: rename each `--color-*` in the theme files to its `--bg-*` equivalent (`--bg-color-border` already exists in the other five). Do this before the shadcn mapping is written.
+Fix: rename each `--color-*` in the theme files to its generic equivalent (`--cgi-color-border` already exists in the other five). Do this before the shadcn mapping is written.
 
 **Step 7 - Map shadcn tokens to the theme.** Keep shadcn's semantic names in `index.css` and point them at the theme variables:
 
 | shadcn token | Points to | Text color on it |
 |---|---|---|
-| `--background` | `--bg-surface` | `--bg-color-text` (as `--foreground`) |
+| `--background` | `--cgi-surface` | `--color-text` (as `--foreground`) |
 | `--card` | `--surface` | `--foreground` |
 | `--primary` | `--btn-primary-mid` | `--btn-primary-text` |
 | `--secondary` | `--btn-light-mid` | `--btn-light-text` |
-| `--muted` | `--bg-surface-hover-soft` | `--bg-color-text-muted` |
-| `--accent` | `--bg-select-option-hover` | `--foreground` |
+| `--muted` | `--surface-hover-soft` | `--color-text-muted` |
+| `--accent` | `--select-option-hover` | `--foreground` |
 | `--destructive` | `--btn-error-mid` | `--btn-error-text` |
-| `--border` | `--bg-color-border` | n/a |
-| `--ring` | `--bg-focus-ring` | n/a |
+| `--border` | `--cgi-color-border` | n/a |
+| `--ring` | `--focus-ring` | n/a |
 
-The page background uses `--bg-background` on `body` as a `background-image`, because it is a gradient.
+The page background uses `--cgi-background` on `body` as a `background-image`, because it is a gradient.
 
 **Step 8 - Set the attribute from React.** Do not hard-code `data-theme`. A small provider sets it:
 - A registry file (`src/config/themes.ts`) lists `{ id, label, mode }` for each theme. `mode` is `light` or `dark`.
