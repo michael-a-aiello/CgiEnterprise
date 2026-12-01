@@ -1,17 +1,14 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Rep;
 
-public partial class report
+public class Report
 {
-    public Guid report_id { get; set; }
+    public Guid ReportId { get; set; }
 
-    public string? display_name { get; set; }
+    public string? DisplayName { get; set; }
 
-    public string? proc_name { get; set; }
+    public string? ProcName { get; set; }
 
-    public int? active_fl { get; set; }
+    public int? ActiveFl { get; set; }
 
-    public int? seq { get; set; }
+    public int? Seq { get; set; }
 }
