@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class AspNetUser
+public class AspNetUser
 {
     public string Id { get; set; } = null!;
 
@@ -51,5 +48,5 @@ public partial class AspNetUser
 
     public string? ShortName { get; set; }
 
-    public virtual ICollection<swivel_update> swivel_updates { get; set; } = new List<swivel_update>();
+    public virtual ICollection<SwivelUpdate> SwivelUpdates { get; set; } = new List<SwivelUpdate>();
 }

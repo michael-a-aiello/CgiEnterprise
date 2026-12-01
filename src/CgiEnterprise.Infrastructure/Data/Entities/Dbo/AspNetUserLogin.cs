@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class AspNetUserLogin
+public class AspNetUserLogin
 {
     public string LoginProvider { get; set; } = null!;
 

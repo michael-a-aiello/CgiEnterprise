@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class ClaimCatalog
+public class ClaimCatalog
 {
     public int ClaimId { get; set; }
 

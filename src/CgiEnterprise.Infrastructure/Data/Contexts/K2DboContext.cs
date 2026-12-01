@@ -1,7 +1,7 @@
-using System;
-using System.Collections.Generic;
 using CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 using Microsoft.EntityFrameworkCore;
+using Task = CgiEnterprise.Infrastructure.Data.Entities.Dbo.Task;
+using TaskStatus = CgiEnterprise.Infrastructure.Data.Entities.Dbo.TaskStatus;
 
 namespace CgiEnterprise.Infrastructure.Data.Contexts;
 
@@ -26,21 +26,21 @@ public partial class K2DboContext : DbContext
 
     public virtual DbSet<AspNetUserToken> AspNetUserTokens { get; set; }
 
-    public virtual DbSet<CAUT> CAUTs { get; set; }
+    public virtual DbSet<Caut> CauTs { get; set; }
 
-    public virtual DbSet<CAUT1> CAUTs1 { get; set; }
+    public virtual DbSet<Caut1> CauTs1 { get; set; }
 
-    public virtual DbSet<CAUT_reason> CAUT_reasons { get; set; }
+    public virtual DbSet<CautReason> CautReasons { get; set; }
 
     public virtual DbSet<ClaimCatalog> ClaimCatalogs { get; set; }
 
-    public virtual DbSet<FKModificationLog> FKModificationLogs { get; set; }
+    public virtual DbSet<FkModificationLog> FkModificationLogs { get; set; }
 
-    public virtual DbSet<PSA> PSAs { get; set; }
+    public virtual DbSet<Psa> PsAs { get; set; }
 
-    public virtual DbSet<PSA_billing_action> PSA_billing_actions { get; set; }
+    public virtual DbSet<PsaBillingAction> PsaBillingActions { get; set; }
 
-    public virtual DbSet<PSA_lock_override> PSA_lock_overrides { get; set; }
+    public virtual DbSet<PsaLockOverride> PsaLockOverrides { get; set; }
 
     public virtual DbSet<TicketChangeHistory> TicketChangeHistories { get; set; }
 
@@ -48,207 +48,207 @@ public partial class K2DboContext : DbContext
 
     public virtual DbSet<TicketHistoryEntityTypeLkp> TicketHistoryEntityTypeLkps { get; set; }
 
-    public virtual DbSet<activity> activities { get; set; }
+    public virtual DbSet<Activity> Activities { get; set; }
 
-    public virtual DbSet<activity1> activities1 { get; set; }
+    public virtual DbSet<Activity1> Activities1 { get; set; }
 
-    public virtual DbSet<application> applications { get; set; }
+    public virtual DbSet<Entities.Dbo.Application> Applications { get; set; }
 
-    public virtual DbSet<application1> applications1 { get; set; }
+    public virtual DbSet<Application1> Applications1 { get; set; }
 
-    public virtual DbSet<application_type> application_types { get; set; }
+    public virtual DbSet<ApplicationType> ApplicationTypes { get; set; }
 
-    public virtual DbSet<attachment> attachments { get; set; }
+    public virtual DbSet<Attachment> Attachments { get; set; }
 
-    public virtual DbSet<bug_attachment> bug_attachments { get; set; }
+    public virtual DbSet<BugAttachment> BugAttachments { get; set; }
 
-    public virtual DbSet<bug_report> bug_reports { get; set; }
+    public virtual DbSet<BugReport> BugReports { get; set; }
 
-    public virtual DbSet<comment> comments { get; set; }
+    public virtual DbSet<Comment> Comments { get; set; }
 
-    public virtual DbSet<comment1> comments1 { get; set; }
+    public virtual DbSet<Comment1> Comments1 { get; set; }
 
-    public virtual DbSet<comment_sync_queue> comment_sync_queues { get; set; }
+    public virtual DbSet<CommentSyncQueue> CommentSyncQueues { get; set; }
 
-    public virtual DbSet<comment_type> comment_types { get; set; }
+    public virtual DbSet<CommentType> CommentTypes { get; set; }
 
-    public virtual DbSet<comment_version> comment_versions { get; set; }
+    public virtual DbSet<CommentVersion> CommentVersions { get; set; }
 
-    public virtual DbSet<customer> customers { get; set; }
+    public virtual DbSet<Customer> Customers { get; set; }
 
-    public virtual DbSet<department> departments { get; set; }
+    public virtual DbSet<Department> Departments { get; set; }
 
-    public virtual DbSet<email_preference> email_preferences { get; set; }
+    public virtual DbSet<EmailPreference> EmailPreferences { get; set; }
 
-    public virtual DbSet<email_type> email_types { get; set; }
+    public virtual DbSet<EmailType> EmailTypes { get; set; }
 
-    public virtual DbSet<hold_reason> hold_reasons { get; set; }
+    public virtual DbSet<HoldReason> HoldReasons { get; set; }
 
-    public virtual DbSet<inquiry_template> inquiry_templates { get; set; }
+    public virtual DbSet<InquiryTemplate> InquiryTemplates { get; set; }
 
-    public virtual DbSet<leave> leaves { get; set; }
+    public virtual DbSet<Leave> Leaves { get; set; }
 
-    public virtual DbSet<leave1> leaves1 { get; set; }
+    public virtual DbSet<Leave1> Leaves1 { get; set; }
 
-    public virtual DbSet<leave_type> leave_types { get; set; }
+    public virtual DbSet<LeaveType> LeaveTypes { get; set; }
 
-    public virtual DbSet<member> members { get; set; }
+    public virtual DbSet<Member> Members { get; set; }
 
-    public virtual DbSet<member1> members1 { get; set; }
+    public virtual DbSet<Member1> Members1 { get; set; }
 
-    public virtual DbSet<member_customer_xref> member_customer_xrefs { get; set; }
+    public virtual DbSet<MemberCustomerXref> MemberCustomerXrefs { get; set; }
 
-    public virtual DbSet<member_department_xref> member_department_xrefs { get; set; }
+    public virtual DbSet<MemberDepartmentXref> MemberDepartmentXrefs { get; set; }
 
-    public virtual DbSet<permission> permissions { get; set; }
+    public virtual DbSet<Permission> Permissions { get; set; }
 
-    public virtual DbSet<pool> pools { get; set; }
+    public virtual DbSet<Pool> Pools { get; set; }
 
-    public virtual DbSet<pool_application_xref> pool_application_xrefs { get; set; }
+    public virtual DbSet<PoolApplicationXref> PoolApplicationXrefs { get; set; }
 
-    public virtual DbSet<pool_member_xref> pool_member_xrefs { get; set; }
+    public virtual DbSet<PoolMemberXref> PoolMemberXrefs { get; set; }
 
-    public virtual DbSet<priority> priorities { get; set; }
+    public virtual DbSet<Priority> Priorities { get; set; }
 
-    public virtual DbSet<project_status> project_statuses { get; set; }
+    public virtual DbSet<ProjectStatus> ProjectStatuses { get; set; }
 
-    public virtual DbSet<project_status1> project_statuses1 { get; set; }
+    public virtual DbSet<ProjectStatus1> ProjectStatuses1 { get; set; }
 
-    public virtual DbSet<requirements_met_score> requirements_met_scores { get; set; }
+    public virtual DbSet<RequirementsMetScore> RequirementsMetScores { get; set; }
 
-    public virtual DbSet<resolution_contact_method> resolution_contact_methods { get; set; }
+    public virtual DbSet<ResolutionContactMethod> ResolutionContactMethods { get; set; }
 
-    public virtual DbSet<security_role> security_roles { get; set; }
+    public virtual DbSet<SecurityRole> SecurityRoles { get; set; }
 
-    public virtual DbSet<security_role_member_xref> security_role_member_xrefs { get; set; }
+    public virtual DbSet<SecurityRoleMemberXref> SecurityRoleMemberXrefs { get; set; }
 
-    public virtual DbSet<security_role_permission_xref> security_role_permission_xrefs { get; set; }
+    public virtual DbSet<SecurityRolePermissionXref> SecurityRolePermissionXrefs { get; set; }
 
-    public virtual DbSet<setting> settings { get; set; }
+    public virtual DbSet<Setting> Settings { get; set; }
 
-    public virtual DbSet<swivel_change_detail> swivel_change_details { get; set; }
+    public virtual DbSet<SwivelChangeDetail> SwivelChangeDetails { get; set; }
 
-    public virtual DbSet<swivel_update> swivel_updates { get; set; }
+    public virtual DbSet<SwivelUpdate> SwivelUpdates { get; set; }
 
-    public virtual DbSet<tag> tags { get; set; }
+    public virtual DbSet<Tag> Tags { get; set; }
 
-    public virtual DbSet<task> tasks { get; set; }
+    public virtual DbSet<Task> Tasks { get; set; }
 
-    public virtual DbSet<task1> tasks1 { get; set; }
+    public virtual DbSet<Task1> Tasks1 { get; set; }
 
-    public virtual DbSet<task_status> task_statuses { get; set; }
+    public virtual DbSet<TaskStatus> TaskStatuses { get; set; }
 
-    public virtual DbSet<task_type> task_types { get; set; }
+    public virtual DbSet<TaskType> TaskTypes { get; set; }
 
-    public virtual DbSet<ticket> tickets { get; set; }
+    public virtual DbSet<Ticket> Tickets { get; set; }
 
-    public virtual DbSet<ticket1> tickets1 { get; set; }
+    public virtual DbSet<Ticket1> Tickets1 { get; set; }
 
-    public virtual DbSet<ticket_status> ticket_statuses { get; set; }
+    public virtual DbSet<TicketStatus> TicketStatuses { get; set; }
 
-    public virtual DbSet<ticket_type> ticket_types { get; set; }
+    public virtual DbSet<TicketType> TicketTypes { get; set; }
 
-    public virtual DbSet<time> times { get; set; }
+    public virtual DbSet<Time> Times { get; set; }
 
-    public virtual DbSet<time1> times1 { get; set; }
+    public virtual DbSet<Time1> Times1 { get; set; }
 
-    public virtual DbSet<v2_time> v2_times { get; set; }
+    public virtual DbSet<V2Time> V2Times { get; set; }
 
-    public virtual DbSet<v_CAUT> v_CAUTs { get; set; }
+    public virtual DbSet<VCaut> VCauTs { get; set; }
 
-    public virtual DbSet<v_CAUT_max> v_CAUT_maxes { get; set; }
+    public virtual DbSet<VCautMax> VCautMaxes { get; set; }
 
-    public virtual DbSet<v_LMT_eligible_ticket> v_LMT_eligible_tickets { get; set; }
+    public virtual DbSet<VLmtEligibleTicket> VLmtEligibleTickets { get; set; }
 
-    public virtual DbSet<v_LMT_project> v_LMT_projects { get; set; }
+    public virtual DbSet<VLmtProject> VLmtProjects { get; set; }
 
-    public virtual DbSet<v_activity> v_activities { get; set; }
+    public virtual DbSet<VActivity> VActivities { get; set; }
 
-    public virtual DbSet<v_allocation> v_allocations { get; set; }
+    public virtual DbSet<VAllocation> VAllocations { get; set; }
 
-    public virtual DbSet<v_am_project> v_am_projects { get; set; }
+    public virtual DbSet<VAmProject> VAmProjects { get; set; }
 
-    public virtual DbSet<v_application> v_applications { get; set; }
+    public virtual DbSet<VApplication> VApplications { get; set; }
 
-    public virtual DbSet<v_assignee> v_assignees { get; set; }
+    public virtual DbSet<VAssignee> VAssignees { get; set; }
 
-    public virtual DbSet<v_assignment> v_assignments { get; set; }
+    public virtual DbSet<VAssignment> VAssignments { get; set; }
 
-    public virtual DbSet<v_assignment_billing_info> v_assignment_billing_infos { get; set; }
+    public virtual DbSet<VAssignmentBillingInfo> VAssignmentBillingInfos { get; set; }
 
-    public virtual DbSet<v_assignment_creation_info> v_assignment_creation_infos { get; set; }
+    public virtual DbSet<VAssignmentCreationInfo> VAssignmentCreationInfos { get; set; }
 
-    public virtual DbSet<v_cal_month> v_cal_months { get; set; }
+    public virtual DbSet<VCalMonth> VCalMonths { get; set; }
 
-    public virtual DbSet<v_cgi_month> v_cgi_months { get; set; }
+    public virtual DbSet<VCgiMonth> VCgiMonths { get; set; }
 
-    public virtual DbSet<v_comment_descr> v_comment_descrs { get; set; }
+    public virtual DbSet<VCommentDescr> VCommentDescrs { get; set; }
 
-    public virtual DbSet<v_comment_soln> v_comment_solns { get; set; }
+    public virtual DbSet<VCommentSoln> VCommentSolns { get; set; }
 
-    public virtual DbSet<v_department> v_departments { get; set; }
+    public virtual DbSet<VDepartment> VDepartments { get; set; }
 
-    public virtual DbSet<v_forecast> v_forecasts { get; set; }
+    public virtual DbSet<VForecast> VForecasts { get; set; }
 
-    public virtual DbSet<v_inquiry> v_inquiries { get; set; }
+    public virtual DbSet<VInquiry> VInquiries { get; set; }
 
-    public virtual DbSet<v_member_customer_xref> v_member_customer_xrefs { get; set; }
+    public virtual DbSet<VMemberCustomerXref> VMemberCustomerXrefs { get; set; }
 
-    public virtual DbSet<v_member_department_xref> v_member_department_xrefs { get; set; }
+    public virtual DbSet<VMemberDepartmentXref> VMemberDepartmentXrefs { get; set; }
 
-    public virtual DbSet<v_pool_application_xref> v_pool_application_xrefs { get; set; }
+    public virtual DbSet<VPoolApplicationXref> VPoolApplicationXrefs { get; set; }
 
-    public virtual DbSet<v_pool_member_xref> v_pool_member_xrefs { get; set; }
+    public virtual DbSet<VPoolMemberXref> VPoolMemberXrefs { get; set; }
 
-    public virtual DbSet<v_pool_ticket> v_pool_tickets { get; set; }
+    public virtual DbSet<VPoolTicket> VPoolTickets { get; set; }
 
-    public virtual DbSet<v_security> v_securities { get; set; }
+    public virtual DbSet<VSecurity> VSecurities { get; set; }
 
-    public virtual DbSet<v_task> v_tasks { get; set; }
+    public virtual DbSet<VTask> VTasks { get; set; }
 
-    public virtual DbSet<v_ticket> v_tickets { get; set; }
+    public virtual DbSet<VTicket> VTickets { get; set; }
 
-    public virtual DbSet<v_ticket_dept> v_ticket_depts { get; set; }
+    public virtual DbSet<VTicketDept> VTicketDepts { get; set; }
 
-    public virtual DbSet<v_time> v_times { get; set; }
+    public virtual DbSet<VTime> VTimes { get; set; }
 
-    public virtual DbSet<v_time_all> v_time_alls { get; set; }
+    public virtual DbSet<VTimeAll> VTimeAlls { get; set; }
 
-    public virtual DbSet<v_week> v_weeks { get; set; }
+    public virtual DbSet<VWeek> VWeeks { get; set; }
 
-    public virtual DbSet<va_CAUT> va_CAUTs { get; set; }
+    public virtual DbSet<VaCaut> VaCauTs { get; set; }
 
-    public virtual DbSet<va_LMT_project> va_LMT_projects { get; set; }
+    public virtual DbSet<VaLmtProject> VaLmtProjects { get; set; }
 
-    public virtual DbSet<va_activity> va_activities { get; set; }
+    public virtual DbSet<VaActivity> VaActivities { get; set; }
 
-    public virtual DbSet<va_am_project> va_am_projects { get; set; }
+    public virtual DbSet<VaAmProject> VaAmProjects { get; set; }
 
-    public virtual DbSet<va_application> va_applications { get; set; }
+    public virtual DbSet<VaApplication> VaApplications { get; set; }
 
-    public virtual DbSet<va_assignee> va_assignees { get; set; }
+    public virtual DbSet<VaAssignee> VaAssignees { get; set; }
 
-    public virtual DbSet<va_assignment> va_assignments { get; set; }
+    public virtual DbSet<VaAssignment> VaAssignments { get; set; }
 
-    public virtual DbSet<va_customer> va_customers { get; set; }
+    public virtual DbSet<VaCustomer> VaCustomers { get; set; }
 
-    public virtual DbSet<va_department> va_departments { get; set; }
+    public virtual DbSet<VaDepartment> VaDepartments { get; set; }
 
-    public virtual DbSet<va_member> va_members { get; set; }
+    public virtual DbSet<VaMember> VaMembers { get; set; }
 
-    public virtual DbSet<va_member_customer_xref> va_member_customer_xrefs { get; set; }
+    public virtual DbSet<VaMemberCustomerXref> VaMemberCustomerXrefs { get; set; }
 
-    public virtual DbSet<va_member_department_xref> va_member_department_xrefs { get; set; }
+    public virtual DbSet<VaMemberDepartmentXref> VaMemberDepartmentXrefs { get; set; }
 
-    public virtual DbSet<va_pool_application_xref> va_pool_application_xrefs { get; set; }
+    public virtual DbSet<VaPoolApplicationXref> VaPoolApplicationXrefs { get; set; }
 
-    public virtual DbSet<va_pool_member_xref> va_pool_member_xrefs { get; set; }
+    public virtual DbSet<VaPoolMemberXref> VaPoolMemberXrefs { get; set; }
 
-    public virtual DbSet<va_task> va_tasks { get; set; }
+    public virtual DbSet<VaTask> VaTasks { get; set; }
 
-    public virtual DbSet<va_ticket> va_tickets { get; set; }
+    public virtual DbSet<VaTicket> VaTickets { get; set; }
 
-    public virtual DbSet<va_ticket_task> va_ticket_tasks { get; set; }
+    public virtual DbSet<VaTicketTask> VaTicketTasks { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -330,52 +330,52 @@ public partial class K2DboContext : DbContext
             entity.Property(e => e.Name).HasMaxLength(128);
         });
 
-        modelBuilder.Entity<CAUT>(entity =>
+        modelBuilder.Entity<Caut>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("CAUT", "conv");
 
-            entity.Property(e => e.CAUT_auth_by)
+            entity.Property(e => e.CautAuthBy)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.CAUT_comment)
+            entity.Property(e => e.CautComment)
                 .HasMaxLength(250)
                 .IsUnicode(false);
-            entity.Property(e => e.CAUT_date).HasColumnType("datetime");
-            entity.Property(e => e.CUD_AGREED_UPON_TIMEFRAME).HasColumnType("datetime");
+            entity.Property(e => e.CautDate).HasColumnType("datetime");
+            entity.Property(e => e.CudAgreedUponTimeframe).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<CAUT1>(entity =>
+        modelBuilder.Entity<Caut1>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("CAUT");
 
-            entity.HasIndex(e => e.ticket_id, "IX_CAUT_ticket_id");
+            entity.HasIndex(e => e.TicketId, "IX_CAUT_ticket_id");
 
-            entity.Property(e => e.CAUT_auth_by)
+            entity.Property(e => e.CautAuthBy)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.CAUT_comment)
+            entity.Property(e => e.CautComment)
                 .HasMaxLength(250)
                 .IsUnicode(false);
-            entity.Property(e => e.CAUT_date).HasColumnType("datetime");
-            entity.Property(e => e.CAUT_granted_date).HasColumnType("datetime");
-            entity.Property(e => e.created_by).HasMaxLength(128);
-            entity.Property(e => e.created_by_user_id).HasMaxLength(450);
-            entity.Property(e => e.last_modified_by).HasMaxLength(128);
-            entity.Property(e => e.last_modified_by_user_id).HasMaxLength(450);
+            entity.Property(e => e.CautDate).HasColumnType("datetime");
+            entity.Property(e => e.CautGrantedDate).HasColumnType("datetime");
+            entity.Property(e => e.CreatedBy).HasMaxLength(128);
+            entity.Property(e => e.CreatedByUserId).HasMaxLength(450);
+            entity.Property(e => e.LastModifiedBy).HasMaxLength(128);
+            entity.Property(e => e.LastModifiedByUserId).HasMaxLength(450);
         });
 
-        modelBuilder.Entity<CAUT_reason>(entity =>
+        modelBuilder.Entity<CautReason>(entity =>
         {
-            entity.HasKey(e => e.CAUT_reason_id).HasName("PK__CAUT_rea__917B7F1FBD91EE4A");
+            entity.HasKey(e => e.CautReasonId).HasName("PK__CAUT_rea__917B7F1FBD91EE4A");
 
             entity.ToTable("CAUT_reason");
 
-            entity.Property(e => e.CAUT_reason_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.CautReasonId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
         });
@@ -399,67 +399,67 @@ public partial class K2DboContext : DbContext
             entity.Property(e => e.NormalizedValue).HasMaxLength(256);
         });
 
-        modelBuilder.Entity<FKModificationLog>(entity =>
+        modelBuilder.Entity<FkModificationLog>(entity =>
         {
             entity.HasKey(e => e.LogId).HasName("PK__FKModifi__5E548648EEC85B65");
 
             entity.ToTable("FKModificationLog");
 
             entity.Property(e => e.RunAt).HasDefaultValueSql("(sysutcdatetime())");
-            entity.Property(e => e.fk_name).HasMaxLength(128);
-            entity.Property(e => e.note).HasMaxLength(4000);
-            entity.Property(e => e.parent_schema).HasMaxLength(128);
-            entity.Property(e => e.parent_table).HasMaxLength(128);
+            entity.Property(e => e.FkName).HasMaxLength(128);
+            entity.Property(e => e.Note).HasMaxLength(4000);
+            entity.Property(e => e.ParentSchema).HasMaxLength(128);
+            entity.Property(e => e.ParentTable).HasMaxLength(128);
         });
 
-        modelBuilder.Entity<PSA>(entity =>
+        modelBuilder.Entity<Psa>(entity =>
         {
-            entity.HasKey(e => e.PSA_id).HasName("PK__PSA__02D8ACDCCC846426");
+            entity.HasKey(e => e.PsaId).HasName("PK__PSA__02D8ACDCCC846426");
 
             entity.ToTable("PSA");
 
-            entity.Property(e => e.PSA_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.PSA_project_code)
+            entity.Property(e => e.PsaId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.PsaProjectCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.customer).WithMany(p => p.PSAs)
-                .HasForeignKey(d => d.customer_id)
+            entity.HasOne(d => d.Customer).WithMany(p => p.PsAs)
+                .HasForeignKey(d => d.CustomerId)
                 .HasConstraintName("FK__PSA__customer_id__5AEE82B9");
         });
 
-        modelBuilder.Entity<PSA_billing_action>(entity =>
+        modelBuilder.Entity<PsaBillingAction>(entity =>
         {
-            entity.HasKey(e => e.PSA_billing_action_id).HasName("PK__PSA_bill__01A14B8153BE30A6");
+            entity.HasKey(e => e.PsaBillingActionId).HasName("PK__PSA_bill__01A14B8153BE30A6");
 
             entity.ToTable("PSA_billing_action");
 
-            entity.Property(e => e.PSA_billing_action_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.PsaBillingActionId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<PSA_lock_override>(entity =>
+        modelBuilder.Entity<PsaLockOverride>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("PSA_lock_override");
 
-            entity.HasIndex(e => new { e.PSA_ID, e.member_id }, "NonClusteredIndex-20250310-154745").IsUnique();
+            entity.HasIndex(e => new { PSA_ID = e.PsaId, member_id = e.MemberId }, "NonClusteredIndex-20250310-154745").IsUnique();
 
-            entity.Property(e => e.unlock_end_date).HasColumnType("datetime");
-            entity.Property(e => e.unlock_start_date).HasColumnType("datetime");
+            entity.Property(e => e.UnlockEndDate).HasColumnType("datetime");
+            entity.Property(e => e.UnlockStartDate).HasColumnType("datetime");
 
-            entity.HasOne(d => d.PSA).WithMany()
-                .HasForeignKey(d => d.PSA_ID)
+            entity.HasOne(d => d.Psa).WithMany()
+                .HasForeignKey(d => d.PsaId)
                 .HasConstraintName("FK__PSA_lock___PSA_I__1F63A897");
 
-            entity.HasOne(d => d.member).WithMany()
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany()
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__PSA_lock___membe__2057CCD0");
         });
 
@@ -520,509 +520,509 @@ public partial class K2DboContext : DbContext
             entity.Property(e => e.DisplayName).HasMaxLength(128);
         });
 
-        modelBuilder.Entity<activity>(entity =>
+        modelBuilder.Entity<Activity>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("activity", "conv");
 
-            entity.Property(e => e.Lang_Text)
+            entity.Property(e => e.LangText)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<activity1>(entity =>
+        modelBuilder.Entity<Activity1>(entity =>
         {
-            entity.HasKey(e => e.activity_id).HasName("PK__activity__482FBD637F5B69FE");
+            entity.HasKey(e => e.ActivityId).HasName("PK__activity__482FBD637F5B69FE");
 
             entity.ToTable("activity");
 
-            entity.Property(e => e.activity_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.ActivityId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.PSA_billing_action).WithMany(p => p.activity1s)
-                .HasForeignKey(d => d.PSA_billing_action_ID)
+            entity.HasOne(d => d.PsaBillingAction).WithMany(p => p.Activity1S)
+                .HasForeignKey(d => d.PsaBillingActionId)
                 .HasConstraintName("FK__activity__PSA_bi__5FB337D6");
 
-            entity.HasOne(d => d.PSA).WithMany(p => p.activity1s)
-                .HasForeignKey(d => d.PSA_id)
+            entity.HasOne(d => d.Psa).WithMany(p => p.Activity1S)
+                .HasForeignKey(d => d.PsaId)
                 .HasConstraintName("FK__activity__PSA_id__5EBF139D");
         });
 
-        modelBuilder.Entity<application>(entity =>
+        modelBuilder.Entity<Entities.Dbo.Application>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("application", "conv");
 
-            entity.Property(e => e.customer_application_number)
+            entity.Property(e => e.CustomerApplicationNumber)
                 .HasMaxLength(5)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.ivProdData_Text)
+            entity.Property(e => e.IvProdDataText)
                 .HasMaxLength(200)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<application1>(entity =>
+        modelBuilder.Entity<Application1>(entity =>
         {
-            entity.HasKey(e => e.application_id).HasName("PK__applicat__3BCBDCF28BD46A6F");
+            entity.HasKey(e => e.ApplicationId).HasName("PK__applicat__3BCBDCF28BD46A6F");
 
             entity.ToTable("application");
 
-            entity.Property(e => e.application_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.ApplicationId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(200)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.application_type).WithMany(p => p.application1s)
-                .HasForeignKey(d => d.application_type_id)
+            entity.HasOne(d => d.ApplicationType).WithMany(p => p.Application1S)
+                .HasForeignKey(d => d.ApplicationTypeId)
                 .HasConstraintName("FK__applicati__appli__6383C8BA");
 
-            entity.HasOne(d => d.customer).WithMany(p => p.application1s)
-                .HasForeignKey(d => d.customer_id)
+            entity.HasOne(d => d.Customer).WithMany(p => p.Application1S)
+                .HasForeignKey(d => d.CustomerId)
                 .HasConstraintName("FK__applicati__custo__6477ECF3");
         });
 
-        modelBuilder.Entity<application_type>(entity =>
+        modelBuilder.Entity<ApplicationType>(entity =>
         {
-            entity.HasKey(e => e.application_type_id).HasName("PK__applicat__95BE6E3AD86B003A");
+            entity.HasKey(e => e.ApplicationTypeId).HasName("PK__applicat__95BE6E3AD86B003A");
 
             entity.ToTable("application_type");
 
-            entity.Property(e => e.application_type_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.ApplicationTypeId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<attachment>(entity =>
+        modelBuilder.Entity<Attachment>(entity =>
         {
-            entity.HasKey(e => e.attachment_id);
+            entity.HasKey(e => e.AttachmentId);
 
-            entity.Property(e => e.attachment_id).ValueGeneratedNever();
-            entity.Property(e => e.file_name).HasMaxLength(255);
-            entity.Property(e => e.file_type).HasMaxLength(16);
-            entity.Property(e => e.uploaded_by).HasMaxLength(255);
+            entity.Property(e => e.AttachmentId).ValueGeneratedNever();
+            entity.Property(e => e.FileName).HasMaxLength(255);
+            entity.Property(e => e.FileType).HasMaxLength(16);
+            entity.Property(e => e.UploadedBy).HasMaxLength(255);
         });
 
-        modelBuilder.Entity<bug_attachment>(entity =>
+        modelBuilder.Entity<BugAttachment>(entity =>
         {
-            entity.HasKey(e => e.attachment_id);
+            entity.HasKey(e => e.AttachmentId);
 
             entity.ToTable("bug_attachment");
 
-            entity.HasIndex(e => e.bug_report_id, "IX_bug_attachment_bug_report_id");
+            entity.HasIndex(e => e.BugReportId, "IX_bug_attachment_bug_report_id");
 
-            entity.HasIndex(e => new { e.bug_report_id, e.stored_file_name }, "IX_bug_attachment_bug_report_id_stored_file_name").IsUnique();
+            entity.HasIndex(e => new { bug_report_id = e.BugReportId, stored_file_name = e.StoredFileName }, "IX_bug_attachment_bug_report_id_stored_file_name").IsUnique();
 
-            entity.Property(e => e.attachment_id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.content_type).HasMaxLength(127);
-            entity.Property(e => e.file_name).HasMaxLength(260);
-            entity.Property(e => e.relative_path).HasMaxLength(400);
-            entity.Property(e => e.stored_file_name).HasMaxLength(260);
-            entity.Property(e => e.uploaded_at).HasDefaultValueSql("(sysutcdatetime())");
-            entity.Property(e => e.uploaded_by).HasMaxLength(100);
+            entity.Property(e => e.AttachmentId).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.ContentType).HasMaxLength(127);
+            entity.Property(e => e.FileName).HasMaxLength(260);
+            entity.Property(e => e.RelativePath).HasMaxLength(400);
+            entity.Property(e => e.StoredFileName).HasMaxLength(260);
+            entity.Property(e => e.UploadedAt).HasDefaultValueSql("(sysutcdatetime())");
+            entity.Property(e => e.UploadedBy).HasMaxLength(100);
 
-            entity.HasOne(d => d.bug_report).WithMany(p => p.bug_attachments).HasForeignKey(d => d.bug_report_id);
+            entity.HasOne(d => d.BugReport).WithMany(p => p.BugAttachments).HasForeignKey(d => d.BugReportId);
         });
 
-        modelBuilder.Entity<bug_report>(entity =>
+        modelBuilder.Entity<BugReport>(entity =>
         {
-            entity.HasKey(e => e.bug_report_id);
+            entity.HasKey(e => e.BugReportId);
 
             entity.ToTable("bug_report");
 
-            entity.HasIndex(e => new { e.module, e.created_at }, "IX_bug_report_module_created_at");
+            entity.HasIndex(e => new { module = e.Module, created_at = e.CreatedAt }, "IX_bug_report_module_created_at");
 
-            entity.HasIndex(e => e.status, "IX_bug_report_status");
+            entity.HasIndex(e => e.Status, "IX_bug_report_status");
 
-            entity.Property(e => e.created_at).HasDefaultValueSql("(sysutcdatetime())");
-            entity.Property(e => e.created_by).HasMaxLength(100);
-            entity.Property(e => e.module).HasMaxLength(100);
-            entity.Property(e => e.title).HasMaxLength(200);
+            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
+            entity.Property(e => e.CreatedBy).HasMaxLength(100);
+            entity.Property(e => e.Module).HasMaxLength(100);
+            entity.Property(e => e.Title).HasMaxLength(200);
         });
 
-        modelBuilder.Entity<comment>(entity =>
+        modelBuilder.Entity<Comment>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("comment", "conv");
 
-            entity.Property(e => e.Source_field)
+            entity.Property(e => e.SourceField)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.comment_text).IsUnicode(false);
-            entity.Property(e => e.comment_time).HasColumnType("datetime");
+            entity.Property(e => e.CommentText).IsUnicode(false);
+            entity.Property(e => e.CommentTime).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<comment1>(entity =>
+        modelBuilder.Entity<Comment1>(entity =>
         {
-            entity.HasKey(e => e.comment_id).HasName("PK__comment__E7957687A7A7F7D9");
+            entity.HasKey(e => e.CommentId).HasName("PK__comment__E7957687A7A7F7D9");
 
             entity.ToTable("comment");
 
-            entity.HasIndex(e => new { e.ticket_id, e.comment_type_id }, "IX_Comment_TicketId_CommentTypeId");
+            entity.HasIndex(e => new { ticket_id = e.TicketId, comment_type_id = e.CommentTypeId }, "IX_Comment_TicketId_CommentTypeId");
 
-            entity.Property(e => e.comment_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e._internal).HasColumnName("internal");
-            entity.Property(e => e.comment_created).HasColumnType("datetime");
-            entity.Property(e => e.comment_modified).HasColumnType("datetime");
-            entity.Property(e => e.comment_text).IsUnicode(false);
-            entity.Property(e => e.created_by).HasMaxLength(450);
-            entity.Property(e => e.locked_at).HasColumnType("datetime");
-            entity.Property(e => e.locked_by).HasMaxLength(450);
-            entity.Property(e => e.modified_by).HasMaxLength(450);
+            entity.Property(e => e.CommentId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.Internal).HasColumnName("internal");
+            entity.Property(e => e.CommentCreated).HasColumnType("datetime");
+            entity.Property(e => e.CommentModified).HasColumnType("datetime");
+            entity.Property(e => e.CommentText).IsUnicode(false);
+            entity.Property(e => e.CreatedBy).HasMaxLength(450);
+            entity.Property(e => e.LockedAt).HasColumnType("datetime");
+            entity.Property(e => e.LockedBy).HasMaxLength(450);
+            entity.Property(e => e.ModifiedBy).HasMaxLength(450);
 
-            entity.HasOne(d => d.comment_type).WithMany(p => p.comment1s)
-                .HasForeignKey(d => d.comment_type_id)
+            entity.HasOne(d => d.CommentType).WithMany(p => p.Comment1S)
+                .HasForeignKey(d => d.CommentTypeId)
                 .HasConstraintName("FK__comment__comment__6442E2C9");
 
-            entity.HasOne(d => d.ticket).WithMany(p => p.comment1s)
-                .HasForeignKey(d => d.ticket_id)
+            entity.HasOne(d => d.Ticket).WithMany(p => p.Comment1S)
+                .HasForeignKey(d => d.TicketId)
                 .HasConstraintName("FK__comment__ticket___634EBE90");
         });
 
-        modelBuilder.Entity<comment_sync_queue>(entity =>
+        modelBuilder.Entity<CommentSyncQueue>(entity =>
         {
-            entity.HasKey(e => e.queue_id).HasName("PK__comment_sync_queue__XXXXXXXX");
+            entity.HasKey(e => e.QueueId).HasName("PK__comment_sync_queue__XXXXXXXX");
 
             entity.ToTable("comment_sync_queue");
 
-            entity.HasIndex(e => e.comment_version_id, "UQ_comment_sync_queue_version_id").IsUnique();
+            entity.HasIndex(e => e.CommentVersionId, "UQ_comment_sync_queue_version_id").IsUnique();
 
-            entity.Property(e => e.queue_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.created_at).HasColumnType("datetime");
-            entity.Property(e => e.external_reference_id)
+            entity.Property(e => e.QueueId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.CreatedAt).HasColumnType("datetime");
+            entity.Property(e => e.ExternalReferenceId)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.processed_at).HasColumnType("datetime");
-            entity.Property(e => e.sync_status)
+            entity.Property(e => e.ProcessedAt).HasColumnType("datetime");
+            entity.Property(e => e.SyncStatus)
                 .HasMaxLength(20)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.comment_version).WithOne(p => p.comment_sync_queue)
-                .HasForeignKey<comment_sync_queue>(d => d.comment_version_id)
+            entity.HasOne(d => d.CommentVersion).WithOne(p => p.CommentSyncQueue)
+                .HasForeignKey<CommentSyncQueue>(d => d.CommentVersionId)
                 .HasConstraintName("FK__comment_sync_queue__comment_version_id");
         });
 
-        modelBuilder.Entity<comment_type>(entity =>
+        modelBuilder.Entity<CommentType>(entity =>
         {
-            entity.HasKey(e => e.comment_type_id).HasName("PK__comment___16379AD6914D962C");
+            entity.HasKey(e => e.CommentTypeId).HasName("PK__comment___16379AD6914D962C");
 
             entity.ToTable("comment_type");
 
-            entity.Property(e => e.comment_type_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.CommentTypeId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<comment_version>(entity =>
+        modelBuilder.Entity<CommentVersion>(entity =>
         {
-            entity.HasKey(e => e.comment_version_id).HasName("PK__comment_version__XXXXXXXX");
+            entity.HasKey(e => e.CommentVersionId).HasName("PK__comment_version__XXXXXXXX");
 
             entity.ToTable("comment_version");
 
-            entity.HasIndex(e => new { e.comment_id, e.version_number }, "UX_comment_version").IsUnique();
+            entity.HasIndex(e => new { comment_id = e.CommentId, version_number = e.VersionNumber }, "UX_comment_version").IsUnique();
 
-            entity.Property(e => e.comment_version_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.comment_text).IsUnicode(false);
-            entity.Property(e => e.created_at).HasColumnType("datetime");
-            entity.Property(e => e.created_by).HasMaxLength(450);
-            entity.Property(e => e.edit_reason)
+            entity.Property(e => e.CommentVersionId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.CommentText).IsUnicode(false);
+            entity.Property(e => e.CreatedAt).HasColumnType("datetime");
+            entity.Property(e => e.CreatedBy).HasMaxLength(450);
+            entity.Property(e => e.EditReason)
                 .HasMaxLength(250)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.comment).WithMany(p => p.comment_versions)
-                .HasForeignKey(d => d.comment_id)
+            entity.HasOne(d => d.Comment).WithMany(p => p.CommentVersions)
+                .HasForeignKey(d => d.CommentId)
                 .HasConstraintName("FK__comment_version__comment_id");
         });
 
-        modelBuilder.Entity<customer>(entity =>
+        modelBuilder.Entity<Customer>(entity =>
         {
-            entity.HasKey(e => e.customer_id).HasName("PK__customer__CD65CB8542C2CAE5");
+            entity.HasKey(e => e.CustomerId).HasName("PK__customer__CD65CB8542C2CAE5");
 
             entity.ToTable("customer");
 
-            entity.Property(e => e.customer_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.CustomerId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<department>(entity =>
+        modelBuilder.Entity<Department>(entity =>
         {
-            entity.HasKey(e => e.department_id).HasName("PK__departme__C22324221CCAE33E");
+            entity.HasKey(e => e.DepartmentId).HasName("PK__departme__C22324221CCAE33E");
 
             entity.ToTable("department");
 
-            entity.Property(e => e.department_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DepartmentId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.short_name)
+            entity.Property(e => e.ShortName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.customer).WithMany(p => p.departments)
-                .HasForeignKey(d => d.customer_id)
+            entity.HasOne(d => d.Customer).WithMany(p => p.Departments)
+                .HasForeignKey(d => d.CustomerId)
                 .HasConstraintName("FK__departmen__custo__32AB8735");
 
-            entity.HasOne(d => d.pool).WithMany(p => p.departments)
-                .HasForeignKey(d => d.pool_id)
+            entity.HasOne(d => d.Pool).WithMany(p => p.Departments)
+                .HasForeignKey(d => d.PoolId)
                 .HasConstraintName("FK__departmen__pool___3E923B2D");
         });
 
-        modelBuilder.Entity<email_preference>(entity =>
+        modelBuilder.Entity<EmailPreference>(entity =>
         {
-            entity.HasKey(e => e.pref_id).HasName("PK__email_pr__F94C4B3DB9D641F6");
+            entity.HasKey(e => e.PrefId).HasName("PK__email_pr__F94C4B3DB9D641F6");
 
             entity.ToTable("email_preference");
 
-            entity.Property(e => e.pref_id).ValueGeneratedNever();
+            entity.Property(e => e.PrefId).ValueGeneratedNever();
 
-            entity.HasOne(d => d.email_type).WithMany(p => p.email_preferences)
-                .HasForeignKey(d => d.email_type_id)
+            entity.HasOne(d => d.EmailType).WithMany(p => p.EmailPreferences)
+                .HasForeignKey(d => d.EmailTypeId)
                 .HasConstraintName("FK__email_pre__email__07CC1628");
 
-            entity.HasOne(d => d.member).WithMany(p => p.email_preferences)
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany(p => p.EmailPreferences)
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__email_pre__membe__06D7F1EF");
         });
 
-        modelBuilder.Entity<email_type>(entity =>
+        modelBuilder.Entity<EmailType>(entity =>
         {
-            entity.HasKey(e => e.email_type_id).HasName("PK__email_ty__67515117BE046ABA");
+            entity.HasKey(e => e.EmailTypeId).HasName("PK__email_ty__67515117BE046ABA");
 
             entity.ToTable("email_type");
 
-            entity.Property(e => e.email_type_id).ValueGeneratedNever();
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.EmailTypeId).ValueGeneratedNever();
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<hold_reason>(entity =>
+        modelBuilder.Entity<HoldReason>(entity =>
         {
-            entity.HasKey(e => e.hold_reason_id).HasName("PK__hold_rea__95CDB4FF487A8370");
+            entity.HasKey(e => e.HoldReasonId).HasName("PK__hold_rea__95CDB4FF487A8370");
 
             entity.ToTable("hold_reason");
 
-            entity.Property(e => e.hold_reason_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.HoldReasonId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<inquiry_template>(entity =>
+        modelBuilder.Entity<InquiryTemplate>(entity =>
         {
-            entity.HasKey(e => e.inquiry_template_id);
+            entity.HasKey(e => e.InquiryTemplateId);
 
             entity.ToTable("inquiry_template");
 
-            entity.HasIndex(e => e.name, "UX_inquiry_template_name").IsUnique();
+            entity.HasIndex(e => e.Name, "UX_inquiry_template_name").IsUnique();
 
-            entity.Property(e => e.inquiry_template_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.created_by_user_id)
+            entity.Property(e => e.InquiryTemplateId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.CreatedByUserId)
                 .HasMaxLength(450)
                 .IsUnicode(false);
-            entity.Property(e => e.name)
+            entity.Property(e => e.Name)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.updated_by_user_id)
+            entity.Property(e => e.UpdatedByUserId)
                 .HasMaxLength(450)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<leave>(entity =>
+        modelBuilder.Entity<Leave>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("leave", "conv");
 
-            entity.Property(e => e.Lang_ItemDataText)
+            entity.Property(e => e.LangItemDataText)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.TRC_code)
+            entity.Property(e => e.TrcCode)
                 .HasMaxLength(8)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_Comment)
+            entity.Property(e => e.TsdComment)
                 .HasMaxLength(300)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_DateEntered).HasColumnType("datetime");
-            entity.Property(e => e.TSD_DateMod).HasColumnType("datetime");
-            entity.Property(e => e.TSD_EnteredBy)
+            entity.Property(e => e.TsdDateEntered).HasColumnType("datetime");
+            entity.Property(e => e.TsdDateMod).HasColumnType("datetime");
+            entity.Property(e => e.TsdEnteredBy)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_LastModifBy)
+            entity.Property(e => e.TsdLastModifBy)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TSH_Client_ID)
+            entity.Property(e => e.TshClientId)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TSH_Date).HasColumnType("datetime");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.TshDate).HasColumnType("datetime");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.leave_display_name)
+            entity.Property(e => e.LeaveDisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_comment)
+            entity.Property(e => e.TsComment)
                 .HasMaxLength(300)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_entered_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_updated_date).HasColumnType("datetime");
+            entity.Property(e => e.TsDate).HasColumnType("datetime");
+            entity.Property(e => e.TsEnteredDate).HasColumnType("datetime");
+            entity.Property(e => e.TsUpdatedDate).HasColumnType("datetime");
 
-            entity.HasOne(d => d.member).WithMany()
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany()
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__leave__member_id__3B4BBA2E");
 
-            entity.HasOne(d => d.ts_entered_byNavigation).WithMany()
-                .HasForeignKey(d => d.ts_entered_by)
+            entity.HasOne(d => d.TsEnteredByNavigation).WithMany()
+                .HasForeignKey(d => d.TsEnteredBy)
                 .HasConstraintName("FK__leave__ts_entere__396371BC");
 
-            entity.HasOne(d => d.ts_updated_byNavigation).WithMany()
-                .HasForeignKey(d => d.ts_updated_by)
+            entity.HasOne(d => d.TsUpdatedByNavigation).WithMany()
+                .HasForeignKey(d => d.TsUpdatedBy)
                 .HasConstraintName("FK__leave__ts_update__3A5795F5");
         });
 
-        modelBuilder.Entity<leave1>(entity =>
+        modelBuilder.Entity<Leave1>(entity =>
         {
-            entity.HasKey(e => e.leave_id).HasName("PK__leave__743350BC92115800");
+            entity.HasKey(e => e.LeaveId).HasName("PK__leave__743350BC92115800");
 
             entity.ToTable("leave");
 
-            entity.Property(e => e.leave_id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.LeaveId).HasDefaultValueSql("(newid())");
 
-            entity.HasOne(d => d.leave_type).WithMany(p => p.leave1s)
-                .HasForeignKey(d => d.leave_type_id)
+            entity.HasOne(d => d.LeaveType).WithMany(p => p.Leave1S)
+                .HasForeignKey(d => d.LeaveTypeId)
                 .HasConstraintName("FK__leave__leave_typ__6A50C1DA");
 
-            entity.HasOne(d => d.member).WithMany(p => p.leave1s)
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany(p => p.Leave1S)
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__leave__member_id__6B44E613");
         });
 
-        modelBuilder.Entity<leave_type>(entity =>
+        modelBuilder.Entity<LeaveType>(entity =>
         {
-            entity.HasKey(e => e.leave_type_id).HasName("PK__leave_ty__727714D4B497E9D4");
+            entity.HasKey(e => e.LeaveTypeId).HasName("PK__leave_ty__727714D4B497E9D4");
 
             entity.ToTable("leave_type");
 
-            entity.Property(e => e.leave_type_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.TRC_code)
+            entity.Property(e => e.LeaveTypeId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.TrcCode)
                 .HasMaxLength(8)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<member>(entity =>
+        modelBuilder.Entity<Member>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("member", "conv");
 
-            entity.Property(e => e.Client_EMail)
+            entity.Property(e => e.ClientEMail)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.Client_FirstName)
+            entity.Property(e => e.ClientFirstName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.Client_LastName)
+            entity.Property(e => e.ClientLastName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.Client_UserName)
+            entity.Property(e => e.ClientUserName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.Client_Userdef1)
+            entity.Property(e => e.ClientUserdef1)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.enterprise_id)
+            entity.Property(e => e.EnterpriseId)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_PSA_number)
+            entity.Property(e => e.MemberPsaNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member_email)
+            entity.Property(e => e.MemberEmail)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member_first_name)
+            entity.Property(e => e.MemberFirstName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_last_name)
+            entity.Property(e => e.MemberLastName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_short_name)
+            entity.Property(e => e.MemberShortName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_tax_location)
+            entity.Property(e => e.MemberTaxLocation)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<member1>(entity =>
+        modelBuilder.Entity<Member1>(entity =>
         {
-            entity.HasKey(e => e.member_id).HasName("PK__member__B29B8534D785325C");
+            entity.HasKey(e => e.MemberId).HasName("PK__member__B29B8534D785325C");
 
             entity.ToTable("member");
 
-            entity.Property(e => e.member_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.enterprise_id)
+            entity.Property(e => e.MemberId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.EnterpriseId)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_PSA_number)
+            entity.Property(e => e.MemberPsaNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member_email)
+            entity.Property(e => e.MemberEmail)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member_first_name)
+            entity.Property(e => e.MemberFirstName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_last_name)
+            entity.Property(e => e.MemberLastName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_short_name)
+            entity.Property(e => e.MemberShortName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_tax_location)
+            entity.Property(e => e.MemberTaxLocation)
                 .HasMaxLength(30)
                 .IsUnicode(false);
 
-            entity.HasMany(d => d.delegates).WithMany(p => p.members)
+            entity.HasMany(d => d.Delegates).WithMany(p => p.Members)
                 .UsingEntity<Dictionary<string, object>>(
                     "member_timesheet_delegate_xref",
-                    r => r.HasOne<member1>().WithMany()
+                    r => r.HasOne<Member1>().WithMany()
                         .HasForeignKey("delegate_id")
                         .OnDelete(DeleteBehavior.ClientSetNull)
                         .HasConstraintName("FK_member_timesheet_delegate_xref_delegate"),
-                    l => l.HasOne<member1>().WithMany()
+                    l => l.HasOne<Member1>().WithMany()
                         .HasForeignKey("member_id")
                         .OnDelete(DeleteBehavior.ClientSetNull)
                         .HasConstraintName("FK_member_timesheet_delegate_xref_member"),
@@ -1034,14 +1034,14 @@ public partial class K2DboContext : DbContext
                         j.IndexerProperty<Guid>("delegate_id");
                     });
 
-            entity.HasMany(d => d.members).WithMany(p => p.delegates)
+            entity.HasMany(d => d.Members).WithMany(p => p.Delegates)
                 .UsingEntity<Dictionary<string, object>>(
                     "member_timesheet_delegate_xref",
-                    r => r.HasOne<member1>().WithMany()
+                    r => r.HasOne<Member1>().WithMany()
                         .HasForeignKey("member_id")
                         .OnDelete(DeleteBehavior.ClientSetNull)
                         .HasConstraintName("FK_member_timesheet_delegate_xref_member"),
-                    l => l.HasOne<member1>().WithMany()
+                    l => l.HasOne<Member1>().WithMany()
                         .HasForeignKey("delegate_id")
                         .OnDelete(DeleteBehavior.ClientSetNull)
                         .HasConstraintName("FK_member_timesheet_delegate_xref_delegate"),
@@ -1054,909 +1054,909 @@ public partial class K2DboContext : DbContext
                     });
         });
 
-        modelBuilder.Entity<member_customer_xref>(entity =>
+        modelBuilder.Entity<MemberCustomerXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("member_customer_xref");
 
-            entity.HasOne(d => d.customer).WithMany()
-                .HasForeignKey(d => d.customer_id)
+            entity.HasOne(d => d.Customer).WithMany()
+                .HasForeignKey(d => d.CustomerId)
                 .HasConstraintName("FK__member_cu__custo__6FE99F9F");
 
-            entity.HasOne(d => d.member).WithMany()
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany()
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__member_cu__membe__6EF57B66");
         });
 
-        modelBuilder.Entity<member_department_xref>(entity =>
+        modelBuilder.Entity<MemberDepartmentXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("member_department_xref");
 
-            entity.HasOne(d => d.department).WithMany()
-                .HasForeignKey(d => d.department_id)
+            entity.HasOne(d => d.Department).WithMany()
+                .HasForeignKey(d => d.DepartmentId)
                 .HasConstraintName("FK__member_de__depar__3587F3E0");
 
-            entity.HasOne(d => d.member).WithMany()
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany()
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__member_de__membe__3493CFA7");
         });
 
-        modelBuilder.Entity<permission>(entity =>
+        modelBuilder.Entity<Permission>(entity =>
         {
-            entity.HasKey(e => e.permission_id).HasName("PK__permissi__E5331AFAA4F8312F");
+            entity.HasKey(e => e.PermissionId).HasName("PK__permissi__E5331AFAA4F8312F");
 
             entity.ToTable("permission");
 
-            entity.Property(e => e.permission_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.PermissionId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<pool>(entity =>
+        modelBuilder.Entity<Pool>(entity =>
         {
-            entity.HasKey(e => e.pool_id).HasName("PK__pool__E3EB750962AF264E");
+            entity.HasKey(e => e.PoolId).HasName("PK__pool__E3EB750962AF264E");
 
             entity.ToTable("pool");
 
-            entity.Property(e => e.pool_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.PoolId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<pool_application_xref>(entity =>
+        modelBuilder.Entity<PoolApplicationXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("pool_application_xref");
 
-            entity.HasOne(d => d.application).WithMany()
-                .HasForeignKey(d => d.application_id)
+            entity.HasOne(d => d.Application).WithMany()
+                .HasForeignKey(d => d.ApplicationId)
                 .HasConstraintName("FK__pool_appl__appli__6A30C649");
 
-            entity.HasOne(d => d.pool).WithMany()
-                .HasForeignKey(d => d.pool_id)
+            entity.HasOne(d => d.Pool).WithMany()
+                .HasForeignKey(d => d.PoolId)
                 .HasConstraintName("FK__pool_appl__pool___693CA210");
         });
 
-        modelBuilder.Entity<pool_member_xref>(entity =>
+        modelBuilder.Entity<PoolMemberXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("pool_member_xref");
 
-            entity.HasOne(d => d.member).WithMany()
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany()
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__pool_memb__membe__6754599E");
 
-            entity.HasOne(d => d.pool).WithMany()
-                .HasForeignKey(d => d.pool_id)
+            entity.HasOne(d => d.Pool).WithMany()
+                .HasForeignKey(d => d.PoolId)
                 .HasConstraintName("FK__pool_memb__pool___66603565");
         });
 
-        modelBuilder.Entity<priority>(entity =>
+        modelBuilder.Entity<Priority>(entity =>
         {
-            entity.HasKey(e => e.priority_id).HasName("PK__priority__EE32578566D80695");
+            entity.HasKey(e => e.PriorityId).HasName("PK__priority__EE32578566D80695");
 
             entity.ToTable("priority");
 
-            entity.Property(e => e.priority_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.PriorityId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.priority_descr)
+            entity.Property(e => e.PriorityDescr)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<project_status>(entity =>
+        modelBuilder.Entity<ProjectStatus>(entity =>
         {
-            entity.HasKey(e => e.project_status_id).HasName("PK__project___1932924C70C6647D");
+            entity.HasKey(e => e.ProjectStatusId).HasName("PK__project___1932924C70C6647D");
 
             entity.ToTable("project_status", "am");
 
-            entity.Property(e => e.project_status_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.ProjectStatusId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<project_status1>(entity =>
+        modelBuilder.Entity<ProjectStatus1>(entity =>
         {
-            entity.HasKey(e => e.project_status_id).HasName("PK__project___1932924C2482A03D");
+            entity.HasKey(e => e.ProjectStatusId).HasName("PK__project___1932924C2482A03D");
 
             entity.ToTable("project_status");
 
-            entity.Property(e => e.project_status_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.ProjectStatusId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<requirements_met_score>(entity =>
+        modelBuilder.Entity<RequirementsMetScore>(entity =>
         {
-            entity.HasKey(e => e.requirements_met_id).HasName("PK__requirem__D4AC62EE4B7CF1E5");
+            entity.HasKey(e => e.RequirementsMetId).HasName("PK__requirem__D4AC62EE4B7CF1E5");
 
             entity.ToTable("requirements_met_score");
 
-            entity.Property(e => e.requirements_met_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.RequirementsMetId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<resolution_contact_method>(entity =>
+        modelBuilder.Entity<ResolutionContactMethod>(entity =>
         {
-            entity.HasKey(e => e.resolution_contact_method_id).HasName("PK__resoluti__4B6D0451A8E6C643");
+            entity.HasKey(e => e.ResolutionContactMethodId).HasName("PK__resoluti__4B6D0451A8E6C643");
 
             entity.ToTable("resolution_contact_method");
 
-            entity.Property(e => e.resolution_contact_method_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.ResolutionContactMethodId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<security_role>(entity =>
+        modelBuilder.Entity<SecurityRole>(entity =>
         {
-            entity.HasKey(e => e.security_role_id).HasName("PK__security__CD8D2B1842E0CB80");
+            entity.HasKey(e => e.SecurityRoleId).HasName("PK__security__CD8D2B1842E0CB80");
 
             entity.ToTable("security_role");
 
-            entity.Property(e => e.security_role_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.SecurityRoleId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<security_role_member_xref>(entity =>
+        modelBuilder.Entity<SecurityRoleMemberXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("security_role_member_xref");
 
-            entity.HasOne(d => d.member).WithMany()
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany()
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__security___membe__6D0D32F4");
 
-            entity.HasOne(d => d.security_role).WithMany()
-                .HasForeignKey(d => d.security_role_id)
+            entity.HasOne(d => d.SecurityRole).WithMany()
+                .HasForeignKey(d => d.SecurityRoleId)
                 .HasConstraintName("FK__security___secur__6C190EBB");
         });
 
-        modelBuilder.Entity<security_role_permission_xref>(entity =>
+        modelBuilder.Entity<SecurityRolePermissionXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("security_role_permission_xref");
 
-            entity.HasOne(d => d.permission).WithMany()
-                .HasForeignKey(d => d.permission_id)
+            entity.HasOne(d => d.Permission).WithMany()
+                .HasForeignKey(d => d.PermissionId)
                 .HasConstraintName("FK__security___permi__75A278F5");
 
-            entity.HasOne(d => d.security_role).WithMany()
-                .HasForeignKey(d => d.security_role_id)
+            entity.HasOne(d => d.SecurityRole).WithMany()
+                .HasForeignKey(d => d.SecurityRoleId)
                 .HasConstraintName("FK__security___secur__74AE54BC");
         });
 
-        modelBuilder.Entity<setting>(entity =>
+        modelBuilder.Entity<Setting>(entity =>
         {
-            entity.HasKey(e => e.setting_id);
+            entity.HasKey(e => e.SettingId);
 
             entity.ToTable("setting");
 
-            entity.Property(e => e.setting_id).HasDefaultValueSql("(newid())", "DF_setting_setting_id");
-            entity.Property(e => e.name)
+            entity.Property(e => e.SettingId).HasDefaultValueSql("(newid())", "DF_setting_setting_id");
+            entity.Property(e => e.Name)
                 .HasMaxLength(50)
                 .IsUnicode(false);
-            entity.Property(e => e.value)
+            entity.Property(e => e.Value)
                 .HasMaxLength(250)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.member).WithMany(p => p.settings)
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany(p => p.Settings)
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK_setting_member");
         });
 
-        modelBuilder.Entity<swivel_change_detail>(entity =>
+        modelBuilder.Entity<SwivelChangeDetail>(entity =>
         {
-            entity.HasKey(e => e.change_id).HasName("PK__swivel_c__F4EFE5965162787D");
+            entity.HasKey(e => e.ChangeId).HasName("PK__swivel_c__F4EFE5965162787D");
 
             entity.ToTable("swivel_change_detail");
 
-            entity.Property(e => e.change_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.change_type).HasMaxLength(100);
-            entity.Property(e => e.created_date)
+            entity.Property(e => e.ChangeId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.ChangeType).HasMaxLength(100);
+            entity.Property(e => e.CreatedDate)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
-            entity.Property(e => e.updated_date).HasColumnType("datetime");
+            entity.Property(e => e.UpdatedDate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<swivel_update>(entity =>
+        modelBuilder.Entity<SwivelUpdate>(entity =>
         {
-            entity.HasKey(e => e.swivel_id);
+            entity.HasKey(e => e.SwivelId);
 
-            entity.HasIndex(e => e.change_id, "IX_swivel_updates_change_id");
+            entity.HasIndex(e => e.ChangeId, "IX_swivel_updates_change_id");
 
-            entity.HasIndex(e => e.sender_id, "IX_swivel_updates_sender_id");
+            entity.HasIndex(e => e.SenderId, "IX_swivel_updates_sender_id");
 
-            entity.HasIndex(e => e.ticket_id, "IX_swivel_updates_ticket_id");
+            entity.HasIndex(e => e.TicketId, "IX_swivel_updates_ticket_id");
 
-            entity.HasIndex(e => e.user_id, "IX_swivel_updates_user_id");
+            entity.HasIndex(e => e.UserId, "IX_swivel_updates_user_id");
 
-            entity.Property(e => e.swivel_id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.SwivelId).HasDefaultValueSql("(newid())");
             entity.Property(e => e.AuthorizedBy).HasMaxLength(128);
-            entity.Property(e => e.caut_comment).HasMaxLength(250);
-            entity.Property(e => e.caut_reason).HasMaxLength(100);
-            entity.Property(e => e.change_detail).HasMaxLength(512);
-            entity.Property(e => e.created_by_user).HasMaxLength(120);
-            entity.Property(e => e.created_date).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.snow_id).HasMaxLength(100);
-            entity.Property(e => e.updated_by_user).HasMaxLength(120);
-            entity.Property(e => e.updated_date).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.user_name).HasMaxLength(128);
+            entity.Property(e => e.CautComment).HasMaxLength(250);
+            entity.Property(e => e.CautReason).HasMaxLength(100);
+            entity.Property(e => e.ChangeDetail).HasMaxLength(512);
+            entity.Property(e => e.CreatedByUser).HasMaxLength(120);
+            entity.Property(e => e.CreatedDate).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.SnowId).HasMaxLength(100);
+            entity.Property(e => e.UpdatedByUser).HasMaxLength(120);
+            entity.Property(e => e.UpdatedDate).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.UserName).HasMaxLength(128);
 
-            entity.HasOne(d => d.change).WithMany(p => p.swivel_updates).HasForeignKey(d => d.change_id);
+            entity.HasOne(d => d.Change).WithMany(p => p.SwivelUpdates).HasForeignKey(d => d.ChangeId);
 
-            entity.HasOne(d => d.sender).WithMany(p => p.swivel_updates)
-                .HasForeignKey(d => d.sender_id)
+            entity.HasOne(d => d.Sender).WithMany(p => p.SwivelUpdates)
+                .HasForeignKey(d => d.SenderId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            entity.HasOne(d => d.ticket).WithMany(p => p.swivel_updates).HasForeignKey(d => d.ticket_id);
+            entity.HasOne(d => d.Ticket).WithMany(p => p.SwivelUpdates).HasForeignKey(d => d.TicketId);
         });
 
-        modelBuilder.Entity<tag>(entity =>
+        modelBuilder.Entity<Tag>(entity =>
         {
-            entity.HasKey(e => e.tag_id).HasName("PK__tag__4296A2B6189BEF64");
+            entity.HasKey(e => e.TagId).HasName("PK__tag__4296A2B6189BEF64");
 
             entity.ToTable("tag");
 
-            entity.Property(e => e.tag_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.tag1)
+            entity.Property(e => e.TagId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.Tag1)
                 .HasMaxLength(255)
                 .IsUnicode(false)
                 .HasColumnName("tag");
 
-            entity.HasOne(d => d.ticket).WithMany(p => p.tags)
-                .HasForeignKey(d => d.ticket_id)
+            entity.HasOne(d => d.Ticket).WithMany(p => p.Tags)
+                .HasForeignKey(d => d.TicketId)
                 .HasConstraintName("FK__tag__ticket_id__251C81ED");
         });
 
-        modelBuilder.Entity<task>(entity =>
+        modelBuilder.Entity<Task>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("task", "conv");
 
-            entity.HasIndex(e => new { e.Task_Call_ID, e.C2_Task_ID, e.Task_Client_ID }, "x1_task");
+            entity.HasIndex(e => new { Task_Call_ID = e.TaskCallId, C2_Task_ID = e.C2TaskId, Task_Client_ID = e.TaskClientId }, "x1_task");
 
-            entity.Property(e => e.DD_Title)
+            entity.Property(e => e.DdTitle)
                 .HasMaxLength(255)
                 .IsUnicode(false);
             entity.Property(e => e.DriverNavigator)
                 .HasMaxLength(10)
                 .IsUnicode(false);
-            entity.Property(e => e.Task_Client_ID)
+            entity.Property(e => e.TaskClientId)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.Task_DateClosed).HasColumnType("datetime");
-            entity.Property(e => e.Task_DateEntered).HasColumnType("datetime");
-            entity.Property(e => e.complete_date).HasColumnType("datetime");
-            entity.Property(e => e.start_date).HasColumnType("datetime");
-            entity.Property(e => e.task_description)
+            entity.Property(e => e.TaskDateClosed).HasColumnType("datetime");
+            entity.Property(e => e.TaskDateEntered).HasColumnType("datetime");
+            entity.Property(e => e.CompleteDate).HasColumnType("datetime");
+            entity.Property(e => e.StartDate).HasColumnType("datetime");
+            entity.Property(e => e.TaskDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<task1>(entity =>
+        modelBuilder.Entity<Task1>(entity =>
         {
-            entity.HasKey(e => e.task_id).HasName("PK__task__0492148D127ACC5F");
+            entity.HasKey(e => e.TaskId).HasName("PK__task__0492148D127ACC5F");
 
             entity.ToTable("task");
 
-            entity.HasIndex(e => e.member_id, "IX_task_member_id");
+            entity.HasIndex(e => e.MemberId, "IX_task_member_id");
 
-            entity.HasIndex(e => e.ticket_id, "IX_task_ticket_id");
+            entity.HasIndex(e => e.TicketId, "IX_task_ticket_id");
 
-            entity.HasIndex(e => new { e.ticket_id, e.member_id, e.application_id }, "IX_task_ticket_member_application");
+            entity.HasIndex(e => new { ticket_id = e.TicketId, member_id = e.MemberId, application_id = e.ApplicationId }, "IX_task_ticket_member_application");
 
-            entity.Property(e => e.task_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.complete_date).HasColumnType("datetime");
-            entity.Property(e => e.start_date).HasColumnType("datetime");
-            entity.Property(e => e.task_description)
+            entity.Property(e => e.TaskId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.CompleteDate).HasColumnType("datetime");
+            entity.Property(e => e.StartDate).HasColumnType("datetime");
+            entity.Property(e => e.TaskDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_due_date).HasColumnType("datetime");
+            entity.Property(e => e.TaskDueDate).HasColumnType("datetime");
 
-            entity.HasOne(d => d.activity).WithMany(p => p.task1s)
-                .HasForeignKey(d => d.activity_id)
+            entity.HasOne(d => d.Activity).WithMany(p => p.Task1S)
+                .HasForeignKey(d => d.ActivityId)
                 .HasConstraintName("FK__task__activity_i__4E53A1AA");
 
-            entity.HasOne(d => d.application).WithMany(p => p.task1s)
-                .HasForeignKey(d => d.application_id)
+            entity.HasOne(d => d.Application).WithMany(p => p.Task1S)
+                .HasForeignKey(d => d.ApplicationId)
                 .HasConstraintName("FK__task__applicatio__4F47C5E3");
 
-            entity.HasOne(d => d.member).WithMany(p => p.task1s)
-                .HasForeignKey(d => d.member_id)
+            entity.HasOne(d => d.Member).WithMany(p => p.Task1S)
+                .HasForeignKey(d => d.MemberId)
                 .HasConstraintName("FK__task__member_id__4B7734FF");
 
-            entity.HasOne(d => d.task_status).WithMany(p => p.task1s)
-                .HasForeignKey(d => d.task_status_id)
+            entity.HasOne(d => d.TaskStatus).WithMany(p => p.Task1S)
+                .HasForeignKey(d => d.TaskStatusId)
                 .HasConstraintName("FK__task__task_statu__4D5F7D71");
 
-            entity.HasOne(d => d.task_type).WithMany(p => p.task1s)
-                .HasForeignKey(d => d.task_type_id)
+            entity.HasOne(d => d.TaskType).WithMany(p => p.Task1S)
+                .HasForeignKey(d => d.TaskTypeId)
                 .HasConstraintName("FK__task__task_type___4C6B5938");
 
-            entity.HasOne(d => d.ticket).WithMany(p => p.task1s)
-                .HasForeignKey(d => d.ticket_id)
+            entity.HasOne(d => d.Ticket).WithMany(p => p.Task1S)
+                .HasForeignKey(d => d.TicketId)
                 .HasConstraintName("FK__task__ticket_id__4A8310C6");
         });
 
-        modelBuilder.Entity<task_status>(entity =>
+        modelBuilder.Entity<TaskStatus>(entity =>
         {
-            entity.HasKey(e => e.task_status_id).HasName("PK__task_sta__06509A8BECFB20D0");
+            entity.HasKey(e => e.TaskStatusId).HasName("PK__task_sta__06509A8BECFB20D0");
 
             entity.ToTable("task_status");
 
-            entity.Property(e => e.task_status_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.TaskStatusId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<task_type>(entity =>
+        modelBuilder.Entity<TaskType>(entity =>
         {
-            entity.HasKey(e => e.task_type_id).HasName("PK__task_typ__F26AD3149B384CD4");
+            entity.HasKey(e => e.TaskTypeId).HasName("PK__task_typ__F26AD3149B384CD4");
 
             entity.ToTable("task_type");
 
-            entity.Property(e => e.task_type_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.TaskTypeId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<ticket>(entity =>
+        modelBuilder.Entity<Ticket>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("ticket", "conv");
 
-            entity.HasIndex(e => e.Call_ID, "i1_ticket_lookup");
+            entity.HasIndex(e => e.CallId, "i1_ticket_lookup");
 
-            entity.Property(e => e.CUD_ACCEPT_DATE).HasColumnType("datetime");
-            entity.Property(e => e.CUD_CAB_DUE_DATE).HasColumnType("datetime");
-            entity.Property(e => e.CUD_COMPLETED_DATE).HasColumnType("datetime");
-            entity.Property(e => e.CUD_DATE_REQUIRED).HasColumnType("datetime");
-            entity.Property(e => e.CUD_DISPATCHED_DATE).HasColumnType("datetime");
-            entity.Property(e => e.CUD_ENPOINT_CASE_NUMBER)
+            entity.Property(e => e.CudAcceptDate).HasColumnType("datetime");
+            entity.Property(e => e.CudCabDueDate).HasColumnType("datetime");
+            entity.Property(e => e.CudCompletedDate).HasColumnType("datetime");
+            entity.Property(e => e.CudDateRequired).HasColumnType("datetime");
+            entity.Property(e => e.CudDispatchedDate).HasColumnType("datetime");
+            entity.Property(e => e.CudEnpointCaseNumber)
                 .HasMaxLength(25)
                 .IsUnicode(false);
-            entity.Property(e => e.CUD_ESTIMATED_COST).HasColumnType("numeric(20, 8)");
-            entity.Property(e => e.CUD_IMPLEMENTATION_DATE).HasColumnType("datetime");
-            entity.Property(e => e.CUD_INTERNAL_REFERENCE)
+            entity.Property(e => e.CudEstimatedCost).HasColumnType("numeric(20, 8)");
+            entity.Property(e => e.CudImplementationDate).HasColumnType("datetime");
+            entity.Property(e => e.CudInternalReference)
                 .HasMaxLength(25)
                 .IsUnicode(false);
-            entity.Property(e => e.CUD_NON_CRIT_SCHED1).HasColumnType("datetime");
-            entity.Property(e => e.CUD_NON_CRIT_SCHED2).HasColumnType("datetime");
-            entity.Property(e => e.CUD_PROPOSALDELIVERERYDATE).HasColumnType("datetime");
-            entity.Property(e => e.CUD_RESOLUTION_DATE).HasColumnType("datetime");
-            entity.Property(e => e.CUD_RESOLUTION_NAME)
+            entity.Property(e => e.CudNonCritSched1).HasColumnType("datetime");
+            entity.Property(e => e.CudNonCritSched2).HasColumnType("datetime");
+            entity.Property(e => e.CudProposaldelivererydate).HasColumnType("datetime");
+            entity.Property(e => e.CudResolutionDate).HasColumnType("datetime");
+            entity.Property(e => e.CudResolutionName)
                 .HasMaxLength(75)
                 .IsUnicode(false);
-            entity.Property(e => e.Call_DateCompleted).HasColumnType("datetime");
-            entity.Property(e => e.Call_DateEntered).HasColumnType("datetime");
-            entity.Property(e => e.Call_DateMod).HasColumnType("datetime");
-            entity.Property(e => e.Call_DatePromise).HasColumnType("datetime");
-            entity.Property(e => e.Call_DateScheduled).HasColumnType("datetime");
-            entity.Property(e => e.Call_Summary)
+            entity.Property(e => e.CallDateCompleted).HasColumnType("datetime");
+            entity.Property(e => e.CallDateEntered).HasColumnType("datetime");
+            entity.Property(e => e.CallDateMod).HasColumnType("datetime");
+            entity.Property(e => e.CallDatePromise).HasColumnType("datetime");
+            entity.Property(e => e.CallDateScheduled).HasColumnType("datetime");
+            entity.Property(e => e.CallSummary)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.Call_Userdef3)
+            entity.Property(e => e.CallUserdef3)
                 .HasMaxLength(80)
                 .IsUnicode(false);
-            entity.Property(e => e.Call_Userdef6)
+            entity.Property(e => e.CallUserdef6)
                 .HasMaxLength(80)
                 .IsUnicode(false);
-            entity.Property(e => e.SRCA_ticket_number)
+            entity.Property(e => e.SrcaTicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.carb_due_date).HasColumnType("datetime");
-            entity.Property(e => e.closed_date).HasColumnType("datetime");
-            entity.Property(e => e.created_date).HasColumnType("datetime");
-            entity.Property(e => e.customer_ticket)
+            entity.Property(e => e.CarbDueDate).HasColumnType("datetime");
+            entity.Property(e => e.ClosedDate).HasColumnType("datetime");
+            entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+            entity.Property(e => e.CustomerTicket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.implementation_date).HasColumnType("datetime");
-            entity.Property(e => e.long_description).HasColumnType("text");
-            entity.Property(e => e.modified_date).HasColumnType("datetime");
-            entity.Property(e => e.project_end_date).HasColumnType("datetime");
-            entity.Property(e => e.project_number)
+            entity.Property(e => e.ImplementationDate).HasColumnType("datetime");
+            entity.Property(e => e.LongDescription).HasColumnType("text");
+            entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectEndDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_start_date).HasColumnType("datetime");
-            entity.Property(e => e.proposal_delivery_date).HasColumnType("datetime");
-            entity.Property(e => e.requestor)
+            entity.Property(e => e.ProjectStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ProposalDeliveryDate).HasColumnType("datetime");
+            entity.Property(e => e.Requestor)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.required_date).HasColumnType("datetime");
-            entity.Property(e => e.resolution_contact_date).HasColumnType("datetime");
-            entity.Property(e => e.resolution_contact_person)
+            entity.Property(e => e.RequiredDate).HasColumnType("datetime");
+            entity.Property(e => e.ResolutionContactDate).HasColumnType("datetime");
+            entity.Property(e => e.ResolutionContactPerson)
                 .HasMaxLength(75)
                 .IsUnicode(false);
-            entity.Property(e => e.resolved_date).HasColumnType("datetime");
-            entity.Property(e => e.scheduled_UAT_start_date).HasColumnType("datetime");
-            entity.Property(e => e.scheduled_deployment_date).HasColumnType("datetime");
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ResolvedDate).HasColumnType("datetime");
+            entity.Property(e => e.ScheduledUatStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ScheduledDeploymentDate).HasColumnType("datetime");
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<ticket1>(entity =>
+        modelBuilder.Entity<Ticket1>(entity =>
         {
-            entity.HasKey(e => e.ticket_id).HasName("PK__ticket__D596F96B30977BA0");
+            entity.HasKey(e => e.TicketId).HasName("PK__ticket__D596F96B30977BA0");
 
             entity.ToTable("ticket", tb => tb.HasTrigger("SetDisplayName"));
 
-            entity.HasIndex(e => e.customer_ticket, "IX_Ticket_CustomerTicket");
+            entity.HasIndex(e => e.CustomerTicket, "IX_Ticket_CustomerTicket");
 
-            entity.HasIndex(e => e.project_number, "IX_Ticket_ProjectNumber");
+            entity.HasIndex(e => e.ProjectNumber, "IX_Ticket_ProjectNumber");
 
-            entity.HasIndex(e => e.SRCA_ticket_number, "IX_Ticket_SrcaTicketNumber");
+            entity.HasIndex(e => e.SrcaTicketNumber, "IX_Ticket_SrcaTicketNumber");
 
-            entity.HasIndex(e => new { e.application_id, e.department_id, e.ticket_type_id }, "IX_ticket_inquiry_dimensions");
+            entity.HasIndex(e => new { application_id = e.ApplicationId, department_id = e.DepartmentId, ticket_type_id = e.TicketTypeId }, "IX_ticket_inquiry_dimensions");
 
-            entity.Property(e => e.ticket_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.SRCA_ticket_number)
+            entity.Property(e => e.TicketId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.SrcaTicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.carb_due_date).HasColumnType("datetime");
-            entity.Property(e => e.closed_date).HasColumnType("datetime");
-            entity.Property(e => e.created_date).HasColumnType("datetime");
-            entity.Property(e => e.customer_ticket)
+            entity.Property(e => e.CarbDueDate).HasColumnType("datetime");
+            entity.Property(e => e.ClosedDate).HasColumnType("datetime");
+            entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+            entity.Property(e => e.CustomerTicket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.implementation_date).HasColumnType("datetime");
-            entity.Property(e => e.long_description).HasColumnType("text");
-            entity.Property(e => e.modified_date).HasColumnType("datetime");
-            entity.Property(e => e.project_end_date).HasColumnType("datetime");
-            entity.Property(e => e.project_number)
+            entity.Property(e => e.ImplementationDate).HasColumnType("datetime");
+            entity.Property(e => e.LongDescription).HasColumnType("text");
+            entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectEndDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_start_date).HasColumnType("datetime");
-            entity.Property(e => e.proposal_delivery_date).HasColumnType("datetime");
-            entity.Property(e => e.requestor)
+            entity.Property(e => e.ProjectStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ProposalDeliveryDate).HasColumnType("datetime");
+            entity.Property(e => e.Requestor)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.required_date).HasColumnType("datetime");
-            entity.Property(e => e.resolution_contact_date).HasColumnType("datetime");
-            entity.Property(e => e.resolution_contact_person)
+            entity.Property(e => e.RequiredDate).HasColumnType("datetime");
+            entity.Property(e => e.ResolutionContactDate).HasColumnType("datetime");
+            entity.Property(e => e.ResolutionContactPerson)
                 .HasMaxLength(75)
                 .IsUnicode(false);
-            entity.Property(e => e.resolved_date).HasColumnType("datetime");
-            entity.Property(e => e.scheduled_UAT_start_date).HasColumnType("datetime");
-            entity.Property(e => e.scheduled_deployment_date).HasColumnType("datetime");
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ResolvedDate).HasColumnType("datetime");
+            entity.Property(e => e.ScheduledUatStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ScheduledDeploymentDate).HasColumnType("datetime");
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.activity).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.activity_id)
+            entity.HasOne(d => d.Activity).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.ActivityId)
                 .HasConstraintName("FK__ticket__activity__3E1D39E1");
 
-            entity.HasOne(d => d.application).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.application_id)
+            entity.HasOne(d => d.Application).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.ApplicationId)
                 .HasConstraintName("FK__ticket__applicat__3F115E1A");
 
-            entity.HasOne(d => d.closed_byNavigation).WithMany(p => p.ticket1closed_byNavigations)
-                .HasForeignKey(d => d.closed_by)
+            entity.HasOne(d => d.ClosedByNavigation).WithMany(p => p.Ticket1ClosedByNavigations)
+                .HasForeignKey(d => d.ClosedBy)
                 .HasConstraintName("FK__ticket__closed_b__41EDCAC5");
 
-            entity.HasOne(d => d.department).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.department_id)
+            entity.HasOne(d => d.Department).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.DepartmentId)
                 .HasConstraintName("FK__ticket__departme__3B40CD36");
 
-            entity.HasOne(d => d.hold_reason).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.hold_reason_id)
+            entity.HasOne(d => d.HoldReason).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.HoldReasonId)
                 .HasConstraintName("FK__ticket__hold_rea__3D2915A8");
 
-            entity.HasOne(d => d.modified_byNavigation).WithMany(p => p.ticket1modified_byNavigations)
-                .HasForeignKey(d => d.modified_by)
+            entity.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.Ticket1ModifiedByNavigations)
+                .HasForeignKey(d => d.ModifiedBy)
                 .HasConstraintName("FK__ticket__modified__42E1EEFE");
 
-            entity.HasOne(d => d.priority).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.priority_id)
+            entity.HasOne(d => d.Priority).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.PriorityId)
                 .HasConstraintName("FK__ticket__priority__395884C4");
 
-            entity.HasOne(d => d.project_status).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.project_status_id)
+            entity.HasOne(d => d.ProjectStatus).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.ProjectStatusId)
                 .HasConstraintName("FK__ticket__project___40058253");
 
-            entity.HasOne(d => d.requirements_met).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.requirements_met_id)
+            entity.HasOne(d => d.RequirementsMet).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.RequirementsMetId)
                 .HasConstraintName("FK__ticket__requirem__63A3C44B");
 
-            entity.HasOne(d => d.resolution_contact_method).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.resolution_contact_method_id)
+            entity.HasOne(d => d.ResolutionContactMethod).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.ResolutionContactMethodId)
                 .HasConstraintName("FK__ticket__resoluti__40F9A68C");
 
-            entity.HasOne(d => d.ticket_status).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.ticket_status_id)
+            entity.HasOne(d => d.TicketStatus).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.TicketStatusId)
                 .HasConstraintName("FK__ticket__ticket_s__3C34F16F");
 
-            entity.HasOne(d => d.ticket_type).WithMany(p => p.ticket1s)
-                .HasForeignKey(d => d.ticket_type_id)
+            entity.HasOne(d => d.TicketType).WithMany(p => p.Ticket1S)
+                .HasForeignKey(d => d.TicketTypeId)
                 .HasConstraintName("FK__ticket__ticket_t__3A4CA8FD");
         });
 
-        modelBuilder.Entity<ticket_status>(entity =>
+        modelBuilder.Entity<TicketStatus>(entity =>
         {
-            entity.HasKey(e => e.ticket_status_id).HasName("PK__ticket_s__FB188BC1B73EB89F");
+            entity.HasKey(e => e.TicketStatusId).HasName("PK__ticket_s__FB188BC1B73EB89F");
 
             entity.ToTable("ticket_status");
 
-            entity.Property(e => e.ticket_status_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.TicketStatusId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<ticket_type>(entity =>
+        modelBuilder.Entity<TicketType>(entity =>
         {
-            entity.HasKey(e => e.ticket_type_id).HasName("PK__ticket_t__9531B7D151DC5266");
+            entity.HasKey(e => e.TicketTypeId).HasName("PK__ticket_t__9531B7D151DC5266");
 
             entity.ToTable("ticket_type");
 
-            entity.Property(e => e.ticket_type_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.TicketTypeId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<time>(entity =>
+        modelBuilder.Entity<Time>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("time", "conv");
 
-            entity.HasIndex(e => new { e.TSD_Call_ID, e.TSD_Task_ID, e.TSH_Client_ID }, "x2_time");
+            entity.HasIndex(e => new { TSD_Call_ID = e.TsdCallId, TSD_Task_ID = e.TsdTaskId, TSH_Client_ID = e.TshClientId }, "x2_time");
 
-            entity.Property(e => e.TSD_ACTIVITY_ID)
+            entity.Property(e => e.TsdActivityId)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_BILLING_ACTION)
+            entity.Property(e => e.TsdBillingAction)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_Comment)
+            entity.Property(e => e.TsdComment)
                 .HasMaxLength(300)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_DateEntered).HasColumnType("datetime");
-            entity.Property(e => e.TSD_DateMod).HasColumnType("datetime");
-            entity.Property(e => e.TSD_EMPLID)
+            entity.Property(e => e.TsdDateEntered).HasColumnType("datetime");
+            entity.Property(e => e.TsdDateMod).HasColumnType("datetime");
+            entity.Property(e => e.TsdEmplid)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_EnteredBy)
+            entity.Property(e => e.TsdEnteredBy)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_LastModifBy)
+            entity.Property(e => e.TsdLastModifBy)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_PROJECT_ID)
+            entity.Property(e => e.TsdProjectId)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.TSH_Client_ID)
+            entity.Property(e => e.TshClientId)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TSH_Date).HasColumnType("datetime");
-            entity.Property(e => e.ts_comment)
+            entity.Property(e => e.TshDate).HasColumnType("datetime");
+            entity.Property(e => e.TsComment)
                 .HasMaxLength(300)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_entered_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_updated_date).HasColumnType("datetime");
+            entity.Property(e => e.TsDate).HasColumnType("datetime");
+            entity.Property(e => e.TsEnteredDate).HasColumnType("datetime");
+            entity.Property(e => e.TsUpdatedDate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<time1>(entity =>
+        modelBuilder.Entity<Time1>(entity =>
         {
-            entity.HasKey(e => e.time_id).HasName("PK__time__0FB76BB9611577A4");
+            entity.HasKey(e => e.TimeId).HasName("PK__time__0FB76BB9611577A4");
 
             entity.ToTable("time");
 
-            entity.HasIndex(e => new { e.task_id, e.leave_type_id, e.ts_date }, "IX_time_inquiry_filters");
+            entity.HasIndex(e => new { task_id = e.TaskId, leave_type_id = e.LeaveTypeId, ts_date = e.TsDate }, "IX_time_inquiry_filters");
 
-            entity.HasIndex(e => new { e.member_id, e.ts_date }, "IX_time_member_id_ts_date");
+            entity.HasIndex(e => new { member_id = e.MemberId, ts_date = e.TsDate }, "IX_time_member_id_ts_date");
 
-            entity.HasIndex(e => new { e.task_id, e.ts_date }, "IX_time_task_id_ts_date");
+            entity.HasIndex(e => new { task_id = e.TaskId, ts_date = e.TsDate }, "IX_time_task_id_ts_date");
 
-            entity.Property(e => e.time_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.ts_comment)
+            entity.Property(e => e.TimeId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.TsComment)
                 .HasMaxLength(300)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_entered_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_updated_date).HasColumnType("datetime");
+            entity.Property(e => e.TsDate).HasColumnType("datetime");
+            entity.Property(e => e.TsEnteredDate).HasColumnType("datetime");
+            entity.Property(e => e.TsUpdatedDate).HasColumnType("datetime");
 
-            entity.HasOne(d => d.leave_type).WithMany(p => p.time1s)
-                .HasForeignKey(d => d.leave_type_id)
+            entity.HasOne(d => d.LeaveType).WithMany(p => p.Time1S)
+                .HasForeignKey(d => d.LeaveTypeId)
                 .HasConstraintName("FK_time_leave_type");
 
-            entity.HasOne(d => d.member).WithMany(p => p.time1members).HasForeignKey(d => d.member_id);
+            entity.HasOne(d => d.Member).WithMany(p => p.Time1Members).HasForeignKey(d => d.MemberId);
 
-            entity.HasOne(d => d.task).WithMany(p => p.time1s)
-                .HasForeignKey(d => d.task_id)
+            entity.HasOne(d => d.Task).WithMany(p => p.Time1S)
+                .HasForeignKey(d => d.TaskId)
                 .HasConstraintName("FK__time__task_id__531856C7");
 
-            entity.HasOne(d => d.ts_entered_byNavigation).WithMany(p => p.time1ts_entered_byNavigations)
-                .HasForeignKey(d => d.ts_entered_by)
+            entity.HasOne(d => d.TsEnteredByNavigation).WithMany(p => p.Time1TsEnteredByNavigations)
+                .HasForeignKey(d => d.TsEnteredBy)
                 .HasConstraintName("FK__time__ts_entered__7B7B4DDC");
 
-            entity.HasOne(d => d.ts_updated_byNavigation).WithMany(p => p.time1ts_updated_byNavigations)
-                .HasForeignKey(d => d.ts_updated_by)
+            entity.HasOne(d => d.TsUpdatedByNavigation).WithMany(p => p.Time1TsUpdatedByNavigations)
+                .HasForeignKey(d => d.TsUpdatedBy)
                 .HasConstraintName("FK__time__ts_updated__540C7B00");
         });
 
-        modelBuilder.Entity<v2_time>(entity =>
+        modelBuilder.Entity<V2Time>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v2_time");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_ACTIVITY_ID)
+            entity.Property(e => e.TsdActivityId)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_BILLING_ACTION)
+            entity.Property(e => e.TsdBillingAction)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.TSD_PROJECT_ID)
+            entity.Property(e => e.TsdProjectId)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.TSH_Client_ID)
+            entity.Property(e => e.TshClientId)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TSH_Date).HasColumnType("datetime");
-            entity.Property(e => e.c2_num)
+            entity.Property(e => e.TshDate).HasColumnType("datetime");
+            entity.Property(e => e.C2Num)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.task_type)
+            entity.Property(e => e.TaskType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_desc)
+            entity.Property(e => e.TicketDesc)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_comment)
+            entity.Property(e => e.TsComment)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_hours).HasColumnType("numeric(8, 2)");
-            entity.Property(e => e.ts_updated_date).HasColumnType("datetime");
+            entity.Property(e => e.TsDate).HasColumnType("datetime");
+            entity.Property(e => e.TsHours).HasColumnType("numeric(8, 2)");
+            entity.Property(e => e.TsUpdatedDate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<v_CAUT>(entity =>
+        modelBuilder.Entity<VCaut>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_CAUT");
 
-            entity.Property(e => e.CAUT_auth_by)
+            entity.Property(e => e.CautAuthBy)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.CAUT_comment)
+            entity.Property(e => e.CautComment)
                 .HasMaxLength(250)
                 .IsUnicode(false);
-            entity.Property(e => e.CAUT_date).HasColumnType("datetime");
-            entity.Property(e => e.CAUT_reason)
+            entity.Property(e => e.CautDate).HasColumnType("datetime");
+            entity.Property(e => e.CautReason)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket)
+            entity.Property(e => e.Ticket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_status)
+            entity.Property(e => e.TicketStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_CAUT_max>(entity =>
+        modelBuilder.Entity<VCautMax>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_CAUT_max");
 
-            entity.Property(e => e.CAUT_date).HasColumnType("datetime");
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.CautDate).HasColumnType("datetime");
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_LMT_eligible_ticket>(entity =>
+        modelBuilder.Entity<VLmtEligibleTicket>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_LMT_eligible_tickets");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_end_date).HasColumnType("datetime");
-            entity.Property(e => e.project_start_date).HasColumnType("datetime");
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ProjectEndDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_LMT_project>(entity =>
+        modelBuilder.Entity<VLmtProject>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_LMT_project");
 
-            entity.Property(e => e.LMT_project_name)
+            entity.Property(e => e.LmtProjectName)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.LMT_status)
+            entity.Property(e => e.LmtStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.end_date).HasColumnType("datetime");
-            entity.Property(e => e.project_type)
+            entity.Property(e => e.EndDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.start_date).HasColumnType("datetime");
+            entity.Property(e => e.StartDate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<v_activity>(entity =>
+        modelBuilder.Entity<VActivity>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_activity");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_billing_action)
+            entity.Property(e => e.PsaBillingAction)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_code)
+            entity.Property(e => e.PsaCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_name)
+            entity.Property(e => e.PsaName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_allocation>(entity =>
+        modelBuilder.Entity<VAllocation>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_allocation");
 
-            entity.Property(e => e.LMT_project_status)
+            entity.Property(e => e.LmtProjectStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.allocation_end_date).HasColumnType("datetime");
-            entity.Property(e => e.allocation_start_date).HasColumnType("datetime");
-            entity.Property(e => e.member_name)
+            entity.Property(e => e.AllocationEndDate).HasColumnType("datetime");
+            entity.Property(e => e.AllocationStartDate).HasColumnType("datetime");
+            entity.Property(e => e.MemberName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.project_name)
+            entity.Property(e => e.ProjectName)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.project_type)
+            entity.Property(e => e.ProjectType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.role)
+            entity.Property(e => e.Role)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_description)
+            entity.Property(e => e.TicketDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_am_project>(entity =>
+        modelBuilder.Entity<VAmProject>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_am_project");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_manager)
+            entity.Property(e => e.ProjectManager)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.project_name)
+            entity.Property(e => e.ProjectName)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.project_status)
+            entity.Property(e => e.ProjectStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_type)
+            entity.Property(e => e.ProjectType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_application>(entity =>
+        modelBuilder.Entity<VApplication>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_application");
 
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.application_num)
+            entity.Property(e => e.ApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application_type)
+            entity.Property(e => e.ApplicationType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_assignee>(entity =>
+        modelBuilder.Entity<VAssignee>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_assignees");
 
-            entity.Property(e => e.assignees)
+            entity.Property(e => e.Assignees)
                 .HasMaxLength(8000)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_assignment>(entity =>
+        modelBuilder.Entity<VAssignment>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_assignment");
 
-            entity.Property(e => e.member)
+            entity.Property(e => e.Member)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.project)
+            entity.Property(e => e.Project)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.role)
+            entity.Property(e => e.Role)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_assignment_billing_info>(entity =>
+        modelBuilder.Entity<VAssignmentBillingInfo>(entity =>
         {
             entity
                 .HasNoKey()
@@ -1968,10 +1968,10 @@ public partial class K2DboContext : DbContext
             entity.Property(e => e.CustomerName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_Code)
+            entity.Property(e => e.PsaCode)
                 .HasMaxLength(63)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
             entity.Property(e => e.ProjectName)
@@ -1979,7 +1979,7 @@ public partial class K2DboContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_assignment_creation_info>(entity =>
+        modelBuilder.Entity<VAssignmentCreationInfo>(entity =>
         {
             entity
                 .HasNoKey()
@@ -1991,10 +1991,10 @@ public partial class K2DboContext : DbContext
             entity.Property(e => e.CustomerName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_Code)
+            entity.Property(e => e.PsaCode)
                 .HasMaxLength(63)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
             entity.Property(e => e.ProjectName)
@@ -2002,1019 +2002,1019 @@ public partial class K2DboContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_cal_month>(entity =>
+        modelBuilder.Entity<VCalMonth>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_cal_month");
 
-            entity.Property(e => e.calendar_month)
+            entity.Property(e => e.CalendarMonth)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_cgi_month>(entity =>
+        modelBuilder.Entity<VCgiMonth>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_cgi_month");
 
-            entity.Property(e => e.cgi_month)
+            entity.Property(e => e.CgiMonth)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_comment_descr>(entity =>
+        modelBuilder.Entity<VCommentDescr>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_comment_descr");
 
-            entity.Property(e => e.comment_date).HasColumnType("datetime");
-            entity.Property(e => e.comment_text).IsUnicode(false);
-            entity.Property(e => e.comment_type)
+            entity.Property(e => e.CommentDate).HasColumnType("datetime");
+            entity.Property(e => e.CommentText).IsUnicode(false);
+            entity.Property(e => e.CommentType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_comment_soln>(entity =>
+        modelBuilder.Entity<VCommentSoln>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_comment_soln");
 
-            entity.Property(e => e.comment_date).HasColumnType("datetime");
-            entity.Property(e => e.comment_text).IsUnicode(false);
-            entity.Property(e => e.comment_type)
+            entity.Property(e => e.CommentDate).HasColumnType("datetime");
+            entity.Property(e => e.CommentText).IsUnicode(false);
+            entity.Property(e => e.CommentType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_department>(entity =>
+        modelBuilder.Entity<VDepartment>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_department");
 
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.department)
+            entity.Property(e => e.Department)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.short_name)
+            entity.Property(e => e.ShortName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_forecast>(entity =>
+        modelBuilder.Entity<VForecast>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_forecast");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.actual_day)
+            entity.Property(e => e.ActualDay)
                 .HasMaxLength(2)
                 .IsUnicode(false);
-            entity.Property(e => e.actual_month)
+            entity.Property(e => e.ActualMonth)
                 .HasMaxLength(2)
                 .IsUnicode(false);
-            entity.Property(e => e.actual_year)
+            entity.Property(e => e.ActualYear)
                 .HasMaxLength(4)
                 .IsUnicode(false);
-            entity.Property(e => e.calendar_month)
+            entity.Property(e => e.CalendarMonth)
                 .HasMaxLength(8)
                 .IsUnicode(false);
-            entity.Property(e => e.calendar_month_name)
+            entity.Property(e => e.CalendarMonthName)
                 .HasMaxLength(10)
                 .IsUnicode(false);
-            entity.Property(e => e.calendar_month_shortname)
+            entity.Property(e => e.CalendarMonthShortname)
                 .HasMaxLength(4)
                 .IsUnicode(false);
-            entity.Property(e => e.cgi_month)
+            entity.Property(e => e.CgiMonth)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.cgi_month_long)
+            entity.Property(e => e.CgiMonthLong)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.cgi_month_name)
+            entity.Property(e => e.CgiMonthName)
                 .HasMaxLength(10)
                 .IsUnicode(false);
-            entity.Property(e => e.cgi_month_shortname)
+            entity.Property(e => e.CgiMonthShortname)
                 .HasMaxLength(4)
                 .IsUnicode(false);
-            entity.Property(e => e.cgi_week)
+            entity.Property(e => e.CgiWeek)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.cgi_week_friendly)
+            entity.Property(e => e.CgiWeekFriendly)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.cgi_year)
+            entity.Property(e => e.CgiYear)
                 .HasMaxLength(4)
                 .IsUnicode(false);
-            entity.Property(e => e.city_month)
+            entity.Property(e => e.CityMonth)
                 .HasMaxLength(8)
                 .IsUnicode(false);
-            entity.Property(e => e.city_month_long)
+            entity.Property(e => e.CityMonthLong)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.city_week_friendly)
+            entity.Property(e => e.CityWeekFriendly)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.city_year)
+            entity.Property(e => e.CityYear)
                 .HasMaxLength(4)
                 .IsUnicode(false);
-            entity.Property(e => e.day_of_week_name)
+            entity.Property(e => e.DayOfWeekName)
                 .HasMaxLength(9)
                 .IsUnicode(false);
-            entity.Property(e => e.day_of_week_shortname)
+            entity.Property(e => e.DayOfWeekShortname)
                 .HasMaxLength(3)
                 .IsUnicode(false);
-            entity.Property(e => e.holiday_name)
+            entity.Property(e => e.HolidayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_name)
+            entity.Property(e => e.MemberName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.project_name)
+            entity.Property(e => e.ProjectName)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.project_status)
+            entity.Property(e => e.ProjectStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_type)
+            entity.Property(e => e.ProjectType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.role)
+            entity.Property(e => e.Role)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_inquiry>(entity =>
+        modelBuilder.Entity<VInquiry>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_inquiry");
 
-            entity.Property(e => e.PSA_description)
+            entity.Property(e => e.PsaDescription)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_project_code)
+            entity.Property(e => e.PsaProjectCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.activity_code)
+            entity.Property(e => e.ActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.billing_action)
+            entity.Property(e => e.BillingAction)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_ticket)
+            entity.Property(e => e.CustomerTicket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_description)
+            entity.Property(e => e.TaskDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_type)
+            entity.Property(e => e.TaskType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_type)
+            entity.Property(e => e.TicketType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.time_type)
+            entity.Property(e => e.TimeType)
                 .HasMaxLength(5)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_comment)
+            entity.Property(e => e.TsComment)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_hours).HasColumnType("decimal(5, 2)");
+            entity.Property(e => e.TsDate).HasColumnType("datetime");
+            entity.Property(e => e.TsHours).HasColumnType("decimal(5, 2)");
         });
 
-        modelBuilder.Entity<v_member_customer_xref>(entity =>
+        modelBuilder.Entity<VMemberCustomerXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_member_customer_xref");
 
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_member_department_xref>(entity =>
+        modelBuilder.Entity<VMemberDepartmentXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_member_department_xref");
 
-            entity.Property(e => e.department)
+            entity.Property(e => e.Department)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member)
+            entity.Property(e => e.Member)
                 .HasMaxLength(60)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_pool_application_xref>(entity =>
+        modelBuilder.Entity<VPoolApplicationXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_pool_application_xref");
 
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.pool)
+            entity.Property(e => e.Pool)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_pool_member_xref>(entity =>
+        modelBuilder.Entity<VPoolMemberXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_pool_member_xref");
 
-            entity.Property(e => e.member)
+            entity.Property(e => e.Member)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.pool)
+            entity.Property(e => e.Pool)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_pool_ticket>(entity =>
+        modelBuilder.Entity<VPoolTicket>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_pool_tickets");
 
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.created_date).HasColumnType("datetime");
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.pool)
+            entity.Property(e => e.Pool)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_status)
+            entity.Property(e => e.TicketStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_type)
+            entity.Property(e => e.TicketType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_security>(entity =>
+        modelBuilder.Entity<VSecurity>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_security");
 
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.permission)
+            entity.Property(e => e.Permission)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.security_role)
+            entity.Property(e => e.SecurityRole)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_task>(entity =>
+        modelBuilder.Entity<VTask>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_task");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.task_description)
+            entity.Property(e => e.TaskDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_status)
+            entity.Property(e => e.TaskStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.task_type)
+            entity.Property(e => e.TaskType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_description)
+            entity.Property(e => e.TicketDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_status)
+            entity.Property(e => e.TicketStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_ticket>(entity =>
+        modelBuilder.Entity<VTicket>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_ticket");
 
-            entity.Property(e => e.PSA_code)
+            entity.Property(e => e.PsaCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.SRCA_ticket_number)
+            entity.Property(e => e.SrcaTicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.activity_code)
+            entity.Property(e => e.ActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.carb_due_date).HasColumnType("datetime");
-            entity.Property(e => e.closed_by_name)
+            entity.Property(e => e.CarbDueDate).HasColumnType("datetime");
+            entity.Property(e => e.ClosedByName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.closed_date).HasColumnType("datetime");
-            entity.Property(e => e.created_date).HasColumnType("datetime");
-            entity.Property(e => e.customer)
+            entity.Property(e => e.ClosedDate).HasColumnType("datetime");
+            entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_ticket)
+            entity.Property(e => e.CustomerTicket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.department)
+            entity.Property(e => e.Department)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.hold_reason)
+            entity.Property(e => e.HoldReason)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.implementation_date).HasColumnType("datetime");
-            entity.Property(e => e.modified_by_name)
+            entity.Property(e => e.ImplementationDate).HasColumnType("datetime");
+            entity.Property(e => e.ModifiedByName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.modified_date).HasColumnType("datetime");
-            entity.Property(e => e.priority)
+            entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+            entity.Property(e => e.Priority)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_end_date).HasColumnType("datetime");
-            entity.Property(e => e.project_number)
+            entity.Property(e => e.ProjectEndDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_start_date).HasColumnType("datetime");
-            entity.Property(e => e.proposal_delivery_date).HasColumnType("datetime");
-            entity.Property(e => e.requestor)
+            entity.Property(e => e.ProjectStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ProposalDeliveryDate).HasColumnType("datetime");
+            entity.Property(e => e.Requestor)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.required_date).HasColumnType("datetime");
-            entity.Property(e => e.resolution_contact_date).HasColumnType("datetime");
-            entity.Property(e => e.resolution_contact_method)
+            entity.Property(e => e.RequiredDate).HasColumnType("datetime");
+            entity.Property(e => e.ResolutionContactDate).HasColumnType("datetime");
+            entity.Property(e => e.ResolutionContactMethod)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.resolution_contact_person)
+            entity.Property(e => e.ResolutionContactPerson)
                 .HasMaxLength(75)
                 .IsUnicode(false);
-            entity.Property(e => e.resolved_date).HasColumnType("datetime");
-            entity.Property(e => e.scheduled_UAT_start_date).HasColumnType("datetime");
-            entity.Property(e => e.scheduled_deployment_date).HasColumnType("datetime");
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ResolvedDate).HasColumnType("datetime");
+            entity.Property(e => e.ScheduledUatStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ScheduledDeploymentDate).HasColumnType("datetime");
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.status)
+            entity.Property(e => e.Status)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_type)
+            entity.Property(e => e.TicketType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_ticket_dept>(entity =>
+        modelBuilder.Entity<VTicketDept>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_ticket_dept");
 
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.created_date).HasColumnType("datetime");
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.department)
+            entity.Property(e => e.Department)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_status)
+            entity.Property(e => e.TicketStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_type)
+            entity.Property(e => e.TicketType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<v_time>(entity =>
+        modelBuilder.Entity<VTime>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_time");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_name)
+            entity.Property(e => e.PsaName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_project_code)
+            entity.Property(e => e.PsaProjectCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.billing_action)
+            entity.Property(e => e.BillingAction)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_name)
+            entity.Property(e => e.CustomerName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_ticket)
+            entity.Property(e => e.CustomerTicket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_description)
+            entity.Property(e => e.TaskDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_type)
+            entity.Property(e => e.TaskType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_type)
+            entity.Property(e => e.TicketType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_comment)
+            entity.Property(e => e.TsComment)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_updated_date).HasColumnType("datetime");
+            entity.Property(e => e.TsDate).HasColumnType("datetime");
+            entity.Property(e => e.TsUpdatedDate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<v_time_all>(entity =>
+        modelBuilder.Entity<VTimeAll>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_time_all");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_name)
+            entity.Property(e => e.PsaName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_project_code)
+            entity.Property(e => e.PsaProjectCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.billing_action)
+            entity.Property(e => e.BillingAction)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_name)
+            entity.Property(e => e.CustomerName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_ticket)
+            entity.Property(e => e.CustomerTicket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_description)
+            entity.Property(e => e.TaskDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_type)
+            entity.Property(e => e.TaskType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_type)
+            entity.Property(e => e.TicketType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.time_type)
+            entity.Property(e => e.TimeType)
                 .HasMaxLength(5)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_comment)
+            entity.Property(e => e.TsComment)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.ts_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_entered_date).HasColumnType("datetime");
-            entity.Property(e => e.ts_updated_date).HasColumnType("datetime");
+            entity.Property(e => e.TsDate).HasColumnType("datetime");
+            entity.Property(e => e.TsEnteredDate).HasColumnType("datetime");
+            entity.Property(e => e.TsUpdatedDate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<v_week>(entity =>
+        modelBuilder.Entity<VWeek>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("v_week");
 
-            entity.Property(e => e.cgi_month)
+            entity.Property(e => e.CgiMonth)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.cgi_week)
+            entity.Property(e => e.CgiWeek)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_CAUT>(entity =>
+        modelBuilder.Entity<VaCaut>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_CAUT");
 
-            entity.Property(e => e.CAUT_auth_by)
+            entity.Property(e => e.CautAuthBy)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.CAUT_comment)
+            entity.Property(e => e.CautComment)
                 .HasMaxLength(250)
                 .IsUnicode(false);
-            entity.Property(e => e.CAUT_date).HasColumnType("datetime");
-            entity.Property(e => e.CAUT_reason)
+            entity.Property(e => e.CautDate).HasColumnType("datetime");
+            entity.Property(e => e.CautReason)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket)
+            entity.Property(e => e.Ticket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_status)
+            entity.Property(e => e.TicketStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_LMT_project>(entity =>
+        modelBuilder.Entity<VaLmtProject>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_LMT_project");
 
-            entity.Property(e => e.LMT_project_name)
+            entity.Property(e => e.LmtProjectName)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.LMT_status)
+            entity.Property(e => e.LmtStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.end_date).HasColumnType("datetime");
-            entity.Property(e => e.project_type)
+            entity.Property(e => e.EndDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.start_date).HasColumnType("datetime");
+            entity.Property(e => e.StartDate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<va_activity>(entity =>
+        modelBuilder.Entity<VaActivity>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_activity");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_billing_action)
+            entity.Property(e => e.PsaBillingAction)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_code)
+            entity.Property(e => e.PsaCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_name)
+            entity.Property(e => e.PsaName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_am_project>(entity =>
+        modelBuilder.Entity<VaAmProject>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_am_project");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_manager)
+            entity.Property(e => e.ProjectManager)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.project_name)
+            entity.Property(e => e.ProjectName)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.project_status)
+            entity.Property(e => e.ProjectStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_type)
+            entity.Property(e => e.ProjectType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_application>(entity =>
+        modelBuilder.Entity<VaApplication>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_application");
 
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.application_num)
+            entity.Property(e => e.ApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application_type)
+            entity.Property(e => e.ApplicationType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_assignee>(entity =>
+        modelBuilder.Entity<VaAssignee>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_assignees");
 
-            entity.Property(e => e.assignees)
+            entity.Property(e => e.Assignees)
                 .HasMaxLength(8000)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_assignment>(entity =>
+        modelBuilder.Entity<VaAssignment>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_assignment");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_name)
+            entity.Property(e => e.MemberName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.project_name)
+            entity.Property(e => e.ProjectName)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.project_status)
+            entity.Property(e => e.ProjectStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_type)
+            entity.Property(e => e.ProjectType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.role)
+            entity.Property(e => e.Role)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_customer>(entity =>
+        modelBuilder.Entity<VaCustomer>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_customer");
 
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_department>(entity =>
+        modelBuilder.Entity<VaDepartment>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_department");
 
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.department)
+            entity.Property(e => e.Department)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.short_name)
+            entity.Property(e => e.ShortName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_member>(entity =>
+        modelBuilder.Entity<VaMember>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_member");
 
-            entity.Property(e => e.enterprise_id)
+            entity.Property(e => e.EnterpriseId)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_PSA_number)
+            entity.Property(e => e.MemberPsaNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member_email)
+            entity.Property(e => e.MemberEmail)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member_first_name)
+            entity.Property(e => e.MemberFirstName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_last_name)
+            entity.Property(e => e.MemberLastName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_short_name)
+            entity.Property(e => e.MemberShortName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_tax_location)
+            entity.Property(e => e.MemberTaxLocation)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_member_customer_xref>(entity =>
+        modelBuilder.Entity<VaMemberCustomerXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_member_customer_xref");
 
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_member_department_xref>(entity =>
+        modelBuilder.Entity<VaMemberDepartmentXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_member_department_xref");
 
-            entity.Property(e => e.department)
+            entity.Property(e => e.Department)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.member)
+            entity.Property(e => e.Member)
                 .HasMaxLength(60)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_pool_application_xref>(entity =>
+        modelBuilder.Entity<VaPoolApplicationXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_pool_application_xref");
 
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.pool)
+            entity.Property(e => e.Pool)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_pool_member_xref>(entity =>
+        modelBuilder.Entity<VaPoolMemberXref>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_pool_member_xref");
 
-            entity.Property(e => e.member)
+            entity.Property(e => e.Member)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.pool)
+            entity.Property(e => e.Pool)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_task>(entity =>
+        modelBuilder.Entity<VaTask>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_task");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.task_description)
+            entity.Property(e => e.TaskDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_status)
+            entity.Property(e => e.TaskStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.task_type)
+            entity.Property(e => e.TaskType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_description)
+            entity.Property(e => e.TicketDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_status)
+            entity.Property(e => e.TicketStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_ticket>(entity =>
+        modelBuilder.Entity<VaTicket>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_ticket");
 
-            entity.Property(e => e.PSA_code)
+            entity.Property(e => e.PsaCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.SRCA_ticket_number)
+            entity.Property(e => e.SrcaTicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.activity_code)
+            entity.Property(e => e.ActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.application)
+            entity.Property(e => e.Application)
                 .HasMaxLength(200)
                 .IsUnicode(false);
-            entity.Property(e => e.carb_due_date).HasColumnType("datetime");
-            entity.Property(e => e.closed_by_name)
+            entity.Property(e => e.CarbDueDate).HasColumnType("datetime");
+            entity.Property(e => e.ClosedByName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.closed_date).HasColumnType("datetime");
-            entity.Property(e => e.created_date).HasColumnType("datetime");
-            entity.Property(e => e.customer)
+            entity.Property(e => e.ClosedDate).HasColumnType("datetime");
+            entity.Property(e => e.CreatedDate).HasColumnType("datetime");
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_application_num)
+            entity.Property(e => e.CustomerApplicationNum)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer_ticket)
+            entity.Property(e => e.CustomerTicket)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.department)
+            entity.Property(e => e.Department)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.hold_reason)
+            entity.Property(e => e.HoldReason)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.implementation_date).HasColumnType("datetime");
-            entity.Property(e => e.modified_by_name)
+            entity.Property(e => e.ImplementationDate).HasColumnType("datetime");
+            entity.Property(e => e.ModifiedByName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.modified_date).HasColumnType("datetime");
-            entity.Property(e => e.priority)
+            entity.Property(e => e.ModifiedDate).HasColumnType("datetime");
+            entity.Property(e => e.Priority)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_end_date).HasColumnType("datetime");
-            entity.Property(e => e.project_number)
+            entity.Property(e => e.ProjectEndDate).HasColumnType("datetime");
+            entity.Property(e => e.ProjectNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.project_start_date).HasColumnType("datetime");
-            entity.Property(e => e.proposal_delivery_date).HasColumnType("datetime");
-            entity.Property(e => e.requestor)
+            entity.Property(e => e.ProjectStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ProposalDeliveryDate).HasColumnType("datetime");
+            entity.Property(e => e.Requestor)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.required_date).HasColumnType("datetime");
-            entity.Property(e => e.resolution_contact_date).HasColumnType("datetime");
-            entity.Property(e => e.resolution_contact_person)
+            entity.Property(e => e.RequiredDate).HasColumnType("datetime");
+            entity.Property(e => e.ResolutionContactDate).HasColumnType("datetime");
+            entity.Property(e => e.ResolutionContactPerson)
                 .HasMaxLength(75)
                 .IsUnicode(false);
-            entity.Property(e => e.resolved_date).HasColumnType("datetime");
-            entity.Property(e => e.scheduled_UAT_start_date).HasColumnType("datetime");
-            entity.Property(e => e.scheduled_deployment_date).HasColumnType("datetime");
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ResolvedDate).HasColumnType("datetime");
+            entity.Property(e => e.ScheduledUatStartDate).HasColumnType("datetime");
+            entity.Property(e => e.ScheduledDeploymentDate).HasColumnType("datetime");
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.status)
+            entity.Property(e => e.Status)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_type)
+            entity.Property(e => e.TicketType)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<va_ticket_task>(entity =>
+        modelBuilder.Entity<VaTicketTask>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToView("va_ticket_task");
 
-            entity.Property(e => e.PSA_activity_code)
+            entity.Property(e => e.PsaActivityCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.PSA_project_code)
+            entity.Property(e => e.PsaProjectCode)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.billing_action)
+            entity.Property(e => e.BillingAction)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.customer)
+            entity.Property(e => e.Customer)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.member_display_name)
+            entity.Property(e => e.MemberDisplayName)
                 .HasMaxLength(60)
                 .IsUnicode(false);
-            entity.Property(e => e.short_description)
+            entity.Property(e => e.ShortDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.task_description)
+            entity.Property(e => e.TaskDescription)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_number)
+            entity.Property(e => e.TicketNumber)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.ticket_status)
+            entity.Property(e => e.TicketStatus)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });

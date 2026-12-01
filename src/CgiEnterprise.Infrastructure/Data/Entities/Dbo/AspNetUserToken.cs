@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class AspNetUserToken
+public class AspNetUserToken
 {
     public string UserId { get; set; } = null!;
 

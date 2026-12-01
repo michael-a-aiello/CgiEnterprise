@@ -1,43 +1,40 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class member
+public class Member
 {
-    public int? Client_ID { get; set; }
+    public int? ClientId { get; set; }
 
-    public string? Client_LastName { get; set; }
+    public string? ClientLastName { get; set; }
 
-    public string? Client_FirstName { get; set; }
+    public string? ClientFirstName { get; set; }
 
-    public string? Client_UserName { get; set; }
+    public string? ClientUserName { get; set; }
 
-    public string? Client_Userdef1 { get; set; }
+    public string? ClientUserdef1 { get; set; }
 
-    public string? Client_EMail { get; set; }
+    public string? ClientEMail { get; set; }
 
-    public int? Client_Flags { get; set; }
+    public int? ClientFlags { get; set; }
 
-    public Guid? member_id { get; set; }
+    public Guid? MemberId { get; set; }
 
-    public string? member_display_name { get; set; }
+    public string? MemberDisplayName { get; set; }
 
-    public string? member_first_name { get; set; }
+    public string? MemberFirstName { get; set; }
 
-    public string? member_last_name { get; set; }
+    public string? MemberLastName { get; set; }
 
-    public string? member_short_name { get; set; }
+    public string? MemberShortName { get; set; }
 
-    public string? enterprise_id { get; set; }
+    public string? EnterpriseId { get; set; }
 
-    public string? member_email { get; set; }
+    public string? MemberEmail { get; set; }
 
-    public string? member_PSA_number { get; set; }
+    public string? MemberPsaNumber { get; set; }
 
-    public string? member_tax_location { get; set; }
+    public string? MemberTaxLocation { get; set; }
 
-    public int? PSA_sync_enabled { get; set; }
+    public int? PsaSyncEnabled { get; set; }
 
-    public int? active_ind { get; set; }
+    public int? ActiveInd { get; set; }
 }

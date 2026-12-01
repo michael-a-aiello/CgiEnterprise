@@ -1,23 +1,20 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Rep;
 
-public partial class input_parm
+public class InputParm
 {
-    public Guid? report_id { get; set; }
+    public Guid? ReportId { get; set; }
 
-    public Guid? parm_id { get; set; }
+    public Guid? ParmId { get; set; }
 
-    public string? display_name { get; set; }
+    public string? DisplayName { get; set; }
 
-    public string? parm_name { get; set; }
+    public string? ParmName { get; set; }
 
-    public string? parm_datatype { get; set; }
+    public string? ParmDatatype { get; set; }
 
-    public int? seq { get; set; }
+    public int? Seq { get; set; }
 
-    public int? req { get; set; }
+    public int? Req { get; set; }
 
-    public virtual report? report { get; set; }
+    public virtual Report? Report { get; set; }
 }

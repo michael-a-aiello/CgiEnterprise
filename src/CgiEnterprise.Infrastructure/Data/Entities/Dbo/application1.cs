@@ -1,29 +1,26 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class application1
+public class Application1
 {
-    public Guid application_id { get; set; }
+    public Guid ApplicationId { get; set; }
 
-    public Guid? application_type_id { get; set; }
+    public Guid? ApplicationTypeId { get; set; }
 
-    public Guid? customer_id { get; set; }
+    public Guid? CustomerId { get; set; }
 
-    public string? customer_application_num { get; set; }
+    public string? CustomerApplicationNum { get; set; }
 
-    public string? display_name { get; set; }
+    public string? DisplayName { get; set; }
 
-    public int? active_ind { get; set; }
+    public int? ActiveInd { get; set; }
 
-    public int? first_year_maintenance_ind { get; set; }
+    public int? FirstYearMaintenanceInd { get; set; }
 
-    public virtual application_type? application_type { get; set; }
+    public virtual ApplicationType? ApplicationType { get; set; }
 
-    public virtual customer? customer { get; set; }
+    public virtual Customer? Customer { get; set; }
 
-    public virtual ICollection<task1> task1s { get; set; } = new List<task1>();
+    public virtual ICollection<Task1> Task1S { get; set; } = new List<Task1>();
 
-    public virtual ICollection<ticket1> ticket1s { get; set; } = new List<ticket1>();
+    public virtual ICollection<Ticket1> Ticket1S { get; set; } = new List<Ticket1>();
 }

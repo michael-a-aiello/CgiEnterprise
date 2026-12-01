@@ -1,37 +1,34 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class comment1
+public class Comment1
 {
-    public Guid comment_id { get; set; }
+    public Guid CommentId { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public Guid? comment_type_id { get; set; }
+    public Guid? CommentTypeId { get; set; }
 
-    public string? comment_text { get; set; }
+    public string? CommentText { get; set; }
 
-    public string? created_by { get; set; }
+    public string? CreatedBy { get; set; }
 
-    public string? modified_by { get; set; }
+    public string? ModifiedBy { get; set; }
 
-    public DateTime? comment_modified { get; set; }
+    public DateTime? CommentModified { get; set; }
 
-    public DateTime? comment_created { get; set; }
+    public DateTime? CommentCreated { get; set; }
 
-    public bool _internal { get; set; }
+    public bool Internal { get; set; }
 
-    public Guid? current_version_id { get; set; }
+    public Guid? CurrentVersionId { get; set; }
 
-    public DateTime? locked_at { get; set; }
+    public DateTime? LockedAt { get; set; }
 
-    public string? locked_by { get; set; }
+    public string? LockedBy { get; set; }
 
-    public virtual comment_type? comment_type { get; set; }
+    public virtual CommentType? CommentType { get; set; }
 
-    public virtual ICollection<comment_version> comment_versions { get; set; } = new List<comment_version>();
+    public virtual ICollection<CommentVersion> CommentVersions { get; set; } = new List<CommentVersion>();
 
-    public virtual ticket1? ticket { get; set; }
+    public virtual Ticket1? Ticket { get; set; }
 }

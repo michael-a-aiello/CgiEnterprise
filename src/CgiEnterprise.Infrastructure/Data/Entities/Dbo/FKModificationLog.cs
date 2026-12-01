@@ -1,21 +1,18 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class FKModificationLog
+public class FkModificationLog
 {
     public long LogId { get; set; }
 
     public DateTime RunAt { get; set; }
 
-    public string fk_name { get; set; } = null!;
+    public string FkName { get; set; } = null!;
 
-    public string parent_schema { get; set; } = null!;
+    public string ParentSchema { get; set; } = null!;
 
-    public string parent_table { get; set; } = null!;
+    public string ParentTable { get; set; } = null!;
 
-    public bool? created_cascade { get; set; }
+    public bool? CreatedCascade { get; set; }
 
-    public string? note { get; set; }
+    public string? Note { get; set; }
 }

@@ -1,33 +1,30 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class CAUT1
+public class Caut1
 {
-    public Guid? CAUT_id { get; set; }
+    public Guid? CautId { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public DateTime? CAUT_date { get; set; }
+    public DateTime? CautDate { get; set; }
 
-    public Guid? CAUT_reason_id { get; set; }
+    public Guid? CautReasonId { get; set; }
 
-    public string? CAUT_auth_by { get; set; }
+    public string? CautAuthBy { get; set; }
 
-    public string? CAUT_comment { get; set; }
+    public string? CautComment { get; set; }
 
-    public DateTime? CAUT_granted_date { get; set; }
+    public DateTime? CautGrantedDate { get; set; }
 
-    public DateOnly? last_modified_date { get; set; }
+    public DateOnly? LastModifiedDate { get; set; }
 
-    public DateOnly? created_date { get; set; }
+    public DateOnly? CreatedDate { get; set; }
 
-    public string? last_modified_by { get; set; }
+    public string? LastModifiedBy { get; set; }
 
-    public string? created_by { get; set; }
+    public string? CreatedBy { get; set; }
 
-    public string? created_by_user_id { get; set; }
+    public string? CreatedByUserId { get; set; }
 
-    public string? last_modified_by_user_id { get; set; }
+    public string? LastModifiedByUserId { get; set; }
 }

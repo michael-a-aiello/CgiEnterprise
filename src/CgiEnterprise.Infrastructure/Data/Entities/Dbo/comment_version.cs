@@ -1,27 +1,24 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class comment_version
+public class CommentVersion
 {
-    public Guid comment_version_id { get; set; }
+    public Guid CommentVersionId { get; set; }
 
-    public Guid comment_id { get; set; }
+    public Guid CommentId { get; set; }
 
-    public int version_number { get; set; }
+    public int VersionNumber { get; set; }
 
-    public string? comment_text { get; set; }
+    public string? CommentText { get; set; }
 
-    public string? created_by { get; set; }
+    public string? CreatedBy { get; set; }
 
-    public DateTime created_at { get; set; }
+    public DateTime CreatedAt { get; set; }
 
-    public string? edit_reason { get; set; }
+    public string? EditReason { get; set; }
 
-    public bool is_deleted { get; set; }
+    public bool IsDeleted { get; set; }
 
-    public virtual comment1 comment { get; set; } = null!;
+    public virtual Comment1 Comment { get; set; } = null!;
 
-    public virtual comment_sync_queue? comment_sync_queue { get; set; }
+    public virtual CommentSyncQueue? CommentSyncQueue { get; set; }
 }

@@ -1,9 +1,9 @@
+using System.Security.Claims;
 using CgiEnterprise.Api.Logging;
 using Microsoft.AspNetCore.Http;
 using Serilog;
 using Serilog.Core;
 using Serilog.Events;
-using System.Security.Claims;
 
 namespace CgiEnterprise.UnitTests.Logging;
 

@@ -1,19 +1,16 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class email_preference
+public class EmailPreference
 {
-    public Guid pref_id { get; set; }
+    public Guid PrefId { get; set; }
 
-    public Guid? member_id { get; set; }
+    public Guid? MemberId { get; set; }
 
-    public Guid? email_type_id { get; set; }
+    public Guid? EmailTypeId { get; set; }
 
-    public int? active_ind { get; set; }
+    public int? ActiveInd { get; set; }
 
-    public virtual email_type? email_type { get; set; }
+    public virtual EmailType? EmailType { get; set; }
 
-    public virtual member1? member { get; set; }
+    public virtual Member1? Member { get; set; }
 }

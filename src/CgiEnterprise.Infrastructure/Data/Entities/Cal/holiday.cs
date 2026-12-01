@@ -1,13 +1,10 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Cal;
 
-public partial class holiday
+public class Holiday
 {
-    public string? display_name { get; set; }
+    public string? DisplayName { get; set; }
 
-    public DateOnly holiday_date { get; set; }
+    public DateOnly HolidayDate { get; set; }
 
-    public int? active_ind { get; set; }
+    public int? ActiveInd { get; set; }
 }

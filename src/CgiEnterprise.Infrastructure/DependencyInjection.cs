@@ -1,4 +1,6 @@
 using CgiEnterprise.Application.Auth;
+using CgiEnterprise.Application.Health;
+using CgiEnterprise.Infrastructure.Auth;
 using CgiEnterprise.Infrastructure.Data.Identity;
 using CgiEnterprise.Infrastructure.Health;
 using CgiEnterprise.Infrastructure.Persistence;
@@ -7,8 +9,6 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using CgiEnterprise.Application.Health;
-using CgiEnterprise.Infrastructure.Auth;
 
 namespace CgiEnterprise.Infrastructure;
 

@@ -1,5 +1,5 @@
 using System.Net;
-using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -55,7 +55,7 @@ public class EndpointTests(ApiFactory factory) : IClassFixture<ApiFactory>
     {
         using HttpClient client = CreateClient();
 
-        using var content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
+        using var content = new StringContent("{}", Encoding.UTF8, "application/json");
         HttpResponseMessage response = await client.PostAsync("/api/auth/login", content);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);

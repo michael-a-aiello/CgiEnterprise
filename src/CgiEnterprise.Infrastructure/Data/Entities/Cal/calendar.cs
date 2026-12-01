@@ -1,55 +1,52 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Cal;
 
-public partial class calendar
+public class Calendar
 {
-    public DateOnly actual_date { get; set; }
+    public DateOnly ActualDate { get; set; }
 
-    public string? actual_year { get; set; }
+    public string? ActualYear { get; set; }
 
-    public string? actual_month { get; set; }
+    public string? ActualMonth { get; set; }
 
-    public string? actual_day { get; set; }
+    public string? ActualDay { get; set; }
 
-    public string? calendar_month { get; set; }
+    public string? CalendarMonth { get; set; }
 
-    public string? calendar_month_name { get; set; }
+    public string? CalendarMonthName { get; set; }
 
-    public string? calendar_month_shortname { get; set; }
+    public string? CalendarMonthShortname { get; set; }
 
-    public string? day_of_week_name { get; set; }
+    public string? DayOfWeekName { get; set; }
 
-    public string? day_of_week_shortname { get; set; }
+    public string? DayOfWeekShortname { get; set; }
 
-    public int? work_hours { get; set; }
+    public int? WorkHours { get; set; }
 
-    public int? work_day_ind { get; set; }
+    public int? WorkDayInd { get; set; }
 
-    public int? holiday_ind { get; set; }
+    public int? HolidayInd { get; set; }
 
-    public string? holiday_name { get; set; }
+    public string? HolidayName { get; set; }
 
-    public string? cgi_year { get; set; }
+    public string? CgiYear { get; set; }
 
-    public string? cgi_month { get; set; }
+    public string? CgiMonth { get; set; }
 
-    public string? cgi_month_long { get; set; }
+    public string? CgiMonthLong { get; set; }
 
-    public string? cgi_month_name { get; set; }
+    public string? CgiMonthName { get; set; }
 
-    public string? cgi_month_shortname { get; set; }
+    public string? CgiMonthShortname { get; set; }
 
-    public string? cgi_week { get; set; }
+    public string? CgiWeek { get; set; }
 
-    public string? cgi_week_friendly { get; set; }
+    public string? CgiWeekFriendly { get; set; }
 
-    public string? city_year { get; set; }
+    public string? CityYear { get; set; }
 
-    public string? city_month { get; set; }
+    public string? CityMonth { get; set; }
 
-    public string? city_month_long { get; set; }
+    public string? CityMonthLong { get; set; }
 
-    public string? city_week_friendly { get; set; }
+    public string? CityWeekFriendly { get; set; }
 }

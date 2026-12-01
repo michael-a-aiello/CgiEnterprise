@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using CgiEnterprise.Infrastructure.Data.Entities.Rep;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,69 +10,69 @@ public partial class K2RepContext : DbContext
     {
     }
 
-    public virtual DbSet<input_parm> input_parms { get; set; }
+    public virtual DbSet<InputParm> InputParms { get; set; }
 
-    public virtual DbSet<output_parm> output_parms { get; set; }
+    public virtual DbSet<OutputParm> OutputParms { get; set; }
 
-    public virtual DbSet<report> reports { get; set; }
+    public virtual DbSet<Report> Reports { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<input_parm>(entity =>
+        modelBuilder.Entity<InputParm>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("input_parm", "rep");
 
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.parm_datatype)
+            entity.Property(e => e.ParmDatatype)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.parm_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.parm_name)
+            entity.Property(e => e.ParmId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.ParmName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.report).WithMany()
-                .HasForeignKey(d => d.report_id)
+            entity.HasOne(d => d.Report).WithMany()
+                .HasForeignKey(d => d.ReportId)
                 .HasConstraintName("FK__input_par__repor__2B7F66B9");
         });
 
-        modelBuilder.Entity<output_parm>(entity =>
+        modelBuilder.Entity<OutputParm>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("output_parm", "rep");
 
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.parm_datatype)
+            entity.Property(e => e.ParmDatatype)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.parm_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.parm_name)
+            entity.Property(e => e.ParmId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.ParmName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.report).WithMany()
-                .HasForeignKey(d => d.report_id)
+            entity.HasOne(d => d.Report).WithMany()
+                .HasForeignKey(d => d.ReportId)
                 .HasConstraintName("FK__output_pa__repor__2E5BD364");
         });
 
-        modelBuilder.Entity<report>(entity =>
+        modelBuilder.Entity<Report>(entity =>
         {
-            entity.HasKey(e => e.report_id).HasName("PK__report__779B7C58C5575E66");
+            entity.HasKey(e => e.ReportId).HasName("PK__report__779B7C58C5575E66");
 
             entity.ToTable("report", "rep");
 
-            entity.Property(e => e.report_id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.display_name)
+            entity.Property(e => e.ReportId).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.DisplayName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.proc_name)
+            entity.Property(e => e.ProcName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
         });

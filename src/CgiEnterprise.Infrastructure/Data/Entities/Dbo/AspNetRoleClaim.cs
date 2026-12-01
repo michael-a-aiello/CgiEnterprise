@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class AspNetRoleClaim
+public class AspNetRoleClaim
 {
     public string RoleId { get; set; } = null!;
 
