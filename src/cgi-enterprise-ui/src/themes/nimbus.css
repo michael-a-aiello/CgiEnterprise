@@ -1,0 +1,197 @@
+:root[data-theme="nimbus"] {
+  /* =========================
+     BUTTON BASE TOKENS
+     ========================= */
+  --btn-radius: 8px;
+  --btn-border: var(--bg-color-border);
+
+  /* Core Nimbus palette – soft cloud tones */
+  --btn-gradient-1: #eef3f7;
+  --btn-gradient-2: #dde7f0;
+  --btn-gradient-3: #ccdae8;
+  --btn-gradient-4: #8ab0cf;
+  --btn-gradient-5: #6d9ac0;
+
+  /* =========================
+     BUTTON VARIANTS
+     ========================= */
+
+  /* PRIMARY – soft cloud gradient */
+  --btn-primary-top: var(--btn-gradient-1);
+  --btn-primary-mid: var(--btn-gradient-2);
+  --btn-primary-bottom: var(--btn-gradient-3);
+  --btn-primary-text: #3a4a57;
+
+  /* SECONDARY – medium blue */
+  --btn-secondary-top: #a8c4dc;
+  --btn-secondary-mid: var(--btn-gradient-4);
+  --btn-secondary-bottom: var(--btn-gradient-5);
+  --btn-secondary-text: #ffffff;
+
+  /* INFO */
+  --btn-info-top: #4a8fd0;
+  --btn-info-mid: #2d74b8;
+  --btn-info-bottom: #24619e;
+  --btn-info-text: #ffffff;
+
+  /* SUCCESS */
+  --btn-success-top: #45ab78;
+  --btn-success-mid: #2b9162;
+  --btn-success-bottom: #217b52;
+  --btn-success-text: #ffffff;
+
+  /* WARNING */
+  --btn-warning-top: #ecc86e;
+  --btn-warning-mid: #e2ba54;
+  --btn-warning-bottom: #caa644;
+  --btn-warning-text: #2f2417;
+
+  /* ERROR */
+  --btn-error-top: #d05668;
+  --btn-error-mid: #be3d51;
+  --btn-error-bottom: #a43345;
+  --btn-error-text: #ffffff;
+
+  /* DARK – slate */
+  --btn-dark-top: #52667a;
+  --btn-dark-mid: #3c4f61;
+  --btn-dark-bottom: #2e3f50;
+  --btn-dark-text: #ffffff;
+
+  /* LIGHT */
+  --btn-light-top: #ffffff;
+  --btn-light-mid: #f8f9fb;
+  --btn-light-bottom: #e8ecf0;
+  --btn-light-text: #3a4a57;
+
+  /* =========================
+     PANEL / SHARED SURFACE TOKENS
+     ========================= */
+  --surface: #ffffff;
+  --shadow-elev-1: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  /* Nimbus base */
+  --bg-primary-text: #0f1419;
+  --bg-color-text: #3a4a57;
+  --bg-color-header-text: #00008b;
+  --bg-color-border: #b9c4ce;
+  --bg-color-border-soft: #d0d0d0;
+  --bg-color-border-subtle: #e6e6e6;
+  --bg-color-text-subtle: #666;
+  --bg-color-text-muted: #555;
+  --bg-color-text-meta: #888;
+  --bg-color-text-strong: #333;
+  --bg-color-text-title: #444;
+  --bg-surface: #fff;
+  --bg-background: linear-gradient(180deg, #f4f6f9 0%, #eef1f4 60%, #e8ecf0 100%);
+
+  --bg-search-content: #fff;
+
+  /* Nimbus header gradient */
+  --bg-header-grad-start: #f4f8fb;
+  --bg-header-grad-mid: #dfe7ee;
+  --bg-header-grad-end: #eef3f7;
+  --bg-header-hover-start: #ffffff;
+  --bg-header-hover-end: #e3edf6;
+  --bg-header-sorted-start: #e6f0fa;
+  --bg-header-sorted-end: #cfe2f4;
+
+  /* Nimbus rows */
+  --bg-row-base: #fbfdff;
+  --bg-row-odd: #fdfefe;
+  --bg-row-even-start: #eef3f7;
+  --bg-row-even-end: #e3edf6;
+  --bg-row-hover-start: #e8f0fa;
+  --bg-row-hover-end: #84aeff;
+  --bg-row-selected-start: #d9e9fb;
+  --bg-row-selected-end: #c4ddf5;
+
+  /* Nimbus accents */
+  --bg-focus-ring: #1a6fc4;
+  --bg-focus-ring-soft: rgba(127, 170, 209, 0.45);
+  --bg-filter-active: #e8f0fb;
+  --bg-filter-highlight: #fff8e1;
+  --bg-filter-border-active: #b3cdf5;
+
+  /* Nimbus neutrals */
+  --bg-control-icon: #aaa;
+  --bg-surface-hover: #eee;
+  --bg-surface-hover-soft: #f0f0f0;
+  --bg-surface-hover-subtle: #f5f5f5;
+
+  /* Nimbus shadows */
+  --bg-shadow-inset-light: rgba(255, 255, 255, 0.85);
+  --bg-shadow-inset-medium: rgba(255, 255, 255, 0.8);
+  --bg-shadow-inset-strong: rgba(255, 255, 255, 0.9);
+  --bg-shadow-elev-1: rgba(0, 0, 0, 0.08);
+  --bg-shadow-elev-2: rgba(0, 0, 0, 0.12);
+  --bg-shadow-divider-strong: rgba(120, 150, 180, 0.35);
+
+  /* Nimbus select */
+  --bg-select-border-hover: #9ab0c4;
+  --bg-select-focus: #6b9fc4;
+  --bg-select-focus-ring: rgba(107, 159, 196, 0.2);
+  --bg-select-focus-ring-soft: rgba(107, 159, 196, 0.25);
+  --bg-select-grad-mid: #dde7f0;
+  --bg-select-grad-end: #eaf0f6;
+  --bg-select-placeholder: #94a8b8;
+  --bg-select-arrow: #5f7386;
+  --bg-select-panel-shadow: rgba(0, 0, 0, 0.14);
+  --bg-select-search-wrap: #f4f7fa;
+  --bg-select-search-border: #c4ced8;
+  --bg-select-search-placeholder: #a0b2bf;
+  --bg-select-list-divider: #dde5ed;
+  --bg-select-scroll-thumb: #c8d5df;
+  --bg-select-option-hover: #e5f0f9;
+  --bg-select-option-hover-text: #1e3448;
+  --bg-select-option-selected: #ddeaf6;
+  --bg-select-option-selected-hover: #c8ddf0;
+  --bg-select-check: #5f85a0;
+  --bg-select-no-results: #8fa3b3;
+
+  /* Nimbus extra shadows */
+  --bg-shadow-elev-soft: rgba(0, 0, 0, 0.07);
+  --bg-shadow-inset-field: rgba(0, 0, 0, 0.05);
+
+  /* =========================
+     ALERT TOKENS - Nimbus Theme
+     ========================= */
+  --alert-border-radius: 6px;
+  --alert-padding: 1rem;
+
+  /* Alert Info */
+  --alert-info-bg: #dde9f5;
+  --alert-info-border: #4a8fd0;
+  --alert-info-text: #24619e;
+  --alert-info-title: #1a4a7b;
+
+  /* Alert Success */
+  --alert-success-bg: #dce8e1;
+  --alert-success-border: #45ab78;
+  --alert-success-text: #217b52;
+  --alert-success-title: #155a3a;
+
+  /* Alert Warning */
+  --alert-warning-bg: #fdf5d6;
+  --alert-warning-border: #ecc86e;
+  --alert-warning-text: #8b7a1f;
+  --alert-warning-title: #6b5f17;
+
+  /* Alert Error */
+  --alert-error-bg: #f8d3d9;
+  --alert-error-border: #d05668;
+  --alert-error-text: #a43345;
+  --alert-error-title: #7d2634;
+
+  /* =========================
+     TABS - Nimbus Theme
+     ========================= */
+  --tabs-bg: linear-gradient(to bottom, #dde7f0 0%, #ccdae8 100%);
+  --tabs-active-bg: linear-gradient(to bottom, #ffffff 0%, #e8f0fa 100%);
+  --tabs-disabled-bg: #eef3f7;
+  --tabs-text: #3a4a57;
+  --tabs-border: #b9c4ce;
+  --tabs-active-border: #4a8fd0;
+  --tabs-active-text: #1a4a7b;
+  --tabs-disabled-text: #a0b2bf;
+}

@@ -1,0 +1,195 @@
+:root[data-theme="midnight"] {
+  /* =========================
+     BUTTON BASE TOKENS
+     ========================= */
+  --btn-radius: 8px;
+  --btn-border: var(--bg-color-border);
+
+  /* Core Midnight palette – deep navy surfaces */
+  --btn-gradient-1: #3a536f;
+  --btn-gradient-2: #2f445c;
+  --btn-gradient-3: #243347;
+  --btn-gradient-4: #1c2a3c;
+  --btn-gradient-5: #162336;
+
+  /* =========================
+     BUTTON VARIANTS
+     ========================= */
+
+  /* PRIMARY – vibrant blue on dark */
+  --btn-primary-top: #4a84dc;
+  --btn-primary-mid: #2d6ac9;
+  --btn-primary-bottom: #2358ab;
+  --btn-primary-text: #f0f6ff;
+
+  /* SECONDARY – muted navy surface */
+  --btn-secondary-top: var(--btn-gradient-1);
+  --btn-secondary-mid: var(--btn-gradient-2);
+  --btn-secondary-bottom: var(--btn-gradient-3);
+  --btn-secondary-text: #d7dfeb;
+
+  /* INFO */
+  --btn-info-top: #5490e0;
+  --btn-info-mid: #3978d4;
+  --btn-info-bottom: #2862b8;
+  --btn-info-text: #f0f6ff;
+
+  /* SUCCESS */
+  --btn-success-top: #48a87a;
+  --btn-success-mid: #2f8a62;
+  --btn-success-bottom: #257552;
+  --btn-success-text: #ecfff6;
+
+  /* WARNING */
+  --btn-warning-top: #e0b660;
+  --btn-warning-mid: #d4a64f;
+  --btn-warning-bottom: #bc9240;
+  --btn-warning-text: #171005;
+
+  /* ERROR */
+  --btn-error-top: #cb5873;
+  --btn-error-mid: #b53f5c;
+  --btn-error-bottom: #9c354f;
+  --btn-error-text: #fff1f5;
+
+  /* DARK – deepest navy */
+  --btn-dark-top: #2f445c;
+  --btn-dark-mid: #202f44;
+  --btn-dark-bottom: #162336;
+  --btn-dark-text: #e6efff;
+
+  /* LIGHT – subtle elevated surface on dark */
+  --btn-light-top: #3e5670;
+  --btn-light-mid: #334a62;
+  --btn-light-bottom: #2a3f56;
+  --btn-light-text: #d7dfeb;
+
+  /* =========================
+     PANEL / SHARED SURFACE TOKENS
+     ========================= */
+  --surface: #1c2635;
+  --shadow-elev-1: 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  /* Midnight base */
+  --bg-primary-text: #d7dfeb;
+  --bg-color-text: #d7dfeb;
+  --bg-color-header-text: #e6efff;
+  --bg-color-border: #31435a;
+  --bg-color-border-soft: #3b4f68;
+  --bg-color-border-subtle: #2b3b51;
+  --bg-color-text-subtle: #b7c2d3;
+  --bg-color-text-muted: #c1ccdb;
+  --bg-color-text-meta: #9fb0c8;
+  --bg-color-text-strong: #f0f6ff;
+  --bg-color-text-title: #d9e4f2;
+  --bg-surface: #1c2635;
+  --bg-background: linear-gradient(180deg, #11171d 0%, #0f1419 60%, #0d1116 100%);
+
+  /* Midnight header gradient */
+  --bg-header-grad-start: #31455f;
+  --bg-header-grad-mid: #2b3c52;
+  --bg-header-grad-end: #243347;
+  --bg-header-hover-start: #3a536f;
+  --bg-header-hover-end: #2f445c;
+  --bg-header-sorted-start: #28486b;
+  --bg-header-sorted-end: #203a56;
+
+  /* Midnight rows */
+  --bg-row-base: #1f2b3c;
+  --bg-row-odd: #223146;
+  --bg-row-even-start: #27384e;
+  --bg-row-even-end: #233247;
+  --bg-row-hover-start: #315175;
+  --bg-row-hover-end: #2b4361;
+  --bg-row-selected-start: #31496a;
+  --bg-row-selected-end: #2a3f59;
+
+  /* Midnight accents */
+  --bg-focus-ring: #4ea1ff;
+  --bg-focus-ring-soft: rgba(78, 161, 255, 0.35);
+  --bg-filter-active: #274f7f;
+  --bg-filter-highlight: #4f4a2d;
+  --bg-filter-border-active: #4b89cc;
+
+  /* Midnight neutrals */
+  --bg-control-icon: #9bb0c8;
+  --bg-surface-hover: #2a3a4f;
+  --bg-surface-hover-soft: #30435a;
+  --bg-surface-hover-subtle: #354a63;
+
+  /* Midnight shadows */
+  --bg-shadow-inset-light: rgba(255, 255, 255, 0.08);
+  --bg-shadow-inset-medium: rgba(255, 255, 255, 0.1);
+  --bg-shadow-inset-strong: rgba(255, 255, 255, 0.14);
+  --bg-shadow-elev-1: rgba(0, 0, 0, 0.35);
+  --bg-shadow-elev-2: rgba(0, 0, 0, 0.45);
+  --bg-shadow-divider-strong: rgba(0, 0, 0, 0.45);
+
+  /* Midnight select */
+  --bg-select-border-hover: #5f7da0;
+  --bg-select-focus: #6e99c8;
+  --bg-select-focus-ring: rgba(110, 153, 200, 0.25);
+  --bg-select-focus-ring-soft: rgba(110, 153, 200, 0.35);
+  --bg-select-grad-mid: #334860;
+  --bg-select-grad-end: #2b3c52;
+  --bg-select-placeholder: #9ab0cb;
+  --bg-select-arrow: #9bb4d0;
+  --bg-select-panel-shadow: rgb(222 33 33 / 0.45);
+  --bg-select-search-wrap: #243246;
+  --bg-select-search-border: #415a78;
+  --bg-select-search-placeholder: #9bb0c7;
+  --bg-select-list-divider: #32465f;
+  --bg-select-scroll-thumb: #4d6684;
+  --bg-select-option-hover: #2f4f72;
+  --bg-select-option-hover-text: #edf4ff;
+  --bg-select-option-selected: #365d87;
+  --bg-select-option-selected-hover: #4271a3;
+  --bg-select-check: #a5c8ef;
+  --bg-select-no-results: #9fb1c8;
+
+  /* Midnight extra shadows */
+  --bg-shadow-elev-soft: rgba(0, 0, 0, 0.28);
+  --bg-shadow-inset-field: rgba(0, 0, 0, 0.35);
+
+  /* =========================
+     ALERT TOKENS - Midnight Theme
+     ========================= */
+  --alert-border-radius: 6px;
+  --alert-padding: 1rem;
+
+  /* Alert Info */
+  --alert-info-bg: #1f3a52;
+  --alert-info-border: #5490e0;
+  --alert-info-text: #a5d5ff;
+  --alert-info-title: #d0e8ff;
+
+  /* Alert Success */
+  --alert-success-bg: #1a3a2f;
+  --alert-success-border: #48a87a;
+  --alert-success-text: #8ed4b5;
+  --alert-success-title: #b0e0c0;
+
+  /* Alert Warning */
+  --alert-warning-bg: #3a3520;
+  --alert-warning-border: #e0b660;
+  --alert-warning-text: #e6d8a8;
+  --alert-warning-title: #f0e8c0;
+
+  /* Alert Error */
+  --alert-error-bg: #3a1f27;
+  --alert-error-border: #cb5873;
+  --alert-error-text: #f5a5b8;
+  --alert-error-title: #ffb3c5;
+
+  /* =========================
+     TABS - Midnight Theme
+     ========================= */
+  --tabs-bg: linear-gradient(to bottom, #2f445c 0%, #243347 100%);
+  --tabs-active-bg: linear-gradient(to bottom, #365d87 0%, #274f7f 100%);
+  --tabs-disabled-bg: #1c2a3c;
+  --tabs-text: #d7dfeb;
+  --tabs-border: #31435a;
+  --tabs-active-border: #5490e0;
+  --tabs-active-text: #a5d5ff;
+  --tabs-disabled-text: #7d838a;
+}
