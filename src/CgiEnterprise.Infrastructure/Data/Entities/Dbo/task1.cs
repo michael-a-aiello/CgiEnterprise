@@ -1,47 +1,44 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class task1
+public class Task1
 {
-    public Guid task_id { get; set; }
+    public Guid TaskId { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public int? task_seq { get; set; }
+    public int? TaskSeq { get; set; }
 
-    public int? task_multi_seq { get; set; }
+    public int? TaskMultiSeq { get; set; }
 
-    public Guid? member_id { get; set; }
+    public Guid? MemberId { get; set; }
 
-    public Guid? task_type_id { get; set; }
+    public Guid? TaskTypeId { get; set; }
 
-    public string? task_description { get; set; }
+    public string? TaskDescription { get; set; }
 
-    public Guid? task_status_id { get; set; }
+    public Guid? TaskStatusId { get; set; }
 
-    public Guid? activity_id { get; set; }
+    public Guid? ActivityId { get; set; }
 
-    public Guid? application_id { get; set; }
+    public Guid? ApplicationId { get; set; }
 
-    public DateTime? start_date { get; set; }
+    public DateTime? StartDate { get; set; }
 
-    public DateTime? complete_date { get; set; }
+    public DateTime? CompleteDate { get; set; }
 
-    public DateTime? task_due_date { get; set; }
+    public DateTime? TaskDueDate { get; set; }
 
-    public virtual activity1? activity { get; set; }
+    public virtual Activity1? Activity { get; set; }
 
-    public virtual application1? application { get; set; }
+    public virtual Application1? Application { get; set; }
 
-    public virtual member1? member { get; set; }
+    public virtual Member1? Member { get; set; }
 
-    public virtual task_status? task_status { get; set; }
+    public virtual TaskStatus? TaskStatus { get; set; }
 
-    public virtual task_type? task_type { get; set; }
+    public virtual TaskType? TaskType { get; set; }
 
-    public virtual ticket1? ticket { get; set; }
+    public virtual Ticket1? Ticket { get; set; }
 
-    public virtual ICollection<time1> time1s { get; set; } = new List<time1>();
+    public virtual ICollection<Time1> Time1S { get; set; } = new List<Time1>();
 }

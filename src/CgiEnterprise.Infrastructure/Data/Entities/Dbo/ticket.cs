@@ -1,157 +1,154 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class ticket
+public class Ticket
 {
-    public int? Call_ID { get; set; }
+    public int? CallId { get; set; }
 
-    public int? Call_LST_CALLPRIO { get; set; }
+    public int? CallLstCallprio { get; set; }
 
-    public string? Call_Summary { get; set; }
+    public string? CallSummary { get; set; }
 
-    public string? CUD_ENPOINT_CASE_NUMBER { get; set; }
+    public string? CudEnpointCaseNumber { get; set; }
 
-    public int? Call_LST_CALLCAT { get; set; }
+    public int? CallLstCallcat { get; set; }
 
-    public int? Call_Client_ID { get; set; }
+    public int? CallClientId { get; set; }
 
-    public int? Call_LST_QUEUE { get; set; }
+    public int? CallLstQueue { get; set; }
 
-    public int? Call_LST_CALLSTAT { get; set; }
+    public int? CallLstCallstat { get; set; }
 
-    public int? Call_ivProduct_ID { get; set; }
+    public int? CallIvProductId { get; set; }
 
-    public string? CUD_INTERNAL_REFERENCE { get; set; }
+    public string? CudInternalReference { get; set; }
 
-    public string? Call_Userdef6 { get; set; }
+    public string? CallUserdef6 { get; set; }
 
-    public int? CUD_PMO_MANAGED { get; set; }
+    public int? CudPmoManaged { get; set; }
 
-    public decimal? CUD_ESTIMATED_COST { get; set; }
+    public decimal? CudEstimatedCost { get; set; }
 
-    public int? CUD_REQUIREMENTS_MET_SCORE { get; set; }
+    public int? CudRequirementsMetScore { get; set; }
 
-    public DateTime? Call_DateScheduled { get; set; }
+    public DateTime? CallDateScheduled { get; set; }
 
-    public DateTime? Call_DatePromise { get; set; }
+    public DateTime? CallDatePromise { get; set; }
 
-    public DateTime? CUD_NON_CRIT_SCHED1 { get; set; }
+    public DateTime? CudNonCritSched1 { get; set; }
 
-    public DateTime? CUD_NON_CRIT_SCHED2 { get; set; }
+    public DateTime? CudNonCritSched2 { get; set; }
 
-    public string? Call_Userdef3 { get; set; }
+    public string? CallUserdef3 { get; set; }
 
-    public string? CUD_RESOLUTION_NAME { get; set; }
+    public string? CudResolutionName { get; set; }
 
-    public DateTime? CUD_RESOLUTION_DATE { get; set; }
+    public DateTime? CudResolutionDate { get; set; }
 
-    public int? CUD_RESOLUTION_METHOD { get; set; }
+    public int? CudResolutionMethod { get; set; }
 
-    public int? CUD_RESOLUTION_NO_RESPONSE { get; set; }
+    public int? CudResolutionNoResponse { get; set; }
 
-    public DateTime? CUD_COMPLETED_DATE { get; set; }
+    public DateTime? CudCompletedDate { get; set; }
 
-    public DateTime? CUD_ACCEPT_DATE { get; set; }
+    public DateTime? CudAcceptDate { get; set; }
 
-    public DateTime? CUD_DISPATCHED_DATE { get; set; }
+    public DateTime? CudDispatchedDate { get; set; }
 
-    public DateTime? Call_DateCompleted { get; set; }
+    public DateTime? CallDateCompleted { get; set; }
 
-    public int? Call_ClosedBy { get; set; }
+    public int? CallClosedBy { get; set; }
 
-    public DateTime? CUD_DATE_REQUIRED { get; set; }
+    public DateTime? CudDateRequired { get; set; }
 
-    public DateTime? CUD_CAB_DUE_DATE { get; set; }
+    public DateTime? CudCabDueDate { get; set; }
 
-    public DateTime? CUD_IMPLEMENTATION_DATE { get; set; }
+    public DateTime? CudImplementationDate { get; set; }
 
-    public DateTime? CUD_PROPOSALDELIVERERYDATE { get; set; }
+    public DateTime? CudProposaldelivererydate { get; set; }
 
-    public DateTime? Call_DateMod { get; set; }
+    public DateTime? CallDateMod { get; set; }
 
-    public int? Call_LastModifBy { get; set; }
+    public int? CallLastModifBy { get; set; }
 
-    public DateTime? Call_DateEntered { get; set; }
+    public DateTime? CallDateEntered { get; set; }
 
-    public int? CUD_MANDATE { get; set; }
+    public int? CudMandate { get; set; }
 
-    public int? CUD_ACTIVITY { get; set; }
+    public int? CudActivity { get; set; }
 
-    public int? CUD_BILLABLE { get; set; }
+    public int? CudBillable { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public string? display_name { get; set; }
+    public string? DisplayName { get; set; }
 
-    public Guid? priority_id { get; set; }
+    public Guid? PriorityId { get; set; }
 
-    public string? short_description { get; set; }
+    public string? ShortDescription { get; set; }
 
-    public string? long_description { get; set; }
+    public string? LongDescription { get; set; }
 
-    public string? customer_ticket { get; set; }
+    public string? CustomerTicket { get; set; }
 
-    public Guid? ticket_type_id { get; set; }
+    public Guid? TicketTypeId { get; set; }
 
-    public Guid? department_id { get; set; }
+    public Guid? DepartmentId { get; set; }
 
-    public Guid? ticket_status_id { get; set; }
+    public Guid? TicketStatusId { get; set; }
 
-    public Guid? hold_reason_id { get; set; }
+    public Guid? HoldReasonId { get; set; }
 
-    public Guid? activity_id { get; set; }
+    public Guid? ActivityId { get; set; }
 
-    public Guid? application_id { get; set; }
+    public Guid? ApplicationId { get; set; }
 
-    public Guid? project_status_id { get; set; }
+    public Guid? ProjectStatusId { get; set; }
 
-    public int? LMT_enable_ind { get; set; }
+    public int? LmtEnableInd { get; set; }
 
-    public string? project_number { get; set; }
+    public string? ProjectNumber { get; set; }
 
-    public string? SRCA_ticket_number { get; set; }
+    public string? SrcaTicketNumber { get; set; }
 
-    public int? PMO_managed_ind { get; set; }
+    public int? PmoManagedInd { get; set; }
 
-    public int? estimated_hours { get; set; }
+    public int? EstimatedHours { get; set; }
 
-    public int? requirements_met_score { get; set; }
+    public int? RequirementsMetScore { get; set; }
 
-    public DateTime? project_start_date { get; set; }
+    public DateTime? ProjectStartDate { get; set; }
 
-    public DateTime? project_end_date { get; set; }
+    public DateTime? ProjectEndDate { get; set; }
 
-    public DateTime? scheduled_UAT_start_date { get; set; }
+    public DateTime? ScheduledUatStartDate { get; set; }
 
-    public DateTime? scheduled_deployment_date { get; set; }
+    public DateTime? ScheduledDeploymentDate { get; set; }
 
-    public string? requestor { get; set; }
+    public string? Requestor { get; set; }
 
-    public DateTime? resolved_date { get; set; }
+    public DateTime? ResolvedDate { get; set; }
 
-    public string? resolution_contact_person { get; set; }
+    public string? ResolutionContactPerson { get; set; }
 
-    public DateTime? resolution_contact_date { get; set; }
+    public DateTime? ResolutionContactDate { get; set; }
 
-    public Guid? resolution_contact_method_id { get; set; }
+    public Guid? ResolutionContactMethodId { get; set; }
 
-    public DateTime? created_date { get; set; }
+    public DateTime? CreatedDate { get; set; }
 
-    public DateTime? closed_date { get; set; }
+    public DateTime? ClosedDate { get; set; }
 
-    public Guid? closed_by { get; set; }
+    public Guid? ClosedBy { get; set; }
 
-    public DateTime? modified_date { get; set; }
+    public DateTime? ModifiedDate { get; set; }
 
-    public Guid? modified_by { get; set; }
+    public Guid? ModifiedBy { get; set; }
 
-    public DateTime? required_date { get; set; }
+    public DateTime? RequiredDate { get; set; }
 
-    public DateTime? carb_due_date { get; set; }
+    public DateTime? CarbDueDate { get; set; }
 
-    public DateTime? implementation_date { get; set; }
+    public DateTime? ImplementationDate { get; set; }
 
-    public DateTime? proposal_delivery_date { get; set; }
+    public DateTime? ProposalDeliveryDate { get; set; }
 }

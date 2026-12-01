@@ -1,41 +1,38 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class swivel_update
+public class SwivelUpdate
 {
-    public Guid swivel_id { get; set; }
+    public Guid SwivelId { get; set; }
 
-    public Guid ticket_id { get; set; }
+    public Guid TicketId { get; set; }
 
-    public int? ticket_number { get; set; }
+    public int? TicketNumber { get; set; }
 
-    public string? snow_id { get; set; }
+    public string? SnowId { get; set; }
 
-    public string? user_id { get; set; }
+    public string? UserId { get; set; }
 
-    public string? user_name { get; set; }
+    public string? UserName { get; set; }
 
-    public string? sender_id { get; set; }
+    public string? SenderId { get; set; }
 
-    public DateTime? created_date { get; set; }
+    public DateTime? CreatedDate { get; set; }
 
-    public string? change_detail { get; set; }
+    public string? ChangeDetail { get; set; }
 
-    public Guid? change_id { get; set; }
+    public Guid? ChangeId { get; set; }
 
-    public string? change_data { get; set; }
+    public string? ChangeData { get; set; }
 
-    public bool active_ind { get; set; }
+    public bool ActiveInd { get; set; }
 
-    public DateTime? updated_date { get; set; }
+    public DateTime? UpdatedDate { get; set; }
 
-    public string? updated_by_user { get; set; }
+    public string? UpdatedByUser { get; set; }
 
-    public string? caut_comment { get; set; }
+    public string? CautComment { get; set; }
 
-    public string? created_by_user { get; set; }
+    public string? CreatedByUser { get; set; }
 
     public string? AuthorizedBy { get; set; }
 
@@ -43,11 +40,11 @@ public partial class swivel_update
 
     public DateTime? OriginalAuthorizedDate { get; set; }
 
-    public string? caut_reason { get; set; }
+    public string? CautReason { get; set; }
 
-    public virtual swivel_change_detail? change { get; set; }
+    public virtual SwivelChangeDetail? Change { get; set; }
 
-    public virtual AspNetUser? sender { get; set; }
+    public virtual AspNetUser? Sender { get; set; }
 
-    public virtual ticket1 ticket { get; set; } = null!;
+    public virtual Ticket1 Ticket { get; set; } = null!;
 }

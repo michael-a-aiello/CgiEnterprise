@@ -1,55 +1,52 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class task
+public class Task
 {
-    public int? Task_Call_ID { get; set; }
+    public int? TaskCallId { get; set; }
 
-    public int? C2_Task_ID { get; set; }
+    public int? C2TaskId { get; set; }
 
-    public string? Task_Client_ID { get; set; }
+    public string? TaskClientId { get; set; }
 
     public string? DriverNavigator { get; set; }
 
-    public int? Task_LST_TASKCAT { get; set; }
+    public int? TaskLstTaskcat { get; set; }
 
-    public int? Task_LST_TASKSTAT { get; set; }
+    public int? TaskLstTaskstat { get; set; }
 
-    public int? Task_Desc_DD_ID { get; set; }
+    public int? TaskDescDdId { get; set; }
 
-    public int? Task_Solu_DD_ID { get; set; }
+    public int? TaskSoluDdId { get; set; }
 
-    public int? Task_ivProduct_ID { get; set; }
+    public int? TaskIvProductId { get; set; }
 
-    public int? Task_LST_TASKUDF { get; set; }
+    public int? TaskLstTaskudf { get; set; }
 
-    public DateTime? Task_DateEntered { get; set; }
+    public DateTime? TaskDateEntered { get; set; }
 
-    public DateTime? Task_DateClosed { get; set; }
+    public DateTime? TaskDateClosed { get; set; }
 
-    public string? DD_Title { get; set; }
+    public string? DdTitle { get; set; }
 
-    public Guid? task_id { get; set; }
+    public Guid? TaskId { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public int? task_seq { get; set; }
+    public int? TaskSeq { get; set; }
 
-    public Guid? member_id { get; set; }
+    public Guid? MemberId { get; set; }
 
-    public string? task_description { get; set; }
+    public string? TaskDescription { get; set; }
 
-    public Guid? task_type_id { get; set; }
+    public Guid? TaskTypeId { get; set; }
 
-    public Guid? task_status_id { get; set; }
+    public Guid? TaskStatusId { get; set; }
 
-    public Guid? activity_id { get; set; }
+    public Guid? ActivityId { get; set; }
 
-    public Guid? application_id { get; set; }
+    public Guid? ApplicationId { get; set; }
 
-    public DateTime? start_date { get; set; }
+    public DateTime? StartDate { get; set; }
 
-    public DateTime? complete_date { get; set; }
+    public DateTime? CompleteDate { get; set; }
 }

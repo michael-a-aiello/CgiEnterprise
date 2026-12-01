@@ -1,17 +1,14 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class tag
+public class Tag
 {
-    public Guid tag_id { get; set; }
+    public Guid TagId { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public string? tag1 { get; set; }
+    public string? Tag1 { get; set; }
 
-    public int? active_ind { get; set; }
+    public int? ActiveInd { get; set; }
 
-    public virtual ticket1? ticket { get; set; }
+    public virtual Ticket1? Ticket { get; set; }
 }
