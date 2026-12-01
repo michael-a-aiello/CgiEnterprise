@@ -143,7 +143,7 @@ Two rules control dark mode:
 
 So `bg-background` is white in light mode and near-black in dark mode, with no change to the component code.
 
-**Decision:** Whether the app has dark mode at all is open (document 02, Decision 3). The `.dark` block stays until that decision is made.
+The `dark:` styles are removed in Section 7.1, Step 8a. Once they are gone, the `.dark` block below is removed too.
 
 ### 3.7 Step G: Default Styles With `@layer base`
 
@@ -235,7 +235,7 @@ This is the current `src/cgi-enterprise-ui/src/index.css`, grouped by purpose. T
 | `@import "tw-animate-css";` | Animations for shadcn | Keep |
 | `@import "shadcn/tailwind.css";` | shadcn setup | Keep |
 | `@import "@fontsource-variable/geist";` | Geist font | Keep for now. Replace only if Decision 2 chooses Source Sans 3. |
-| `@custom-variant dark (&:is(.dark *));` | Makes `dark:` work | Keep |
+| `@custom-variant dark (&:is(.dark *));` | Makes `dark:` work | Remove (Section 7.1, Step 8a) |
 
 ### 5.2 Starter Block In `:root`
 
@@ -260,7 +260,7 @@ The first `:root` block mixes two things. The Vite template put starter values i
 
 This block switches starter colors when the operating system is in dark mode. It also styles `#social`, which does not exist in this app.
 
-**Remove the whole block.** Dark mode in this app uses the `.dark` class (Section 3.6), not the OS setting.
+**Remove the whole block.** Dark mode in this app comes from the theme (Section 7.1), not the OS setting.
 
 ### 5.4 `#root`, `body`, `h1`, `h2`, `p`, `code`
 
@@ -290,7 +290,7 @@ These are starter element rules from the Vite template.
 
 ### 5.6 `.dark` Block
 
-Keep the whole block. It holds the dark mode values (Section 3.6). Dark mode is not used yet, but the shadcn components expect it, and removing it would break a later decision.
+**Remove the whole block.** It holds dark mode values for the shadcn tokens. Dark colors now come from the theme (Section 7.1, Step 8a), so this block does nothing useful.
 
 ### 5.7 `@layer base` Block
 
@@ -362,6 +362,77 @@ Add these inside the existing `@theme inline { ... }` block:
 | `--color-divider` | `border-divider` | Header and footer edges |
 | `--color-footer` | `bg-footer` | Footer background |
 
+### 7.1 Multiple Themes (From k2-storybook)
+
+The owner has six themes in `k2-storybook/src/themes`. Each one is a block of CSS variables that is active only when a matching attribute is on the page.
+
+**Step 1 - Understand the pattern.** Each theme file looks like this:
+
+```css
+:root[data-bg-theme="cgi"] {
+  --bg-surface: #ffffff;
+  --btn-primary-mid: #e2001a;
+  /* ... about 130 more ... */
+}
+```
+
+`:root` is the `<html>` element. The selector means "when `<html>` has `data-bg-theme="cgi"`, these variables apply." Switching themes means changing that one attribute. No Tailwind class changes.
+
+**Step 2 - Catalog the themes.**
+
+| File | Token count | Mode | Notes |
+|---|---|---|---|
+| `k2.scss` | 134 | Light | Renamed to `default` (owner request) |
+| `cgi.scss` | 133 | Light | Line 149 uses `//` (SCSS only, see Step 4) |
+| `cgi-dark.scss` | 134 | Dark | |
+| `midnight.scss` | 133 | Dark | |
+| `nimbus.scss` | 134 | Light | |
+| `ocean.scss` | 88 | Light | Incomplete, see Step 5 |
+
+**Step 3 - Rename `k2` to `default`.** Rename the file to `default.css`, change the selector to `data-theme="default"`, and use `default` everywhere else. The other names stay as they are.
+
+**Step 4 - Convert from SCSS to CSS.** The project has no Sass. Rename the files to `.css` and fix these lines:
+- `cgi.scss` line 149 `//--bg-select-panel-shadow: ...` must become `/* ... */`. Plain CSS does not support `//` comments.
+- `cgi.scss` line 150 `--bg-select-panel-shadow: rgb(255 0 0);` is a leftover test value. It makes the dropdown shadow bright red. Line 149 holds the real value, `rgba(0, 0, 0, 0.16)`, commented out. **Decided:** delete line 150 and uncomment line 149.
+
+**Step 5 - Fix `ocean`.** `ocean` is the weakest file:
+- It uses unprefixed names (`--primary-text`, `--background`, `--surface`) that do not match the other five. Rename them to the `--bg-*` and `--btn-*` names.
+- `--background` is a gradient. shadcn also uses `--background` for a plain color, so the two clash. Rename it to `--bg-background`.
+- It has 88 tokens, while the others have about 133. The missing tokens fall back to nothing. **Owner decision:** complete it or drop it.
+
+**Step 6 - Avoid the `--color-` clash.** Tailwind v4 reserves `--color-*` for its theme namespace. Every theme file sets `--color-border`, and `ocean` also sets `--color-text`, `--color-text-muted`, and others. These names have two problems:
+1. Because `:root[data-theme]` has higher specificity than `@theme inline` on `:root`, they replace the Tailwind mapping. The `border-border` class used by shadcn would then point to the wrong color.
+2. `ocean.scss` line 34 `--btn-border: var(--color-border)` depends on the clash.
+
+Fix: rename each `--color-*` in the theme files to its `--bg-*` equivalent (`--bg-color-border` already exists in the other five). Do this before the shadcn mapping is written.
+
+**Step 7 - Map shadcn tokens to the theme.** Keep shadcn's semantic names in `index.css` and point them at the theme variables:
+
+| shadcn token | Points to | Text color on it |
+|---|---|---|
+| `--background` | `--bg-surface` | `--bg-color-text` (as `--foreground`) |
+| `--card` | `--surface` | `--foreground` |
+| `--primary` | `--btn-primary-mid` | `--btn-primary-text` |
+| `--secondary` | `--btn-light-mid` | `--btn-light-text` |
+| `--muted` | `--bg-surface-hover-soft` | `--bg-color-text-muted` |
+| `--accent` | `--bg-select-option-hover` | `--foreground` |
+| `--destructive` | `--btn-error-mid` | `--btn-error-text` |
+| `--border` | `--bg-color-border` | n/a |
+| `--ring` | `--bg-focus-ring` | n/a |
+
+The page background uses `--bg-background` on `body` as a `background-image`, because it is a gradient.
+
+**Step 8 - Set the attribute from React.** Do not hard-code `data-theme`. A small provider sets it:
+- A registry file (`src/config/themes.ts`) lists `{ id, label, mode }` for each theme. `mode` is `light` or `dark`.
+- The provider sets `data-theme` on `<html>`. That is the only change needed to switch themes. The `dark` class is not used.
+- Dark mode is the CGI Dark theme, selected like any other theme.
+- The choice is saved in `localStorage` under one key (for example `cgi-theme`).
+- An inline script in `index.html` reads that key before React starts. This prevents a flash of the wrong theme on load.
+
+**Step 9 - Gradient buttons.** Each theme already defines the gradient colors for buttons: `--btn-*-top`, `--btn-*-mid`, and `--btn-*-bottom`. Decided: buttons use the gradients. Each theme keeps its own gradient colors, so the same button shape changes color with the theme. The gradient structure (top to mid to bottom) lives in one shared button component, so no theme repeats the layout logic.
+
+**Decision needed:** Confirm the six-theme plan, the `default` rename, and the `data-theme` attribute name before the code is written.
+
 ---
 
 ## 8. Verification
@@ -381,18 +452,18 @@ Add these inside the existing `@theme inline { ... }` block:
 | # | Decision | Options | Recommended | Status |
 |---|---|---|---|---|
 | 1 | Remove the starter tokens and element rules in Section 6 | (a) Remove now. (b) Keep until the header is built. | (a). Starter layout rules affect the header and the home page. | Decided: (a) |
-| 2 | Keep the `.dark` block for now | (a) Keep. (b) Remove until dark mode is decided. | (a). Shadcn components expect it. | Open |
+| 2 | Remove the `.dark` block and `@custom-variant dark` | (a) Remove, and remove the `dark:` classes from shadcn components. (b) Keep `.dark`. | (a). Every color must come from the theme, so the `dark:` classes and `.dark` do nothing useful. | Decided: (a) |
 
 ---
 
 ## 10. Completion Checklist
 
 - [ ] Sections 2 to 5 read. Every line in `index.css` has a keep or remove decision.
-- [ ] Section 6.1 grep prints nothing.
+- [x] Section 6.1 grep prints nothing.
 - [ ] Section 6.2 element rules removed. Home page checked.
-- [ ] Section 6.3 starter `:root` block and dark media block removed. Build passes.
-- [ ] Section 6.4 font decision applied.
-- [ ] Section 6.5 and Section 7 brand tokens added.
+- [x] Section 6.3 starter `:root` block and dark media block removed. Build passes.
+- [x] Section 6.4 font decision applied.
+- [x] Section 6.5 and Section 7 brand tokens added.
 - [ ] Section 8 verification passed.
 
 When every box is checked, return to [01 - Navigation Bar](01-Navigation-Bar.md), Step 2 (now updated to point here).

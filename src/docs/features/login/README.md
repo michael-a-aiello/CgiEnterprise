@@ -72,6 +72,9 @@ Use these section names when asking for changes. Each name matches a heading in 
 | 1.1 | 00 and 01 (shared) | Theme tokens |
 | 1.2 | 01 (shared) | Header layout |
 | 1.3 | 01 (shared) | Mobile menu |
+| 1.4 | 01 (shared) | Settings menu (gear icon, Theme submenu, User Settings) |
+| 1.5 | 01 (shared) | Wire the header into the app |
+| 1.1a | 00 (shared), Section 7.1 | Multiple themes (six themes, `default` rename, shadcn mapping) |
 | 2 | 02 (shared) | Footer |
 | 3 | 03 | Login Form |
 | 4 | 04 | Login Page Layout |
@@ -84,7 +87,13 @@ Paths are relative to `src/cgi-enterprise-ui/`. Each file is listed with the doc
 
 | File | Action | Document |
 |---|---|---|
-| `src/index.css` | Changed (brand tokens, starter cleanup) | 00, 01 (shared) |
+| `src/index.css` | Changed (brand tokens, starter cleanup, shadcn mapping) | 00, 01 (shared) |
+| `src/themes/*.css` | Created (six themes converted from SCSS, `k2` renamed `default`) | 00 (shared), Section 7.1 |
+| `src/config/themes.ts` | Created (theme registry: id, label, mode) | 00 (shared), Section 7.1 |
+| `src/components/theme/theme-provider.tsx` | Created (sets `data-theme` and `dark` class) | 00 (shared), Section 7.1 |
+| `src/components/theme/use-theme.ts` | Created (hook for the provider) | 00 (shared), Section 7.1 |
+| `src/components/ui/dropdown-menu.tsx` | Created by `shadcn add dropdown-menu` | 01 (shared), 6.4 |
+| `src/components/layout/settings-menu.tsx` | Created (gear icon, Theme submenu, User Settings) | 01 (shared), 6.4 |
 | `src/components/ui/sheet.tsx` | Created by `shadcn add sheet` | 01 (shared) |
 | `src/config/nav-items.ts` | Created | 01 (shared) |
 | `src/components/layout/site-header.tsx` | Created (shared, prop-driven) | 01 (shared) |
@@ -115,7 +124,13 @@ The decisions that block work are listed in the Owner Decisions section of each 
 | 01 (shared) | Font: decided, Source Sans 3 | Resolved |
 | 01 (shared) | Brand palette: decided, legacy colors | Resolved |
 | 01 (shared) | Remove starter variables in `index.css`: decided, yes | Resolved |
-| 00 (shared) | Keep `.dark` block in `index.css` (Decision 2) | Open |
+| 00 (shared) | Remove `.dark` block and `@custom-variant dark` (see doc 00, Section 7.1, Step 8a) | Resolved: remove |
+| 00 (shared) | Complete `ocean` (rename to match the others) | Resolved: complete |
+| 00 (shared) | `cgi` line 150 `rgb(255 0 0)` is a leftover test value. Delete it and uncomment line 149. | Resolved: delete and uncomment |
+| 00 (shared) | Remove the `.dark` block and `@custom-variant dark`. Remove the `dark:` classes from `button.tsx` and `input.tsx`. Every color comes from the theme. | Resolved: remove |
+| 00 (shared) | Attribute name: decided `data-theme` (renamed from `data-bg-theme`) | Resolved |
+| 00 (shared) | Gradient buttons: decided. Themes supply gradient colors, and one shared button component applies them. | Resolved |
+| 01 (shared) | "User Settings" disabled until it has content | Resolved: disabled |
 | 02 | Source of the environment label and bug report link | Section 2 |
 | 03 | Validation messages and lockout message wording | Section 3 |
 | 04 | Redirect after sign-in | Section 4 |

@@ -135,7 +135,7 @@ Document 02 said the starter colors were removed. They were not removed complete
 
 **What this step does:** Adds the brand colors and font to Tailwind's `@theme inline` block. Removes the unused starter variables.
 
-**Files changed:** `src/index.css` (changed). The shadcn `:root` and `.dark` blocks are not changed.
+**Files changed:** `src/index.css` (changed). The shadcn `:root` block is not changed. The `.dark` block is removed in doc 00, Section 5.6.
 
 **Why:** Tailwind v4 reads `@theme inline` and creates a class for each token. A token named `--color-brand` creates `text-brand`, `bg-brand`, and `border-brand`. Putting the colors here means the header, footer, and login page all use one source.
 
@@ -337,7 +337,40 @@ Notes on the code:
 
 ---
 
-### 6.4 Wire The Header Into The App
+### 6.4 Settings Menu (Gear Icon)
+
+**What this step does:** Adds a gear icon next to the user's name. It opens a menu with a Theme submenu and a display-only User Settings item.
+
+**Concepts for a .NET developer:** A React component receives its inputs as props, the same way a Razor partial receives a model. The header does not know what the settings menu does. It only passes the props it was given.
+
+#### Step 1: Add The Header Props
+
+| Prop | Type | Default | Meaning |
+|---|---|---|---|
+| `userName` | `string \| undefined` | `undefined` | Name shown next to the gear. If empty, no gear is shown. |
+| `showSettings` | `boolean` | `false` | Shows the gear and its menu. |
+
+Both are optional. A page that does not pass them gets the plain header, so the header stays shared and reusable.
+
+#### Step 2: Build The Menu Component
+
+Use shadcn's `DropdownMenu` (install with `npx shadcn@latest add dropdown-menu`). The gear icon comes from `lucide-react`, which shadcn already uses.
+
+The menu has two items:
+1. **Theme** (submenu). Radio items for each theme in `src/config/themes.ts`. Selecting one calls the theme provider.
+2. **User Settings** (display only). No action yet. Shown disabled so it is clearly a placeholder.
+
+#### Step 3: Place The Gear In The Header
+
+The gear sits to the right of the user name, in the header's right-hand group. On small screens the settings items also appear in the mobile menu.
+
+**Result:** A gear icon appears next to the name when `showSettings` is true. Clicking it opens the menu.
+
+**Decided:** "User Settings" is disabled until it has content.
+
+---
+
+### 6.5 Wire The Header Into The App
 
 #### Step 7: Show The Header On Every Page
 
