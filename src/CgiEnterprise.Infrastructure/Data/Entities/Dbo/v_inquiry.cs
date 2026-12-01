@@ -1,47 +1,44 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_inquiry
+public class VInquiry
 {
-    public string time_type { get; set; } = null!;
+    public string TimeType { get; set; } = null!;
 
-    public string? member_display_name { get; set; }
+    public string? MemberDisplayName { get; set; }
 
-    public DateTime? ts_date { get; set; }
+    public DateTime? TsDate { get; set; }
 
-    public int? ts_minutes { get; set; }
+    public int? TsMinutes { get; set; }
 
-    public decimal? ts_hours { get; set; }
+    public decimal? TsHours { get; set; }
 
-    public string? ts_comment { get; set; }
+    public string? TsComment { get; set; }
 
-    public string? customer { get; set; }
+    public string? Customer { get; set; }
 
-    public string? PSA_project_code { get; set; }
+    public string? PsaProjectCode { get; set; }
 
-    public string? PSA_description { get; set; }
+    public string? PsaDescription { get; set; }
 
-    public string? activity_code { get; set; }
+    public string? ActivityCode { get; set; }
 
-    public string? billing_action { get; set; }
+    public string? BillingAction { get; set; }
 
-    public int? ticket_number { get; set; }
+    public int? TicketNumber { get; set; }
 
-    public string? customer_ticket { get; set; }
+    public string? CustomerTicket { get; set; }
 
-    public string? ticket_type { get; set; }
+    public string? TicketType { get; set; }
 
-    public string? short_description { get; set; }
+    public string? ShortDescription { get; set; }
 
-    public string? task_type { get; set; }
+    public string? TaskType { get; set; }
 
-    public string? task_description { get; set; }
+    public string? TaskDescription { get; set; }
 
-    public int? task_seq { get; set; }
+    public int? TaskSeq { get; set; }
 
-    public string? customer_application_num { get; set; }
+    public string? CustomerApplicationNum { get; set; }
 
-    public string? application { get; set; }
+    public string? Application { get; set; }
 }

@@ -1,49 +1,46 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_time
+public class VTime
 {
-    public string? ticket_number { get; set; }
+    public string? TicketNumber { get; set; }
 
-    public string? customer_ticket { get; set; }
+    public string? CustomerTicket { get; set; }
 
-    public string? short_description { get; set; }
+    public string? ShortDescription { get; set; }
 
-    public string? ticket_type { get; set; }
+    public string? TicketType { get; set; }
 
-    public string? member_display_name { get; set; }
+    public string? MemberDisplayName { get; set; }
 
-    public string? task_type { get; set; }
+    public string? TaskType { get; set; }
 
-    public string? task_description { get; set; }
+    public string? TaskDescription { get; set; }
 
-    public string? customer_application_num { get; set; }
+    public string? CustomerApplicationNum { get; set; }
 
-    public string? application { get; set; }
+    public string? Application { get; set; }
 
-    public string? PSA_project_code { get; set; }
+    public string? PsaProjectCode { get; set; }
 
-    public string? PSA_activity_code { get; set; }
+    public string? PsaActivityCode { get; set; }
 
-    public string? billing_action { get; set; }
+    public string? BillingAction { get; set; }
 
-    public string? PSA_name { get; set; }
+    public string? PsaName { get; set; }
 
-    public string? customer_name { get; set; }
+    public string? CustomerName { get; set; }
 
-    public DateTime? ts_date { get; set; }
+    public DateTime? TsDate { get; set; }
 
-    public int? ts_minutes { get; set; }
+    public int? TsMinutes { get; set; }
 
-    public string? ts_comment { get; set; }
+    public string? TsComment { get; set; }
 
-    public Guid? ts_updated_by { get; set; }
+    public Guid? TsUpdatedBy { get; set; }
 
-    public DateTime? ts_updated_date { get; set; }
+    public DateTime? TsUpdatedDate { get; set; }
 
-    public Guid time_id { get; set; }
+    public Guid TimeId { get; set; }
 
-    public Guid? task_id { get; set; }
+    public Guid? TaskId { get; set; }
 }

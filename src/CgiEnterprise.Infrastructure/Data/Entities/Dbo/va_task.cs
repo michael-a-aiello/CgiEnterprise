@@ -1,43 +1,40 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class va_task
+public class VaTask
 {
-    public string? ticket_number { get; set; }
+    public string? TicketNumber { get; set; }
 
-    public string? ticket_description { get; set; }
+    public string? TicketDescription { get; set; }
 
-    public string? ticket_status { get; set; }
+    public string? TicketStatus { get; set; }
 
-    public int? task_seq { get; set; }
+    public int? TaskSeq { get; set; }
 
-    public string? member_display_name { get; set; }
+    public string? MemberDisplayName { get; set; }
 
-    public string? task_description { get; set; }
+    public string? TaskDescription { get; set; }
 
-    public string? task_type { get; set; }
+    public string? TaskType { get; set; }
 
-    public string? task_status { get; set; }
+    public string? TaskStatus { get; set; }
 
-    public string? PSA_activity_code { get; set; }
+    public string? PsaActivityCode { get; set; }
 
-    public string? application { get; set; }
+    public string? Application { get; set; }
 
-    public string? customer_application_num { get; set; }
+    public string? CustomerApplicationNum { get; set; }
 
-    public Guid ticket_id { get; set; }
+    public Guid TicketId { get; set; }
 
-    public Guid ticket_status_id { get; set; }
+    public Guid TicketStatusId { get; set; }
 
-    public Guid task_id { get; set; }
+    public Guid TaskId { get; set; }
 
-    public Guid task_type_id { get; set; }
+    public Guid TaskTypeId { get; set; }
 
-    public Guid task_status_id { get; set; }
+    public Guid TaskStatusId { get; set; }
 
-    public Guid activity_id { get; set; }
+    public Guid ActivityId { get; set; }
 
-    public Guid application_id { get; set; }
+    public Guid ApplicationId { get; set; }
 }

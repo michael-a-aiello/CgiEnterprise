@@ -1,23 +1,20 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_application
+public class VApplication
 {
-    public string? application { get; set; }
+    public string? Application { get; set; }
 
-    public string? application_num { get; set; }
+    public string? ApplicationNum { get; set; }
 
-    public string? application_type { get; set; }
+    public string? ApplicationType { get; set; }
 
-    public string? customer { get; set; }
+    public string? Customer { get; set; }
 
-    public int? active_ind { get; set; }
+    public int? ActiveInd { get; set; }
 
-    public Guid application_id { get; set; }
+    public Guid ApplicationId { get; set; }
 
-    public Guid application_type_id { get; set; }
+    public Guid ApplicationTypeId { get; set; }
 
-    public Guid customer_id { get; set; }
+    public Guid CustomerId { get; set; }
 }

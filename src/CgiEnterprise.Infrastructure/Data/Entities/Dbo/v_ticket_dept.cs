@@ -1,37 +1,34 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_ticket_dept
+public class VTicketDept
 {
-    public string? member_display_name { get; set; }
+    public string? MemberDisplayName { get; set; }
 
-    public string? department { get; set; }
+    public string? Department { get; set; }
 
-    public string? ticket_number { get; set; }
+    public string? TicketNumber { get; set; }
 
-    public DateTime? created_date { get; set; }
+    public DateTime? CreatedDate { get; set; }
 
-    public string? ticket_type { get; set; }
+    public string? TicketType { get; set; }
 
-    public string? short_description { get; set; }
+    public string? ShortDescription { get; set; }
 
-    public string? ticket_status { get; set; }
+    public string? TicketStatus { get; set; }
 
-    public string? customer_application_num { get; set; }
+    public string? CustomerApplicationNum { get; set; }
 
-    public string? application { get; set; }
+    public string? Application { get; set; }
 
-    public Guid member_id { get; set; }
+    public Guid MemberId { get; set; }
 
-    public Guid? department_id { get; set; }
+    public Guid? DepartmentId { get; set; }
 
-    public Guid ticket_id { get; set; }
+    public Guid TicketId { get; set; }
 
-    public Guid ticket_type_id { get; set; }
+    public Guid TicketTypeId { get; set; }
 
-    public Guid ticket_status_id { get; set; }
+    public Guid TicketStatusId { get; set; }
 
-    public Guid application_id { get; set; }
+    public Guid ApplicationId { get; set; }
 }

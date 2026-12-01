@@ -1,21 +1,18 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_member_department_xref
+public class VMemberDepartmentXref
 {
-    public string? member { get; set; }
+    public string? Member { get; set; }
 
-    public string? department { get; set; }
+    public string? Department { get; set; }
 
-    public Guid member_id { get; set; }
+    public Guid MemberId { get; set; }
 
-    public Guid department_id { get; set; }
+    public Guid DepartmentId { get; set; }
 
-    public int? xref_active_ind { get; set; }
+    public int? XrefActiveInd { get; set; }
 
-    public int? member_active_ind { get; set; }
+    public int? MemberActiveInd { get; set; }
 
-    public int? department_active_ind { get; set; }
+    public int? DepartmentActiveInd { get; set; }
 }

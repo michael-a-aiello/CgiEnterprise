@@ -1,15 +1,12 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Cal;
 
-public partial class week
+public class Week
 {
-    public string display_name { get; set; } = null!;
+    public string DisplayName { get; set; } = null!;
 
-    public DateOnly start_date { get; set; }
+    public DateOnly StartDate { get; set; }
 
-    public DateOnly? end_date { get; set; }
+    public DateOnly? EndDate { get; set; }
 
-    public int? active_ind { get; set; }
+    public int? ActiveInd { get; set; }
 }

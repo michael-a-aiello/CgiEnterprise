@@ -1,21 +1,18 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_pool_application_xref
+public class VPoolApplicationXref
 {
-    public string? application { get; set; }
+    public string? Application { get; set; }
 
-    public string? pool { get; set; }
+    public string? Pool { get; set; }
 
-    public Guid application_id { get; set; }
+    public Guid ApplicationId { get; set; }
 
-    public Guid pool_id { get; set; }
+    public Guid PoolId { get; set; }
 
-    public int? xref_active_ind { get; set; }
+    public int? XrefActiveInd { get; set; }
 
-    public int? application_active_ind { get; set; }
+    public int? ApplicationActiveInd { get; set; }
 
-    public int? pool_active_ind { get; set; }
+    public int? PoolActiveInd { get; set; }
 }

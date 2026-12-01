@@ -1,89 +1,86 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_forecast
+public class VForecast
 {
-    public DateOnly? forecast_date { get; set; }
+    public DateOnly? ForecastDate { get; set; }
 
-    public float? forecast_hours { get; set; }
+    public float? ForecastHours { get; set; }
 
-    public DateOnly? assignment_start_date { get; set; }
+    public DateOnly? AssignmentStartDate { get; set; }
 
-    public DateOnly? assignment_end_date { get; set; }
+    public DateOnly? AssignmentEndDate { get; set; }
 
-    public string? project_name { get; set; }
+    public string? ProjectName { get; set; }
 
-    public string? project_type { get; set; }
+    public string? ProjectType { get; set; }
 
-    public string? project_status { get; set; }
+    public string? ProjectStatus { get; set; }
 
-    public string? member_name { get; set; }
+    public string? MemberName { get; set; }
 
-    public string? role { get; set; }
+    public string? Role { get; set; }
 
-    public string? PSA_activity_code { get; set; }
+    public string? PsaActivityCode { get; set; }
 
-    public int? active_ind { get; set; }
+    public int? ActiveInd { get; set; }
 
-    public Guid forecast_id { get; set; }
+    public Guid ForecastId { get; set; }
 
-    public Guid assignment_id { get; set; }
+    public Guid AssignmentId { get; set; }
 
-    public Guid? project_id { get; set; }
+    public Guid? ProjectId { get; set; }
 
-    public Guid? member_id { get; set; }
+    public Guid? MemberId { get; set; }
 
-    public Guid? assignment_role_id { get; set; }
+    public Guid? AssignmentRoleId { get; set; }
 
-    public Guid? activity_id { get; set; }
+    public Guid? ActivityId { get; set; }
 
-    public DateOnly actual_date { get; set; }
+    public DateOnly ActualDate { get; set; }
 
-    public string? actual_year { get; set; }
+    public string? ActualYear { get; set; }
 
-    public string? actual_month { get; set; }
+    public string? ActualMonth { get; set; }
 
-    public string? actual_day { get; set; }
+    public string? ActualDay { get; set; }
 
-    public string? calendar_month { get; set; }
+    public string? CalendarMonth { get; set; }
 
-    public string? calendar_month_name { get; set; }
+    public string? CalendarMonthName { get; set; }
 
-    public string? calendar_month_shortname { get; set; }
+    public string? CalendarMonthShortname { get; set; }
 
-    public string? day_of_week_name { get; set; }
+    public string? DayOfWeekName { get; set; }
 
-    public string? day_of_week_shortname { get; set; }
+    public string? DayOfWeekShortname { get; set; }
 
-    public int? work_hours { get; set; }
+    public int? WorkHours { get; set; }
 
-    public int? work_day_ind { get; set; }
+    public int? WorkDayInd { get; set; }
 
-    public int? holiday_ind { get; set; }
+    public int? HolidayInd { get; set; }
 
-    public string? holiday_name { get; set; }
+    public string? HolidayName { get; set; }
 
-    public string? cgi_year { get; set; }
+    public string? CgiYear { get; set; }
 
-    public string? cgi_month { get; set; }
+    public string? CgiMonth { get; set; }
 
-    public string? cgi_month_long { get; set; }
+    public string? CgiMonthLong { get; set; }
 
-    public string? cgi_month_name { get; set; }
+    public string? CgiMonthName { get; set; }
 
-    public string? cgi_month_shortname { get; set; }
+    public string? CgiMonthShortname { get; set; }
 
-    public string? cgi_week { get; set; }
+    public string? CgiWeek { get; set; }
 
-    public string? cgi_week_friendly { get; set; }
+    public string? CgiWeekFriendly { get; set; }
 
-    public string? city_year { get; set; }
+    public string? CityYear { get; set; }
 
-    public string? city_month { get; set; }
+    public string? CityMonth { get; set; }
 
-    public string? city_month_long { get; set; }
+    public string? CityMonthLong { get; set; }
 
-    public string? city_week_friendly { get; set; }
+    public string? CityWeekFriendly { get; set; }
 }

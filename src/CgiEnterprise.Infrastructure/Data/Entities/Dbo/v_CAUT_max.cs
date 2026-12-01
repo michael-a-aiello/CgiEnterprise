@@ -1,11 +1,8 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_CAUT_max
+public class VCautMax
 {
-    public string? ticket_number { get; set; }
+    public string? TicketNumber { get; set; }
 
-    public DateTime? CAUT_date { get; set; }
+    public DateTime? CautDate { get; set; }
 }

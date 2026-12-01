@@ -1,19 +1,16 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class va_department
+public class VaDepartment
 {
-    public string? department { get; set; }
+    public string? Department { get; set; }
 
-    public string? customer { get; set; }
+    public string? Customer { get; set; }
 
-    public string? short_name { get; set; }
+    public string? ShortName { get; set; }
 
-    public int? seq { get; set; }
+    public int? Seq { get; set; }
 
-    public Guid department_id { get; set; }
+    public Guid DepartmentId { get; set; }
 
-    public Guid customer_id { get; set; }
+    public Guid CustomerId { get; set; }
 }

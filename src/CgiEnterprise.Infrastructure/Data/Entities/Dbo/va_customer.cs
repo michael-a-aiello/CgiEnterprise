@@ -1,11 +1,8 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class va_customer
+public class VaCustomer
 {
-    public string? customer { get; set; }
+    public string? Customer { get; set; }
 
-    public Guid customer_id { get; set; }
+    public Guid CustomerId { get; set; }
 }

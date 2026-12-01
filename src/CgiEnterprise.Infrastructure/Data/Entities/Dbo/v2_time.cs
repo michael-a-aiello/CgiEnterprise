@@ -1,61 +1,58 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v2_time
+public class V2Time
 {
-    public string? c2_num { get; set; }
+    public string? C2Num { get; set; }
 
-    public string? ticket_desc { get; set; }
+    public string? TicketDesc { get; set; }
 
-    public int? task_seq { get; set; }
+    public int? TaskSeq { get; set; }
 
-    public string? task_type { get; set; }
+    public string? TaskType { get; set; }
 
-    public string? member_display_name { get; set; }
+    public string? MemberDisplayName { get; set; }
 
-    public decimal? ts_hours { get; set; }
+    public decimal? TsHours { get; set; }
 
-    public string? PSA_activity_code { get; set; }
+    public string? PsaActivityCode { get; set; }
 
-    public int? TSD_TSH_ID { get; set; }
+    public int? TsdTshId { get; set; }
 
-    public int? TSD_Seq { get; set; }
+    public int? TsdSeq { get; set; }
 
-    public int? TSD_Call_ID { get; set; }
+    public int? TsdCallId { get; set; }
 
-    public int? TSD_Task_ID { get; set; }
+    public int? TsdTaskId { get; set; }
 
-    public string? TSD_PROJECT_ID { get; set; }
+    public string? TsdProjectId { get; set; }
 
-    public string? TSD_ACTIVITY_ID { get; set; }
+    public string? TsdActivityId { get; set; }
 
-    public string? TSD_BILLING_ACTION { get; set; }
+    public string? TsdBillingAction { get; set; }
 
-    public int? TSD_EMPLID { get; set; }
+    public int? TsdEmplid { get; set; }
 
-    public int? TSD_NbrMin { get; set; }
+    public int? TsdNbrMin { get; set; }
 
-    public DateTime? TSH_Date { get; set; }
+    public DateTime? TshDate { get; set; }
 
-    public string? TSH_Client_ID { get; set; }
+    public string? TshClientId { get; set; }
 
-    public Guid? member_id { get; set; }
+    public Guid? MemberId { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public Guid? time_id { get; set; }
+    public Guid? TimeId { get; set; }
 
-    public Guid? task_id { get; set; }
+    public Guid? TaskId { get; set; }
 
-    public DateTime? ts_date { get; set; }
+    public DateTime? TsDate { get; set; }
 
-    public int? ts_minutes { get; set; }
+    public int? TsMinutes { get; set; }
 
-    public string? ts_comment { get; set; }
+    public string? TsComment { get; set; }
 
-    public Guid? ts_updated_by { get; set; }
+    public Guid? TsUpdatedBy { get; set; }
 
-    public DateTime? ts_updated_date { get; set; }
+    public DateTime? TsUpdatedDate { get; set; }
 }

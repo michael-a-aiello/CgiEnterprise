@@ -1,31 +1,28 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class va_LMT_project
+public class VaLmtProject
 {
-    public string? display_name { get; set; }
+    public string? DisplayName { get; set; }
 
-    public string? LMT_project_name { get; set; }
+    public string? LmtProjectName { get; set; }
 
-    public string? PSA_activity_code { get; set; }
+    public string? PsaActivityCode { get; set; }
 
-    public DateTime? start_date { get; set; }
+    public DateTime? StartDate { get; set; }
 
-    public DateTime? end_date { get; set; }
+    public DateTime? EndDate { get; set; }
 
-    public string? LMT_status { get; set; }
+    public string? LmtStatus { get; set; }
 
-    public string? project_type { get; set; }
+    public string? ProjectType { get; set; }
 
-    public Guid LMT_project_id { get; set; }
+    public Guid LmtProjectId { get; set; }
 
-    public Guid? LMT_project_type_id { get; set; }
+    public Guid? LmtProjectTypeId { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public Guid? activity_id { get; set; }
+    public Guid? ActivityId { get; set; }
 
-    public Guid? LMT_status_id { get; set; }
+    public Guid? LmtStatusId { get; set; }
 }

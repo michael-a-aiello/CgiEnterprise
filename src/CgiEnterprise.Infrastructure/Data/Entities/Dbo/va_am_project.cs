@@ -1,35 +1,32 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class va_am_project
+public class VaAmProject
 {
-    public int? k2_number { get; set; }
+    public int? K2Number { get; set; }
 
-    public string? project_name { get; set; }
+    public string? ProjectName { get; set; }
 
-    public string? PSA_activity_code { get; set; }
+    public string? PsaActivityCode { get; set; }
 
-    public DateOnly? start_date { get; set; }
+    public DateOnly? StartDate { get; set; }
 
-    public DateOnly? end_date { get; set; }
+    public DateOnly? EndDate { get; set; }
 
-    public string? project_status { get; set; }
+    public string? ProjectStatus { get; set; }
 
-    public string? project_type { get; set; }
+    public string? ProjectType { get; set; }
 
-    public string? project_manager { get; set; }
+    public string? ProjectManager { get; set; }
 
-    public Guid project_id { get; set; }
+    public Guid ProjectId { get; set; }
 
-    public Guid? project_type_id { get; set; }
+    public Guid? ProjectTypeId { get; set; }
 
-    public Guid? ticket_id { get; set; }
+    public Guid? TicketId { get; set; }
 
-    public Guid? activity_id { get; set; }
+    public Guid? ActivityId { get; set; }
 
-    public Guid? project_status_id { get; set; }
+    public Guid? ProjectStatusId { get; set; }
 
-    public Guid member_id { get; set; }
+    public Guid MemberId { get; set; }
 }

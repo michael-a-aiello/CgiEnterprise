@@ -1,19 +1,16 @@
-using System;
-using System.Collections.Generic;
-
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public partial class v_week
+public class VWeek
 {
-    public string? cgi_month { get; set; }
+    public string? CgiMonth { get; set; }
 
-    public string? cgi_week { get; set; }
+    public string? CgiWeek { get; set; }
 
-    public DateOnly? start_date { get; set; }
+    public DateOnly? StartDate { get; set; }
 
-    public DateOnly? end_date { get; set; }
+    public DateOnly? EndDate { get; set; }
 
-    public int? work_days { get; set; }
+    public int? WorkDays { get; set; }
 
-    public int? work_hours { get; set; }
+    public int? WorkHours { get; set; }
 }
