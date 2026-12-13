@@ -80,7 +80,7 @@ body {
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Source Sans 3 Variable', sans-serif;
+  --font-sans: "Source Sans 3", "Source Sans Pro", sans-serif;
   --color-brand: #e2001a;
   --color-brand-ink: #1b2733;
   --color-nav-hover: #edf1f7;

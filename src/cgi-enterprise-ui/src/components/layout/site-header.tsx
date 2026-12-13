@@ -18,7 +18,7 @@ export function SiteHeader({
         <header className="sticky top-0 z-40 flex h-12 items-center border-b border-border bg-card px-4">
             <MobileNav items={items} showSettings={showSettings} />
 
-            <Link to="/" className="ml-2 text-2xl font-extrabold text-brand md:ml-0">
+            <Link to="/" className="ml-2 text-xl font-extrabold text-brand md:ml-0">
                 CGI
             </Link>
 
