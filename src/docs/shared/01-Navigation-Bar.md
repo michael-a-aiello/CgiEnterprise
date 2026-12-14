@@ -221,42 +221,47 @@ export const navItems: NavItem[] = []
 ```tsx
 import { Link } from '@tanstack/react-router'
 import { MobileNav } from '@/components/layout/mobile-nav'
+import { SettingsMenu } from '@/components/layout/settings-menu'
 import type { NavItem } from '@/config/nav-items'
 
 type SiteHeaderProps = {
-  items?: NavItem[]
-  userName?: string
-  showSettings?: boolean
+    items?: NavItem[]
+    userName?: string
+    showSettings?: boolean
 }
 
-export function SiteHeader({ items = [], userName, showSettings = false }: SiteHeaderProps) {
-  return (
-    <header className="sticky top-0 z-40 flex h-12 items-center border-b border-border bg-card px-4">
-      <MobileNav items={items} showSettings={showSettings} />
+export function SiteHeader({
+    items = [],
+    userName,
+    showSettings = false,
+}: SiteHeaderProps) {
+    return (
+        <header className="sticky top-0 z-40 flex h-12 items-center border-b border-border bg-card px-4">
+            <MobileNav items={items} showSettings={showSettings} />
 
-      <Link to="/" className="ml-2 text-2xl font-extrabold text-brand md:ml-0">
-        CGI
-      </Link>
+            <Link to="/" className="ml-2 text-xl font-extrabold text-brand md:ml-0">
+                CGI
+            </Link>
 
-      <nav className="ml-6 hidden items-center gap-1 md:flex">
-        {items.map((item) => (
-          <Link
-            key={item.href}
-            to={item.href}
-            className="flex h-12 items-center border-b-2 border-transparent px-3 font-semibold text-foreground hover:bg-accent"
-            activeProps={{ className: 'border-brand bg-accent font-bold' }}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
+            <nav className="ml-6 hidden items-center gap-1 md:flex">
+                {items.map((item) => (
+                    <Link
+                        key={item.href}
+                        to={item.href}
+                        className="flex h-12 items-center border-b-2 border-transparent px-3 font-semibold text-foreground hover:bg-accent"
+                        activeProps={{ className: 'border-brand bg-accent font-bold' }}
+                    >
+                        {item.label}
+                    </Link>
+                ))}
+            </nav>
 
-      <div className="ml-auto flex items-center gap-2 text-sm text-foreground">
-        {userName && <span className="hidden sm:inline">Welcome, {userName}</span>}
-        {showSettings && <SettingsMenu />}
-      </div>
-    </header>
-  )
+            <div className="ml-auto flex items-center gap-2 text-sm text-foreground">
+                {userName && <span className="hidden sm:inline">Welcome, {userName}</span>}
+                {showSettings && <SettingsMenu />}
+            </div>
+        </header>
+    )
 }
 ```
 
@@ -289,85 +294,92 @@ Notes on the code:
 import { Link } from '@tanstack/react-router'
 import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet'
-import { useTheme } from '@/components/theme/use-theme'
-import { THEMES } from '@/config/themes'
+import {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetTitle,
+    SheetTrigger,
+} from '@/components/ui/sheet'
 import type { NavItem } from '@/config/nav-items'
+import { useTheme } from '@/components/theme/use-theme'
+import { THEMES, type ThemeId } from '@/config/themes'
 
 type MobileNavProps = {
-  items: NavItem[]
-  showSettings: boolean
+    items: NavItem[]
+    showSettings: boolean
 }
 
 export function MobileNav({ items, showSettings }: MobileNavProps) {
-  const { theme, setTheme } = useTheme()
+    const { theme, setTheme } = useTheme()
 
-  if (items.length === 0 && !showSettings) {
-    return null
-  }
+    if (items.length === 0 && !showSettings) return null
 
-  return (
-    <Sheet>
-      <SheetTrigger
-        render={
-          <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation" />
-        }
-      >
-        <Menu />
-      </SheetTrigger>
-      <SheetContent side="left" className="w-[280px]">
-        <div className="px-4 pt-6 text-2xl font-extrabold text-brand">CGI</div>
-        <nav aria-label="Main mobile" className="mt-4 flex flex-col">
-          {items.map((item) => (
-            <SheetClose
-              key={item.href}
-              render={
-                <Link
-                  to={item.href}
-                  className="flex items-center gap-2 px-4 py-3 font-medium text-foreground hover:bg-accent"
-                  activeProps={{ className: 'font-bold bg-accent' }}
-                />
-              }
+    return (
+        <Sheet>
+            <SheetTrigger
+                render={
+                    <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" />
+                }
             >
-              {item.icon && <item.icon className="size-4" />}
-              {item.label}
-            </SheetClose>
-          ))}
-        </nav>
-        {showSettings && (
-          <div className="mt-4 flex flex-col gap-1 border-t border-border p-2">
-            <span className="px-3 py-1 text-xs font-semibold text-muted-foreground">Theme</span>
-            {THEMES.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTheme(t.id)}
-                aria-pressed={theme === t.id}
-                className={`rounded-md px-3 py-2 text-left text-foreground hover:bg-accent ${theme === t.id ? 'bg-accent font-bold' : ''}`}
-              >
-                {t.label}
-              </button>
-            ))}
-            <span className="mt-2 cursor-not-allowed rounded-md px-3 py-2 text-muted-foreground opacity-50">
-              User Settings
-            </span>
-          </div>
-        )}
-      </SheetContent>
-    </Sheet>
-  )
+                <Menu />
+            </SheetTrigger>
+            <SheetContent side="left">
+                <SheetTitle className="px-4 pt-4 text-foreground">Menu</SheetTitle>
+                <nav className="flex flex-col gap-1 p-2">
+                    {items.map((item) => (
+                        <SheetClose
+                            key={item.href}
+                            render={
+                                <Link
+                                    to={item.href}
+                                    className="flex items-center gap-2 rounded-md px-3 py-2 text-foreground hover:bg-accent"
+                                    activeProps={{ className: 'font-bold bg-accent' }}
+                                />
+                            }
+                        >
+                            {item.icon && <item.icon className="size-4" />}
+                            {item.label}
+                        </SheetClose>
+                    ))}
+                </nav>
+                {showSettings && (
+                    <div className="flex flex-col gap-1 border-t border-border p-2">
+                        <span className="px-3 py-1 text-xs font-semibold text-muted-foreground">Theme</span>
+                        {THEMES.map((t) => (
+                            <button
+                                key={t.id}
+                                type="button"
+                                onClick={() => setTheme(t.id as ThemeId)}
+                                aria-pressed={theme === t.id}
+                                className={`flex items-center gap-2 rounded-md px-3 py-2 text-left text-foreground hover:bg-accent ${theme === t.id ? 'font-bold bg-accent' : ''}`}
+                            >
+                                {t.label}
+                            </button>
+                        ))}
+                        <span className="mt-2 flex cursor-not-allowed items-center rounded-md px-3 py-2 text-muted-foreground opacity-50">
+                            User Settings
+                        </span>
+                    </div>
+                )}
+            </SheetContent>
+        </Sheet>
+    )
+}
 ```
 
 Notes on the code:
 
 - `if (items.length === 0 && !showSettings) return null` means nothing renders. A component that returns `null` renders nothing, like an empty Razor partial.
-- The Theme list in the panel reuses `useTheme()` from the theme primer (document 00). Choosing a theme changes the page immediately and is remembered between visits.
+- The button's `aria-label` is "Open menu". The panel title is a `SheetTitle` reading "Menu". The panel uses the shadcn default width, so no width is set here.
+- The Theme list in the panel reuses `useTheme()` from the theme primer (document 00). Each theme is a button with `aria-pressed` set to the active theme. Choosing a theme changes the page immediately and is remembered between visits.
+- "User Settings" is a greyed-out `span` with `cursor-not-allowed`. It is not a menu item and does nothing when clicked.
 - `SheetClose render={<Link/>}` makes each link close the panel when tapped. This project's shadcn components are built on Base UI, so they use `render` instead of Radix's `asChild`.
 - `lucide-react` provides the icon. It is already installed by shadcn.
 
 **Expected result:** The file exists. With `items` empty, no menu button appears.
 
-**Result:** The mobile menu is ready. It appears once an item exists or when `showSettings` is true. When `showSettings` is true, the panel also lists the Theme choices and a disabled User Settings entry, so small-screen users can reach the same settings as the gear.
+**Result:** The mobile menu is ready. It appears once an item exists or when `showSettings` is true. When `showSettings` is true, the panel also lists the Theme choices and a greyed-out User Settings entry, so small-screen users can reach the same settings as the gear.
 
 ---
 
@@ -419,11 +431,12 @@ The gear sits to the right of the user name, in the header's right-hand group. O
 ```tsx
 import { createRootRoute, Outlet } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/layout/site-header'
+import { navItems } from '@/config/nav-items'
 
 export const Route = createRootRoute({
   component: () => (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader />
+      <SiteHeader items={navItems} showSettings />
       <Outlet />
     </div>
   ),
@@ -432,10 +445,11 @@ export const Route = createRootRoute({
 
 Notes on the code:
 
-- `min-h-screen` makes the layout at least the height of the window. Document 04 adds the footer to the same layout with `mt-auto`.
+- `items={navItems}` passes the nav list from Step 4. `showSettings` turns on the gear icon and the Theme list in the mobile menu.
+- `min-h-screen` makes the layout at least the height of the window. Document 02 adds the footer to the same layout with `mt-auto`.
 - `<Outlet />` is where the current page appears. It is the same role as `@RenderBody()` in a Razor layout.
 
-**Expected result:** Run `npm run dev`. Open `http://localhost:5173/`. The header shows the red **CGI** on the left. The home card appears under it.
+**Expected result:** Run `npm run dev`. Open `http://localhost:5173/`. The header shows the red **CGI** brand on the left and the gear icon on the right. The home card appears under it.
 
 **Result:** The header shows on every page.
 
@@ -452,9 +466,9 @@ Run these in `src/cgi-enterprise-ui` unless stated otherwise.
 | Header height | Open the dev server. In browser dev tools, select the `header` element. | Computed height is 48 px |
 | Brand color | Inspect the "CGI" text | Color is `rgb(226, 0, 26)` |
 | Font | Inspect the body | Font family starts with the chosen font |
-| Empty nav | Look at the header on a wide window | Only the brand is shown. No nav links, no menu button. |
-| Mobile menu (test only) | Temporarily add two items to `navItems` (for example `{ label: 'Test', href: '/' }` and `{ label: 'Test 2', href: '/' }`). Resize the window below 768 pixels. | Menu button appears. Panel opens from the left and is 280 pixels wide. Clicking an item closes the panel. With `showSettings` set, the panel also lists all six themes; choosing one changes the page. User Settings is greyed out and not clickable. |
-| Active link (test only) | With the two test items, open `/` | "Test" is bold with a red bottom border. |
+| Empty nav | Look at the header on a wide window | The brand and gear icon are shown. No nav links. |
+| Mobile menu (test only) | Temporarily add two items to `navItems` (for example `{ label: 'Test', href: '/' }` and `{ label: 'Test 2', href: '/' }`). Resize the window below 768 pixels. | Menu button appears. Panel opens from the left with the default shadcn width and a "Menu" title. Clicking an item closes the panel. With `showSettings` set, the panel also lists all six themes; choosing one changes the page. User Settings is greyed out and not clickable. |
+| Active link (test only) | With the two test items, open `/` | "Test" is bold on a light background (`bg-accent`). The wide-screen nav link has a red bottom border. The mobile link does not. |
 | Remove test items | Set `navItems` back to `[]` | Menu button and links disappear again. |
 
 The mobile and active-link checks use test items on purpose. The real list stays empty until a feature adds one.

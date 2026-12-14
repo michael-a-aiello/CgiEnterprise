@@ -147,7 +147,7 @@ These values come from `K2.Presentation/wwwroot/react/apps/navigation/components
 
 **How:**
 
-1. Create `src/config/env.ts`. It exports one object with two fields: `environmentLabel` and `reportBugUrl`. Each field reads `import.meta.env.VITE_ENVIRONMENT_LABEL` or `import.meta.env.VITE_REPORT_BUG_URL`. An empty string means "not set".
+1. Create `src/config/env.ts`. It exports two named constants: `environmentLabel` and `reportBugUrl`. Each constant reads `import.meta.env.VITE_ENVIRONMENT_LABEL` or `import.meta.env.VITE_REPORT_BUG_URL`. An empty string means "not set".
 2. Create `.env.local` in `src/cgi-enterprise-ui/` with two lines:
 
    ```

@@ -400,11 +400,7 @@ The owner has six themes in `k2-storybook/src/themes`. Each one is a block of CS
 - `--background` is a gradient. shadcn also uses `--background` for a plain color, so the two clash. Rename it to `--cgi-background`.
 - It has 88 tokens, while the others have about 133. The missing tokens fall back to nothing. **Owner decision:** complete it or drop it.
 
-**Step 6 - Avoid the `--color-` clash.** Tailwind v4 reserves `--color-*` for its theme namespace. Every theme file sets `--color-border`, and `ocean` also sets `--color-text`, `--color-text-muted`, and others. These names have two problems:
-1. Because `:root[data-theme]` has higher specificity than `@theme inline` on `:root`, they replace the Tailwind mapping. The `border-border` class used by shadcn would then point to the wrong color.
-2. `ocean.scss` line 34 `--btn-border: var(--color-border)` depends on the clash.
-
-Fix: rename each `--color-*` in the theme files to its generic equivalent (`--cgi-color-border` already exists in the other five). Do this before the shadcn mapping is written.
+**Step 6 - Keep the `--color-` names.** Tailwind v4 reserves `--color-*` for its theme namespace. Every theme file sets `--color-border`, and `ocean` also sets `--color-text`, `--color-text-muted`, and others. Decided: keep these names in the theme files. `index.css` maps only the Tailwind names it needs (Step 7), so the theme values are read through that mapping and no generic rename is needed. Check in the browser that `border-border` and `text-foreground` show the theme colors (Section 8). `ocean.scss` line 34 `--btn-border: var(--color-border)` also stays as written.
 
 **Step 7 - Map shadcn tokens to the theme.** Keep shadcn's semantic names in `index.css` and point them at the theme variables:
 
@@ -452,7 +448,8 @@ The page background uses `--cgi-background` on `body` as a `background-image`, b
 | # | Decision | Options | Recommended | Status |
 |---|---|---|---|---|
 | 1 | Remove the starter tokens and element rules in Section 6 | (a) Remove now. (b) Keep until the header is built. | (a). Starter layout rules affect the header and the home page. | Decided: (a) |
-| 2 | Remove the `.dark` block and `@custom-variant dark` | (a) Remove, and remove the `dark:` classes from shadcn components. (b) Keep `.dark`. | (a). Every color must come from the theme, so the `dark:` classes and `.dark` do nothing useful. | Decided: (a) |
+| 2 | Remove the `.dark` block and `@custom-variant dark` | (a) Remove, and remove the `dark:` classes from shadcn components. (b) Keep `.dark`. | (a). Every color must come from the theme, so the `dark:` classes and `.dark` do nothing useful. | Decided: (a). Open: `src/components/ui/dropdown-menu.tsx` still has a `dark:` class from shadcn (see Section 10). |
+| 3 | Theme token names in the theme files (`--color-*`) | (a) Rename to generic names (`--cgi-*`). (b) Keep `--color-*` names. | (a). Avoids any overlap with Tailwind's `--color-*` namespace. | Decided: keep names |
 
 ---
 
@@ -465,5 +462,6 @@ The page background uses `--cgi-background` on `body` as a `background-image`, b
 - [x] Section 6.4 font decision applied.
 - [x] Section 6.5 and Section 7 brand tokens added.
 - [ ] Section 8 verification passed.
+- [ ] Open item for owner review (Decision 2): `src/components/ui/dropdown-menu.tsx` still has a `dark:` class from shadcn (`dark:data-[variant=destructive]:focus:bg-destructive/20`). Remove it or accept it, as the owner decides under Decision 2.
 
 When every box is checked, return to [01 - Navigation Bar](01-Navigation-Bar.md), Step 2 (now updated to point here).
