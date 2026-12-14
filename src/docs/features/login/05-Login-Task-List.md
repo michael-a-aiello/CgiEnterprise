@@ -45,7 +45,7 @@ Rule of thumb: one task per session. If a task takes more than one session, that
 | [ ] | T5 | Add the lockout test (04, Step 3) | Backend |
 | [ ] | T6 | Verify and commit the backend | Backend |
 | [ ] | T7 | Verify the API with curl | Backend |
-| [ ] | T8 | Add shadcn form and label components | Frontend |
+| [ ] | T8 | Add shadcn field and label components, and form libraries | Frontend |
 | [ ] | T9 | Define the form types | Frontend |
 | [ ] | T10 | Define the validation rules | Frontend |
 | [ ] | T11 | Write the sign-in call | Frontend |
@@ -116,11 +116,11 @@ Rule of thumb: one task per session. If a task takes more than one session, that
 - **Done when:** Each command returns the expected status and body in 04.
 - **Learn:** curl is a fast way to test an endpoint without a UI, similar to an HTTP file in Visual Studio.
 
-### T8. Add shadcn form and label components
+### T8. Add shadcn field and label components, and form libraries
 
 - **Read first:** 03, Step 1.
-- **Do:** Run the shadcn add command in 03, Step 1. Check the generated files in `src/components/ui/`.
-- **Done when:** `form.tsx` and `label.tsx` exist. The UI build still passes.
+- **Do:** Run the commands in 03, Step 1. Check the generated files in `src/components/ui/`.
+- **Done when:** `field.tsx` and `label.tsx` exist. `package.json` lists `react-hook-form`, `zod`, and `@hookform/resolvers`. The UI build still passes.
 - **Learn:** shadcn copies component source into your repo. You own that code, unlike a NuGet package.
 
 ### T9. Define the form types

@@ -19,8 +19,8 @@ When this document is complete, a user opens `/login`, sees a sign-in form on a 
 
 | File | Action | Step |
 |---|---|---|
-| `src/components/ui/form.tsx`, `src/components/ui/label.tsx` | Created by `shadcn add form label` | 1 |
-| `package.json` | Changed (react-hook-form, zod, @hookform/resolvers added by shadcn) | 1 |
+| `src/components/ui/field.tsx`, `src/components/ui/label.tsx`, `src/components/ui/separator.tsx` | Created by `shadcn add field label` | 1 |
+| `package.json` | Changed (react-hook-form, zod, @hookform/resolvers added by npm) | 1 |
 | `src/features/login/types.ts` | Created | 2 |
 | `src/features/login/login-schema.ts` | Created | 3 |
 | `src/features/login/use-sign-in.ts` | Created | 4 |
@@ -39,7 +39,7 @@ When this document is complete, a user opens `/login`, sees a sign-in form on a 
 |---|---|
 | Standalone login layout | Owner decision. The login page has no header or footer. |
 | Shared header and footer move into a pathless `_shell` layout | Lets `/login` sit outside the shell while every other page keeps it. This changes the placement in document 01 Step 7 and document 02 Step 5. Those documents now point here. |
-| react-hook-form + zod (via shadcn `form`) | shadcn's `form` component uses them. zod gives one schema for the field rules. |
+| react-hook-form + zod (installed with npm) | react-hook-form manages field state. zod gives one schema for the field rules. |
 | TanStack Query `useMutation` for the sign-in call | The app already has a `QueryClientProvider` (`src/main.tsx`). A mutation gives a pending state for the disabled button. |
 | Relative URL `/api/auth/login` | Vite proxies `/api` to the backend (`vite.config.ts`). No base URL setting is needed. |
 | Same message for wrong user name or password | Owner decision. Also limits account-name guessing. |
@@ -63,28 +63,30 @@ When this document is complete, a user opens `/login`, sees a sign-in form on a 
 
 Run all commands from `src/cgi-enterprise-ui/`.
 
-### Step 1: Add the shadcn form and label components
+### Step 1: Add the shadcn field and label components, and the form libraries
 
-**What this step does:** Adds the form building blocks and their libraries.
+**What this step does:** Adds the field building blocks (layout, label, error text) and the form libraries.
 
 **Files changed:**
-- `src/components/ui/form.tsx`: created.
+- `src/components/ui/field.tsx`: created.
 - `src/components/ui/label.tsx`: created.
+- `src/components/ui/separator.tsx`: created. `field` depends on it.
 - `package.json`: changed. Adds `react-hook-form`, `zod`, and `@hookform/resolvers`.
 
-**Why:** The form needs labels, field error text, and validation. shadcn's `form` component wires these to react-hook-form and zod.
+**Why:** The form needs labels, field error text, and validation. shadcn's `form` component no longer generates `form.tsx` in the current registry, so this doc uses `field`. `field` handles layout and error text. react-hook-form handles state. zod defines the rules.
 
-**How:**
+**How:** Run these from `src/cgi-enterprise-ui`:
 
 ```bash
-npx shadcn@latest add form label
+npx shadcn@latest add field label
+npm install react-hook-form zod @hookform/resolvers
 ```
 
-If the CLI asks to overwrite an existing file, stop and check with the owner first. The document expects no existing `form.tsx` or `label.tsx`.
+If the CLI asks to overwrite an existing file, stop and check with the owner first. Run `npx shadcn@latest add field label` once. `label.tsx` may already exist from an earlier step. The CLI skips it when the file is identical.
 
-**Expected result:** `package.json` lists `react-hook-form`, `zod`, and `@hookform/resolvers`. The two component files exist.
+**Expected result:** `package.json` lists `react-hook-form`, `zod`, and `@hookform/resolvers`. `field.tsx`, `label.tsx`, and `separator.tsx` exist in `src/components/ui/`. `npx tsc -b --noEmit` passes.
 
-**Result:** Form building blocks are available.
+**Result:** Field building blocks and form libraries are available.
 
 ### Step 2: Define the form types
 
@@ -242,7 +244,7 @@ export function useSignIn() {
 **How:** Create `login-form.tsx`. It must:
 
 1. Use `useForm<LoginValues>` with `zodResolver(loginSchema)`.
-2. Render shadcn `Form`, `FormField`, `FormItem`, `FormLabel`, `FormControl`, `FormMessage`, using the existing `Input` and `Button`.
+2. Render react-hook-form's `Controller` with shadcn `Field`, `FieldLabel`, and `FieldError`, using the existing `Input` and `Button`.
 3. Fields:
    - "User name": `autoComplete="username"`, `autoFocus`.
    - "Password": `type="password"`, `autoComplete="current-password"`.
@@ -260,15 +262,15 @@ export function useSignIn() {
 7. On success, call `navigate({ to: '/' })` from `@tanstack/react-router`.
 8. Clear the password field after an `invalid` or `locked` result. Keep the user name.
 
-Create `login-form.tsx`. Field and message wiring follows the shadcn form pattern. Use the names from this doc:
+Create `login-form.tsx`. Field and error wiring uses react-hook-form's `Controller` with the shadcn field parts. Use the names from this doc:
 
 ```tsx
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate } from '@tanstack/react-router'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 
 import { loginSchema } from './login-schema'
@@ -311,47 +313,53 @@ export function LoginForm() {
   }
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-full max-w-sm space-y-4">
-        <FormField
-          control={form.control}
-          name="userName"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>User name</FormLabel>
-              <FormControl>
-                <Input autoComplete="username" autoFocus {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Password</FormLabel>
-              <FormControl>
-                <Input type="password" autoComplete="current-password" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        {signIn.error && (
-          <p role="alert" className="text-sm text-destructive">
-            {describeSignInError(signIn.error)}
-          </p>
+    <form onSubmit={form.handleSubmit(onSubmit)} className="w-full max-w-sm space-y-4">
+      <Controller
+        name="userName"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor="userName">User name</FieldLabel>
+            <Input
+              {...field}
+              id="userName"
+              autoComplete="username"
+              autoFocus
+              aria-invalid={fieldState.invalid}
+            />
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
+      />
 
-        <Button type="submit" className="w-full" disabled={signIn.isPending}>
-          Sign in
-        </Button>
-      </form>
-    </Form>
+      <Controller
+        name="password"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor="password">Password</FieldLabel>
+            <Input
+              {...field}
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              aria-invalid={fieldState.invalid}
+            />
+            <FieldError errors={[fieldState.error]} />
+          </Field>
+        )}
+      />
+
+      {signIn.error && (
+        <p role="alert" className="text-sm text-destructive">
+          {describeSignInError(signIn.error)}
+        </p>
+      )}
+
+      <Button type="submit" className="w-full" disabled={signIn.isPending}>
+        Sign in
+      </Button>
+    </form>
   )
 }
 ```
@@ -509,7 +517,7 @@ Start the API (document 04) and the UI with `npm run dev`. Use a test user.
 
 ## 9. Completion Checklist
 
-- [ ] Step 1: shadcn `form` and `label` added. Dependencies listed in `package.json`.
+- [ ] Step 1: shadcn `field` and `label` added. Dependencies listed in `package.json`.
 - [ ] Step 2: `types.ts` created.
 - [ ] Step 3: `login-schema.ts` created.
 - [ ] Step 4: `use-sign-in.ts` created with `SignInError`.
