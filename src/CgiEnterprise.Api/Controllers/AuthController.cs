@@ -31,23 +31,24 @@ public class AuthController(
     {
         SignInAttemptResult result = await signIn.ExecuteAsync(request.UserName, request.Password);
 
-        if (result.Status == SignInStatus.Succeeded)
+        switch (result.Status)
         {
-            return Ok(result.User);
+            case SignInStatus.Succeeded:
+                return Ok(result.User);
+            case SignInStatus.LockedOut:
+            {
+                int retryAfterSeconds = result.RetryAfterSeconds ?? 1;
+                Response.Headers.RetryAfter = retryAfterSeconds.ToString(CultureInfo.InvariantCulture);
+
+                return Problem(
+                    title: "Too many failed sign-in attempts.",
+                    statusCode: StatusCodes.Status423Locked,
+                    extensions: new Dictionary<string, object?> { ["retryAfterSeconds"] = retryAfterSeconds });
+            }
+            case SignInStatus.InvalidCredentials:
+            default:
+                return Problem(title: "Invalid user name or password.", statusCode: StatusCodes.Status401Unauthorized);
         }
-
-        if (result.Status == SignInStatus.LockedOut)
-        {
-            int retryAfterSeconds = result.RetryAfterSeconds ?? 1;
-            Response.Headers["Retry-After"] = retryAfterSeconds.ToString(CultureInfo.InvariantCulture);
-
-            return Problem(
-                title: "Too many failed sign-in attempts.",
-                statusCode: StatusCodes.Status423Locked,
-                extensions: new Dictionary<string, object?> { ["retryAfterSeconds"] = retryAfterSeconds });
-        }
-
-        return Problem(title: "Invalid user name or password.", statusCode: StatusCodes.Status401Unauthorized);
     }
 
     /// <summary>
