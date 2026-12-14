@@ -4,16 +4,37 @@ using Microsoft.AspNetCore.Identity;
 
 namespace CgiEnterprise.Infrastructure.Auth;
 
+/// <summary>
+/// Provides application authentication through ASP.NET Core Identity.
+/// </summary>
+/// <remarks>
+/// Handles password sign-in, sign-out, lockout status reporting, and retrieval of the signed-in user's roles.
+/// Successful sign-in attempts return the authenticated user information required by the application layer.
+/// Failed attempts return a status indicating invalid credentials or account lockout.
+/// </remarks>
+/// <param name="signInManager">The ASP.NET Core Identity sign-in manager used to authenticate and sign out users.</param>
 public sealed class IdentityAuthGateway(SignInManager<ApplicationUser> signInManager) : IAuthGateway
 {
-    public async Task<CurrentUserResult?> PasswordSignInAsync(string userName, string password)
+    /// <summary>
+    /// Attempts to sign in a user with the specified user name and password.
+    /// </summary>
+    /// <param name="userName">The user name of the user to authenticate.</param>
+    /// <param name="password">The password to validate for the user.</param>
+    /// <returns>A task that represents the asynchronous sign-in operation. The task result contains the sign-in status, user details when successful, or retry information when the account is locked out.</returns>
+    public async Task<SignInAttemptResult> PasswordSignInAsync(string userName, string password)
     {
         SignInResult result = await signInManager.PasswordSignInAsync(
             userName, password, isPersistent: true, lockoutOnFailure: true);
 
+        if (result.IsLockedOut)
+        {
+            int retryAfterSeconds = await GetRetryAfterSecondsAsync(userName);
+            return new SignInAttemptResult(SignInStatus.LockedOut, RetryAfterSeconds: retryAfterSeconds);
+        }
+
         if (!result.Succeeded)
         {
-            return null;
+            return new SignInAttemptResult(SignInStatus.InvalidCredentials);
         }
 
         ApplicationUser user = await signInManager.UserManager.FindByNameAsync(userName)
@@ -21,8 +42,29 @@ public sealed class IdentityAuthGateway(SignInManager<ApplicationUser> signInMan
 
         IList<string> roles = await signInManager.UserManager.GetRolesAsync(user);
 
-        return new CurrentUserResult(user.Id, user.UserName ?? userName, roles.ToList());
+        var currentUser = new CurrentUserResult(user.Id, user.UserName ?? userName, roles.ToList());
+        return new SignInAttemptResult(SignInStatus.Succeeded, User: currentUser);
     }
 
+    /// <summary>
+    /// Signs out the currently authenticated user.
+    /// </summary>
+    /// <returns>A task that represents the asynchronous sign-out operation.</returns>
     public Task SignOutAsync() => signInManager.SignOutAsync();
+
+    private async Task<int> GetRetryAfterSecondsAsync(string userName)
+    {
+        ApplicationUser? user = await signInManager.UserManager.FindByNameAsync(userName);
+        DateTimeOffset? lockoutEnd = user is null
+            ? null
+            : await signInManager.UserManager.GetLockoutEndDateAsync(user);
+
+        if (lockoutEnd is null)
+        {
+            return 1;
+        }
+
+        double secondsLeft = Math.Ceiling((lockoutEnd.Value - DateTimeOffset.UtcNow).TotalSeconds);
+        return (int)Math.Max(1, secondsLeft);
+    }
 }

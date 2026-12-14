@@ -38,8 +38,6 @@ public static class DependencyInjection
                 options.User.RequireUniqueEmail = false;
             });
 
-        // The Identity context uses the custom claim, role, and token types from Data/Identity.
-        // The default AddEntityFrameworkStores would bind the stock IdentityUserClaim and related types, so the stores are registered explicitly.
         services.AddScoped<IUserStore<ApplicationUser>, UserStore<
             ApplicationUser, ApplicationRole, AppDbContext, string,
             ApplicationUserClaim, ApplicationUserRole, ApplicationUserLogin, ApplicationUserToken, ApplicationRoleClaim>>();
