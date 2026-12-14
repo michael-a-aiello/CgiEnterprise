@@ -8,8 +8,8 @@ public class GetDatabaseHealthUseCaseTests
     [Fact]
     public async Task Execute_ReturnsCheckerResult()
     {
-        var checker = new FakeDatabaseHealthChecker { Result = new DatabaseHealthResult(true, "k2cosd") };
-        var useCase = new GetDatabaseHealthUseCase(checker);
+        FakeDatabaseHealthChecker checker = new FakeDatabaseHealthChecker { Result = new DatabaseHealthResult(true, "k2cosd") };
+        GetDatabaseHealthUseCase useCase = new GetDatabaseHealthUseCase(checker);
 
         DatabaseHealthResult result = await useCase.ExecuteAsync(CancellationToken.None);
 
@@ -20,9 +20,9 @@ public class GetDatabaseHealthUseCaseTests
     [Fact]
     public async Task Execute_ForwardsCancellationToken()
     {
-        var checker = new FakeDatabaseHealthChecker();
-        var useCase = new GetDatabaseHealthUseCase(checker);
-        using var cts = new CancellationTokenSource();
+        FakeDatabaseHealthChecker checker = new FakeDatabaseHealthChecker();
+        GetDatabaseHealthUseCase useCase = new GetDatabaseHealthUseCase(checker);
+        using CancellationTokenSource cts = new CancellationTokenSource();
 
         await useCase.ExecuteAsync(cts.Token);
 
@@ -32,8 +32,8 @@ public class GetDatabaseHealthUseCaseTests
     [Fact]
     public async Task Execute_ReturnsUnhealthy_WhenCheckerReportsFailure()
     {
-        var checker = new FakeDatabaseHealthChecker { Result = new DatabaseHealthResult(false, "k2cosd") };
-        var useCase = new GetDatabaseHealthUseCase(checker);
+        FakeDatabaseHealthChecker checker = new FakeDatabaseHealthChecker { Result = new DatabaseHealthResult(false, "k2cosd") };
+        GetDatabaseHealthUseCase useCase = new GetDatabaseHealthUseCase(checker);
 
         DatabaseHealthResult result = await useCase.ExecuteAsync(CancellationToken.None);
 

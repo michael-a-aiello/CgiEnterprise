@@ -1,3 +1,4 @@
+using System.Globalization;
 using CgiEnterprise.Application.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -23,19 +24,30 @@ public class AuthController(
     /// Authenticates a user with the supplied credentials and returns the signed-in user's identity and roles when successful.
     /// </summary>
     /// <param name="request">The login request containing the username and password to authenticate.</param>
-    /// <return>A task that represents the asynchronous login operation. The result contains the authenticated user information when credentials are valid, or an unauthorized problem response when authentication fails.</return>
+    /// <return>A task that represents the asynchronous login operation. The result contains the authenticated user information when credentials are valid, a 401 problem for invalid credentials, or a 423 problem with a Retry-After header when the account is locked out.</return>
     [HttpPost("login")]
     [AllowAnonymous]
     public async Task<ActionResult<CurrentUserResult>> Login([FromBody] LoginRequest request)
     {
-        CurrentUserResult? user = await signIn.ExecuteAsync(request.UserName, request.Password);
+        SignInAttemptResult result = await signIn.ExecuteAsync(request.UserName, request.Password);
 
-        if (user is null)
+        if (result.Status == SignInStatus.Succeeded)
         {
-            return Problem(title: "Invalid user name or password.", statusCode: StatusCodes.Status401Unauthorized);
+            return Ok(result.User);
         }
 
-        return Ok(user);
+        if (result.Status == SignInStatus.LockedOut)
+        {
+            int retryAfterSeconds = result.RetryAfterSeconds ?? 1;
+            Response.Headers["Retry-After"] = retryAfterSeconds.ToString(CultureInfo.InvariantCulture);
+
+            return Problem(
+                title: "Too many failed sign-in attempts.",
+                statusCode: StatusCodes.Status423Locked,
+                extensions: new Dictionary<string, object?> { ["retryAfterSeconds"] = retryAfterSeconds });
+        }
+
+        return Problem(title: "Invalid user name or password.", statusCode: StatusCodes.Status401Unauthorized);
     }
 
     /// <summary>
