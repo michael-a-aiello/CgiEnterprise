@@ -18,7 +18,7 @@ public class CorrelationLogMiddlewareTests
 
     private static (Logger Logger, CaptureSink Sink) CreateLogger()
     {
-        var sink = new CaptureSink();
+        CaptureSink sink = new CaptureSink();
         Logger logger = new LoggerConfiguration()
             .Enrich.FromLogContext()
             .WriteTo.Sink(sink)
@@ -35,9 +35,9 @@ public class CorrelationLogMiddlewareTests
     public async Task InvokeAsync_AddsRequestIdAndAnonymousUserId_ForAnonymousRequest()
     {
         (Logger logger, CaptureSink sink) = CreateLogger();
-        var context = new DefaultHttpContext { TraceIdentifier = "req-123" };
+        DefaultHttpContext context = new DefaultHttpContext { TraceIdentifier = "req-123" };
 
-        var middleware = new CorrelationLogMiddleware(_ =>
+        CorrelationLogMiddleware middleware = new CorrelationLogMiddleware(_ =>
         {
             logger.Information("inside request");
             return Task.CompletedTask;
@@ -54,11 +54,11 @@ public class CorrelationLogMiddlewareTests
     public async Task InvokeAsync_AddsAuthenticatedUserId()
     {
         (Logger logger, CaptureSink sink) = CreateLogger();
-        var context = new DefaultHttpContext { TraceIdentifier = "req-456" };
+        DefaultHttpContext context = new DefaultHttpContext { TraceIdentifier = "req-456" };
         context.User = new ClaimsPrincipal(new ClaimsIdentity(
             [new Claim(ClaimTypes.NameIdentifier, "user-42")], "test"));
 
-        var middleware = new CorrelationLogMiddleware(_ =>
+        CorrelationLogMiddleware middleware = new CorrelationLogMiddleware(_ =>
         {
             logger.Information("inside request");
             return Task.CompletedTask;
@@ -75,9 +75,9 @@ public class CorrelationLogMiddlewareTests
     public async Task InvokeAsync_RemovesProperties_AfterRequestCompletes()
     {
         (Logger logger, CaptureSink sink) = CreateLogger();
-        var context = new DefaultHttpContext { TraceIdentifier = "req-789" };
+        DefaultHttpContext context = new DefaultHttpContext { TraceIdentifier = "req-789" };
 
-        var middleware = new CorrelationLogMiddleware(_ => Task.CompletedTask);
+        CorrelationLogMiddleware middleware = new CorrelationLogMiddleware(_ => Task.CompletedTask);
 
         await middleware.InvokeAsync(context);
         logger.Information("after request");
@@ -90,10 +90,10 @@ public class CorrelationLogMiddlewareTests
     [Fact]
     public async Task InvokeAsync_CallsNextDelegate()
     {
-        var context = new DefaultHttpContext();
+        DefaultHttpContext context = new DefaultHttpContext();
         bool called = false;
 
-        var middleware = new CorrelationLogMiddleware(_ =>
+        CorrelationLogMiddleware middleware = new CorrelationLogMiddleware(_ =>
         {
             called = true;
             return Task.CompletedTask;

@@ -14,7 +14,7 @@ public class CorrelationUserTests
     [Fact]
     public void GetUserId_ReturnsAnonymous_WhenPrincipalIsNotAuthenticated()
     {
-        var principal = new ClaimsPrincipal(new ClaimsIdentity(
+        ClaimsPrincipal principal = new ClaimsPrincipal(new ClaimsIdentity(
             [new Claim(ClaimTypes.NameIdentifier, "user-1")]));
 
         Assert.Equal("anonymous", CorrelationUser.GetUserId(principal));
@@ -23,7 +23,7 @@ public class CorrelationUserTests
     [Fact]
     public void GetUserId_ReturnsAnonymous_WhenAuthenticatedWithoutNameIdentifier()
     {
-        var principal = new ClaimsPrincipal(new ClaimsIdentity([], "test"));
+        ClaimsPrincipal principal = new ClaimsPrincipal(new ClaimsIdentity([], "test"));
 
         Assert.Equal("anonymous", CorrelationUser.GetUserId(principal));
     }
@@ -31,7 +31,7 @@ public class CorrelationUserTests
     [Fact]
     public void GetUserId_ReturnsNameIdentifier_WhenAuthenticated()
     {
-        var principal = new ClaimsPrincipal(new ClaimsIdentity(
+        ClaimsPrincipal principal = new ClaimsPrincipal(new ClaimsIdentity(
             [new Claim(ClaimTypes.NameIdentifier, "user-1")], "test"));
 
         Assert.Equal("user-1", CorrelationUser.GetUserId(principal));

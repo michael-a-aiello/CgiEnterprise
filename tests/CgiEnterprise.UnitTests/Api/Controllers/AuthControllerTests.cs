@@ -10,12 +10,13 @@ namespace CgiEnterprise.UnitTests.Api.Controllers;
 
 public class AuthControllerTests
 {
-    private static AuthController CreateController(FakeAuthGateway gateway, FakeCurrentUser currentUser, ClaimsPrincipal? principal = null)
+    private static AuthController CreateController(FakeAuthGateway gateway, FakeCurrentUser currentUser,
+        ClaimsPrincipal? principal = null)
     {
-        var services = new ServiceCollection();
+        ServiceCollection services = new();
         services.AddControllers();
 
-        var httpContext = new DefaultHttpContext { RequestServices = services.BuildServiceProvider() };
+        DefaultHttpContext httpContext = new() { RequestServices = services.BuildServiceProvider() };
         if (principal is not null)
         {
             httpContext.User = principal;
@@ -33,13 +34,16 @@ public class AuthControllerTests
     [Fact]
     public async Task Login_ReturnsOkWithUser_WhenCredentialsAreValid()
     {
-        var expected = new CurrentUserResult("id-1", "maiello", ["Admin"]);
-        var gateway = new FakeAuthGateway { SignInResult = expected };
-        var controller = CreateController(gateway, new FakeCurrentUser());
+        CurrentUserResult expected = new("id-1", "maiello", ["Admin"]);
+        FakeAuthGateway gateway = new()
+        {
+            SignInResult = new SignInAttemptResult(SignInStatus.Succeeded, expected)
+        };
+        AuthController controller = CreateController(gateway, new FakeCurrentUser());
 
         ActionResult<CurrentUserResult> response = await controller.Login(new LoginRequest("maiello", "secret"));
 
-        var ok = Assert.IsType<OkObjectResult>(response.Result);
+        OkObjectResult ok = Assert.IsType<OkObjectResult>(response.Result);
         Assert.Equal(expected, ok.Value);
         Assert.Equal("maiello", gateway.LastUserName);
     }
@@ -47,22 +51,25 @@ public class AuthControllerTests
     [Fact]
     public async Task Login_Returns401Problem_WhenCredentialsAreInvalid()
     {
-        var gateway = new FakeAuthGateway { SignInResult = null };
-        var controller = CreateController(gateway, new FakeCurrentUser());
+        FakeAuthGateway gateway = new()
+        {
+            SignInResult = new SignInAttemptResult(SignInStatus.InvalidCredentials)
+        };
+        AuthController controller = CreateController(gateway, new FakeCurrentUser());
 
         ActionResult<CurrentUserResult> response = await controller.Login(new LoginRequest("maiello", "wrong"));
 
-        var problem = Assert.IsType<ObjectResult>(response.Result);
+        ObjectResult problem = Assert.IsType<ObjectResult>(response.Result);
         Assert.Equal(StatusCodes.Status401Unauthorized, problem.StatusCode);
-        var details = Assert.IsType<ProblemDetails>(problem.Value);
+        ProblemDetails details = Assert.IsType<ProblemDetails>(problem.Value);
         Assert.Equal("Invalid user name or password.", details.Title);
     }
 
     [Fact]
     public async Task Logout_Returns204AndSignsOut()
     {
-        var gateway = new FakeAuthGateway();
-        var controller = CreateController(gateway, new FakeCurrentUser());
+        FakeAuthGateway gateway = new();
+        AuthController controller = CreateController(gateway, new FakeCurrentUser());
 
         IActionResult result = await controller.Logout();
 
@@ -73,19 +80,19 @@ public class AuthControllerTests
     [Fact]
     public void Me_ReturnsOkWithUser_WhenAuthenticated()
     {
-        var currentUser = new FakeCurrentUser
+        FakeCurrentUser currentUser = new()
         {
             IsAuthenticated = true,
             UserId = "id-1",
             UserName = "maiello",
             Roles = ["Admin"]
         };
-        var controller = CreateController(new FakeAuthGateway(), currentUser);
+        AuthController controller = CreateController(new FakeAuthGateway(), currentUser);
 
         ActionResult<CurrentUserResult> response = controller.Me();
 
-        var ok = Assert.IsType<OkObjectResult>(response.Result);
-        var user = Assert.IsType<CurrentUserResult>(ok.Value);
+        OkObjectResult ok = Assert.IsType<OkObjectResult>(response.Result);
+        CurrentUserResult user = Assert.IsType<CurrentUserResult>(ok.Value);
         Assert.Equal("id-1", user.Id);
         Assert.Equal("maiello", user.UserName);
         Assert.Equal(["Admin"], user.Roles);
@@ -94,10 +101,29 @@ public class AuthControllerTests
     [Fact]
     public void Me_Returns401_WhenNoAuthenticatedUser()
     {
-        var controller = CreateController(new FakeAuthGateway(), new FakeCurrentUser { IsAuthenticated = false });
+        AuthController controller =
+            CreateController(new FakeAuthGateway(), new FakeCurrentUser { IsAuthenticated = false });
 
         ActionResult<CurrentUserResult> response = controller.Me();
 
         Assert.IsType<UnauthorizedResult>(response.Result);
+    }
+
+    [Fact]
+    public async Task Login_Returns423WithRetryAfter_WhenAccountIsLockedOut()
+    {
+        FakeAuthGateway gateway = new()
+        {
+            SignInResult = new SignInAttemptResult(SignInStatus.LockedOut, RetryAfterSeconds: 300)
+        };
+        var controller = CreateController(gateway, new FakeCurrentUser());
+
+        ActionResult<CurrentUserResult> response = await controller.Login(new LoginRequest("maiello", "wrong"));
+
+        var problem = Assert.IsType<ObjectResult>(response.Result);
+        Assert.Equal(StatusCodes.Status423Locked, problem.StatusCode);
+        var details = Assert.IsType<ProblemDetails>(problem.Value);
+        Assert.Equal(300, details.Extensions["retryAfterSeconds"]);
+        Assert.Equal("300", controller.Response.Headers["Retry-After"]);
     }
 }

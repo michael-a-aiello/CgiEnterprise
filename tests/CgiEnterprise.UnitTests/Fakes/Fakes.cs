@@ -16,7 +16,7 @@ public sealed class FakeCurrentUser : ICurrentUser
 
 public sealed class FakeAuthGateway : IAuthGateway
 {
-    public CurrentUserResult? SignInResult { get; set; }
+    public SignInAttemptResult SignInResult { get; set; } = new(SignInStatus.InvalidCredentials);
 
     public string? LastUserName { get; private set; }
 
@@ -24,7 +24,7 @@ public sealed class FakeAuthGateway : IAuthGateway
 
     public int SignOutCalls { get; private set; }
 
-    public Task<CurrentUserResult?> PasswordSignInAsync(string userName, string password)
+    public Task<SignInAttemptResult> PasswordSignInAsync(string userName, string password)
     {
         LastUserName = userName;
         LastPassword = password;

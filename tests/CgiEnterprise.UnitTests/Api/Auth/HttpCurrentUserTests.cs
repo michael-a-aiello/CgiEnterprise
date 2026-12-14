@@ -8,7 +8,7 @@ public class HttpCurrentUserTests
 {
     private static HttpCurrentUser CreateWith(ClaimsPrincipal? principal)
     {
-        var context = new DefaultHttpContext();
+        DefaultHttpContext context = new DefaultHttpContext();
         if (principal is not null)
         {
             context.User = principal;
@@ -20,7 +20,7 @@ public class HttpCurrentUserTests
     [Fact]
     public void ReturnsAnonymousDefaults_WhenNoHttpContext()
     {
-        var user = new HttpCurrentUser(new HttpContextAccessor { HttpContext = null });
+        HttpCurrentUser user = new HttpCurrentUser(new HttpContextAccessor { HttpContext = null });
 
         Assert.False(user.IsAuthenticated);
         Assert.Null(user.UserId);
@@ -31,7 +31,7 @@ public class HttpCurrentUserTests
     [Fact]
     public void ReturnsNotAuthenticated_WhenPrincipalHasNoIdentity()
     {
-        var user = CreateWith(new ClaimsPrincipal(new ClaimsIdentity()));
+        HttpCurrentUser user = CreateWith(new ClaimsPrincipal(new ClaimsIdentity()));
 
         Assert.False(user.IsAuthenticated);
     }
@@ -39,7 +39,7 @@ public class HttpCurrentUserTests
     [Fact]
     public void ReturnsIdentityClaimsAndRoles_WhenAuthenticated()
     {
-        var identity = new ClaimsIdentity(
+        ClaimsIdentity identity = new ClaimsIdentity(
             [
                 new Claim(ClaimTypes.NameIdentifier, "id-1"),
                 new Claim(ClaimTypes.Name, "maiello"),
@@ -48,7 +48,7 @@ public class HttpCurrentUserTests
             ],
             "test");
 
-        var user = CreateWith(new ClaimsPrincipal(identity));
+        HttpCurrentUser user = CreateWith(new ClaimsPrincipal(identity));
 
         Assert.True(user.IsAuthenticated);
         Assert.Equal("id-1", user.UserId);

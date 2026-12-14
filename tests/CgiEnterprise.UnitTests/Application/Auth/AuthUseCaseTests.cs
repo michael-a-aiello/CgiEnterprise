@@ -8,33 +8,41 @@ public class AuthUseCaseTests
     [Fact]
     public async Task SignIn_ReturnsGatewayResult_AndPassesCredentials()
     {
-        var expected = new CurrentUserResult("id-1", "maiello", ["Admin"]);
-        var gateway = new FakeAuthGateway { SignInResult = expected };
-        var useCase = new SignInUseCase(gateway);
+        CurrentUserResult expected = new CurrentUserResult("id-1", "maiello", ["Admin"]);
+        FakeAuthGateway gateway = new FakeAuthGateway
+        {
+            SignInResult = new SignInAttemptResult(SignInStatus.Succeeded, expected)
+        };
+        SignInUseCase useCase = new SignInUseCase(gateway);
 
-        CurrentUserResult? result = await useCase.ExecuteAsync("maiello", "secret");
+        SignInAttemptResult result = await useCase.ExecuteAsync("maiello", "secret");
 
-        Assert.Equal(expected, result);
+        Assert.Equal(SignInStatus.Succeeded, result.Status);
+        Assert.Equal(expected, result.User);
         Assert.Equal("maiello", gateway.LastUserName);
         Assert.Equal("secret", gateway.LastPassword);
     }
 
     [Fact]
-    public async Task SignIn_ReturnsNull_WhenGatewayRejectsCredentials()
+    public async Task SignIn_ReturnsInvalidCredentials_WhenGatewayRejectsCredentials()
     {
-        var gateway = new FakeAuthGateway { SignInResult = null };
-        var useCase = new SignInUseCase(gateway);
+        FakeAuthGateway gateway = new FakeAuthGateway
+        {
+            SignInResult = new SignInAttemptResult(SignInStatus.InvalidCredentials)
+        };
+        SignInUseCase useCase = new SignInUseCase(gateway);
 
-        CurrentUserResult? result = await useCase.ExecuteAsync("maiello", "wrong");
+        SignInAttemptResult result = await useCase.ExecuteAsync("maiello", "wrong");
 
-        Assert.Null(result);
+        Assert.Equal(SignInStatus.InvalidCredentials, result.Status);
+        Assert.Null(result.User);
     }
 
     [Fact]
     public async Task SignOut_CallsGatewayOnce()
     {
-        var gateway = new FakeAuthGateway();
-        var useCase = new SignOutUseCase(gateway);
+        FakeAuthGateway gateway = new FakeAuthGateway();
+        SignOutUseCase useCase = new SignOutUseCase(gateway);
 
         await useCase.ExecuteAsync();
 
@@ -44,7 +52,7 @@ public class AuthUseCaseTests
     [Fact]
     public void GetCurrentUser_ReturnsNull_WhenNotAuthenticated()
     {
-        var useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = false, UserId = "id", UserName = "u" });
+        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = false, UserId = "id", UserName = "u" });
 
         Assert.Null(useCase.Execute());
     }
@@ -52,7 +60,7 @@ public class AuthUseCaseTests
     [Fact]
     public void GetCurrentUser_ReturnsNull_WhenUserIdMissing()
     {
-        var useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = true, UserId = null, UserName = "u" });
+        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = true, UserId = null, UserName = "u" });
 
         Assert.Null(useCase.Execute());
     }
@@ -60,7 +68,7 @@ public class AuthUseCaseTests
     [Fact]
     public void GetCurrentUser_ReturnsNull_WhenUserNameMissing()
     {
-        var useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = true, UserId = "id", UserName = null });
+        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = true, UserId = "id", UserName = null });
 
         Assert.Null(useCase.Execute());
     }
@@ -68,7 +76,7 @@ public class AuthUseCaseTests
     [Fact]
     public void GetCurrentUser_ReturnsIdentityAndRoles_WhenAuthenticated()
     {
-        var useCase = new GetCurrentUserUseCase(new FakeCurrentUser
+        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser
         {
             IsAuthenticated = true,
             UserId = "id-1",

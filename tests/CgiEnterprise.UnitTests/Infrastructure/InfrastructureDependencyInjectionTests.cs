@@ -13,7 +13,7 @@ public class InfrastructureDependencyInjectionTests
 
     private static IConfiguration BuildConfiguration(string? connectionString)
     {
-        var values = new Dictionary<string, string?>();
+        Dictionary<string, string?> values = new Dictionary<string, string?>();
         if (connectionString is not null)
         {
             values["ConnectionStrings:CgiEnterprise"] = connectionString;
@@ -25,9 +25,9 @@ public class InfrastructureDependencyInjectionTests
     [Fact]
     public void AddInfrastructure_Throws_WhenConnectionStringMissing()
     {
-        var services = new ServiceCollection();
+        ServiceCollection services = new ServiceCollection();
 
-        var ex = Assert.Throws<InvalidOperationException>(() =>
+        InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() =>
             services.AddInfrastructure(BuildConfiguration(null)));
 
         Assert.Contains("CgiEnterprise", ex.Message);
@@ -36,7 +36,7 @@ public class InfrastructureDependencyInjectionTests
     [Fact]
     public void AddInfrastructure_RegistersAuthAndHealthServices()
     {
-        var services = new ServiceCollection();
+        ServiceCollection services = new ServiceCollection();
         services.AddLogging();
         services.AddHttpContextAccessor();
         services.AddInfrastructure(BuildConfiguration(FakeConnectionString));
