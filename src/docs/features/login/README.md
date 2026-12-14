@@ -8,7 +8,7 @@
 
 This folder documents how we build the login page, one piece at a time. It is the first feature in the new React app.
 
-The header, footer, and theme are **shared components**, not login parts. They live in `src/docs/shared/` and the code lives in `src/components/layout/`. Any page can use them. The login feature only owns its form and its page layout. The login page does not own a header or a footer. The root layout (`__root.tsx`) places the shared header and footer around every page, and each page sets the props it needs.
+The header, footer, and theme are **shared components**, not login parts. They live in `src/docs/shared/` and the code lives in `src/components/layout/`. Any page can use them. The login feature only owns its form and its page layout. The login page does not own a header or a footer. The `_shell` layout places the shared header and footer around every page except `/login`, and each page sets the props it needs. The login page uses a standalone layout with no header or footer.
 
 When this folder is complete, a user opens the app, sees the header, the sign-in form, and the footer, signs in through `POST /api/auth/login`, and lands on the next page.
 
@@ -41,22 +41,22 @@ This folder is a design and build record. Code is written by the owner, one step
 
 ## 3. Documents In This Folder
 
-| # | Document | Covers | Status |
-|---|---|---|---|
 Shared documents (in `src/docs/shared/`, used by every feature):
 
 | # | Document | Covers | Status |
 |---|---|---|---|
+|---|---|---|---|
 | 00 | [Theme Primer](../../shared/00-Theme-Primer.md) | CSS variables, Tailwind, and the theme file, from an empty file | Draft, awaiting owner walkthrough |
 | 01 | [Navigation Bar](../../shared/01-Navigation-Bar.md) | Theme tokens, shared header, mobile menu | Draft, awaiting owner walkthrough |
-| 02 | [Footer](02-Footer.md) | Shared footer with props | Draft, awaiting owner walkthrough |
+| 02 | [Footer](../../shared/02-Footer.md) | Shared footer with props | Draft, awaiting owner walkthrough |
 
 Login feature documents (in this folder):
 
 | # | Document | Covers | Status |
 |---|---|---|---|
-| 03 | [Login Form](03-Login-Form.md) | Form fields, validation, sign-in call | Draft, awaiting owner walkthrough |
-| 04 | [Login Page Layout](04-Login-Page-Layout.md) | Route, root layout composition, end-to-end check | Draft, awaiting owner walkthrough |
+| 03 | [Login Form](03-Login-Form.md) | Login page: form, validation, sign-in call, standalone route and layout | Draft, awaiting owner walkthrough |
+| 04 | [Login API](04-Login-API.md) | Backend: 423 Locked response with wait time | Draft, awaiting owner walkthrough |
+| 05 | [Login Task List](05-Login-Task-List.md) | Ordered task list to build the login feature, with reading and learning notes | Draft, awaiting owner walkthrough |
 
 Each document is a section. Owners can point to a section number when asking for a change.
 
@@ -76,8 +76,8 @@ Use these section names when asking for changes. Each name matches a heading in 
 | 1.5 | 01 (shared) | Wire the header into the app |
 | 1.1a | 00 (shared), Section 7.1 | Multiple themes (six themes, `default` rename, shadcn mapping) |
 | 2 | 02 (shared) | Footer |
-| 3 | 03 | Login Form |
-| 4 | 04 | Login Page Layout |
+| 3 | 03 | Login Form (form, validation, sign-in call, standalone route and layout) |
+| 4 | 04 | Login API (423 Locked with wait time) |
 
 ---
 
@@ -106,9 +106,15 @@ Paths are relative to `src/cgi-enterprise-ui/`. Each file is listed with the doc
 | `src/features/login/use-sign-in.ts` | Created | 03 |
 | `src/features/login/login-schema.ts` | Created | 03 |
 | `src/features/login/types.ts` | Created | 03 |
-| `src/routes/login.tsx` | Created | 04 |
-| `src/routes/__root.tsx` | Changed (adds header and footer) | 04 |
-| `src/routes/index.tsx` | Changed or removed (see Owner Decisions in 04) | 04 |
+| `src/routes/login.tsx` | Created (standalone, no header or footer) | 03 |
+| `src/routes/_shell.tsx` | Created (pathless layout with shared header and footer) | 03 |
+| `src/routes/_shell/index.tsx` | Moved from `src/routes/index.tsx` | 03 |
+| `src/routes/__root.tsx` | Changed (header and footer removed; keeps `<Outlet />`) | 03 |
+| `src/CgiEnterprise.Application/Auth/SignInStatus.cs` | Created | 04 |
+| `src/CgiEnterprise.Application/Auth/SignInAttemptResult.cs` | Created | 04 |
+| `src/CgiEnterprise.Application/Auth/IAuthGateway.cs`, `SignInUseCase.cs` | Changed (return type) | 04 |
+| `src/CgiEnterprise.Infrastructure/Auth/IdentityAuthGateway.cs` | Changed (maps lockout) | 04 |
+| `src/CgiEnterprise.Api/Controllers/AuthController.cs` | Changed (returns 423 for lockout) | 04 |
 
 Packages added during this feature are listed in each document's Prerequisites and Steps. Each one comes from a shadcn CLI command or an `npm install` command.
 
@@ -131,9 +137,8 @@ The decisions that block work are listed in the Owner Decisions section of each 
 | 00 (shared) | Attribute name: decided `data-theme` (renamed from `data-bg-theme`) | Resolved |
 | 00 (shared) | Gradient buttons: decided. Themes supply gradient colors, and one shared button component applies them. | Resolved |
 | 01 (shared) | "User Settings" disabled until it has content | Resolved: disabled |
-| 02 | Source of the environment label and bug report link | Section 2 |
-| 03 | Validation messages and lockout message wording | Section 3 |
-| 04 | Redirect after sign-in | Section 4 |
+| 03 | Post-login redirect, messages, layout, button state | Decided (see 03, Section 7) |
+| 04 | Lockout reveals that an account name exists | Accepted: keep `423` with wait time (see 04, Section 7) |
 
 ---
 
@@ -141,5 +146,6 @@ The decisions that block work are listed in the Owner Decisions section of each 
 
 | Item | State |
 |---|---|
-| Documents written | 01 to 04: Draft |
+| Documents written | Login 03 and 04: Draft. Shared 00 to 02: Draft, awaiting owner walkthrough. |
 | Code written | None. Code starts after owner walkthrough of each document. |
+| Resolved | 04 Section 7, Decision 4 (lockout reveals an account name exists): accepted. |
