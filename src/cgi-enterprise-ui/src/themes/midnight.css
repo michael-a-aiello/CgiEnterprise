@@ -4,6 +4,8 @@
      ========================= */
   --btn-radius: 8px;
   --btn-border: var(--cgi-color-border);
+  --btn-edge: transparent;
+  --btn-shadow: none;
 
   /* Core Midnight palette – deep navy surfaces */
   --btn-gradient-1: #3a536f;
@@ -193,4 +195,10 @@
   --tabs-active-border: #5490e0;
   --tabs-active-text: #a5d5ff;
   --tabs-disabled-text: #7d838a;
+
+  /* === Form inputs (WCAG AA) === */
+  --form-input-bg: #243246;
+  --form-input-text: #f0f6ff;
+  --form-input-border: #6f8aa8;
+  --form-input-placeholder: #9fb0c8;
 }

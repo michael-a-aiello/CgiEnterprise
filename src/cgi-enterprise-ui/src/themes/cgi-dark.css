@@ -4,6 +4,8 @@
      ========================= */
   --btn-radius: 8px;
   --btn-border: var(--cgi-color-border);
+  --btn-edge: transparent;
+  --btn-shadow: none;
 
   /* Core CGI Dark palette – dark surfaces with red accent */
   --btn-gradient-1: #454c54;
@@ -214,4 +216,10 @@
   --tabs-active-border: #e31937;
   --tabs-active-text: #f5a0b5;
   --tabs-disabled-text: #7d838a;
+
+  /* === Form inputs (WCAG AA) === */
+  --form-input-bg: #2a2f35;
+  --form-input-text: #f2f4f6;
+  --form-input-border: #7d848c;
+  --form-input-placeholder: #a0a7af;
 }

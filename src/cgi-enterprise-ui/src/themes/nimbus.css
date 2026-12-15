@@ -4,6 +4,8 @@
      ========================= */
   --btn-radius: 8px;
   --btn-border: var(--cgi-color-border);
+  --btn-edge: #5f7386;
+  --btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 1px 2px rgb(15 23 42 / 0.15), 0 3px 8px -2px rgb(15 23 42 / 0.25);
 
   /* Core Nimbus palette – soft cloud tones */
   --btn-gradient-1: #eef3f7;
@@ -195,4 +197,10 @@
   --tabs-active-border: #4a8fd0;
   --tabs-active-text: #1a4a7b;
   --tabs-disabled-text: #a0b2bf;
+
+  /* === Form inputs (WCAG AA) === */
+  --form-input-bg: #ffffff;
+  --form-input-text: #1a2b3a;
+  --form-input-border: #5f7386;
+  --form-input-placeholder: #5f7386;
 }
