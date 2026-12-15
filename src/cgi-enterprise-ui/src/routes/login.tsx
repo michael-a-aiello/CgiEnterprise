@@ -13,8 +13,8 @@ function LoginPage() {
             <div className="absolute right-4 top-4 text-foreground">
                 <SettingsMenu />
             </div>
-            <div className="w-full max-w-lg">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="26 26 504 108" className="block h-auto w-full" role="img" aria-labelledby="title desc">
+            <div className="w-full max-w-lg mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="26 26 504 126" className="block h-auto w-full" role="img" aria-labelledby="title desc">
 
                     <title id="title">CGI San Diego Portal</title>
                     <desc id="desc">CGI red wordmark-inspired lettering, a coastal technology symbol, and San Diego Portal text.</desc>
