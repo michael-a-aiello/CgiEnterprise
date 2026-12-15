@@ -26,7 +26,7 @@ export function MobileNav({ items, showSettings }: MobileNavProps) {
         <Sheet>
             <SheetTrigger
                 render={
-                    <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" />
+                    <Button variant="ghost" size="icon" className="min-[900px]:hidden" aria-label="Open menu" />
                 }
             >
                 <Menu />
@@ -40,12 +40,11 @@ export function MobileNav({ items, showSettings }: MobileNavProps) {
                             render={
                                 <Link
                                     to={item.href}
-                                    className="flex items-center gap-2 rounded-md px-3 py-2 text-foreground hover:bg-accent"
-                                    activeProps={{ className: 'font-bold bg-accent' }}
+                                    className="flex items-center gap-2 rounded-md px-3 py-2 text-foreground hover:bg-nav-hover"
+                                    activeProps={{ className: 'font-bold bg-nav-active' }}
                                 />
                             }
                         >
-                            {item.icon && <item.icon className="size-4" />}
                             {item.label}
                         </SheetClose>
                     ))}

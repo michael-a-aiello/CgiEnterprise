@@ -4,7 +4,7 @@ import { Bug } from 'lucide-react'
 import { SiteFooter, type FooterLink } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { environmentLabel, reportBugUrl } from '@/config/env'
-import { navItems } from '@/config/nav-items'
+import { getVisibleNavItems, navItems } from '@/config/nav-items'
 import { currentUserQueryKey, fetchCurrentUser, useCurrentUser } from '@/features/login/use-current-user'
 import { useSignOut } from '@/features/login/use-sign-out'
 
@@ -40,7 +40,7 @@ function ShellLayout() {
     return (
         <div className="flex min-h-screen flex-col">
             <SiteHeader
-                items={navItems}
+                items={getVisibleNavItems(navItems, user?.roles ?? [])}
                 showSettings
                 userName={user?.firstName || user?.userName}
                 onSignOut={user ? () => signOut.mutate() : undefined}

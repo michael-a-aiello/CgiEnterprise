@@ -92,6 +92,10 @@
   --home-tile-icon: #1f4e9c;
   --home-lock-bg: #dc2626;
   --home-lock-text: #ffffff;
+
+  /* NAV TOKENS */
+  --nav-hover: #edf1f7;
+  --nav-active: #dce7f5;
   --color-header-text: #00008b;
   --cgi-color-border: #b6bcc2;
   --color-border-soft: #d1d6da;

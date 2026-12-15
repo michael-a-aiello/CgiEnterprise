@@ -97,8 +97,8 @@ body {
   --color-home-tile-icon: var(--home-tile-icon);
   --color-home-lock: var(--home-lock-bg);
   --color-home-lock-text: var(--home-lock-text);
-  --color-nav-hover: #edf1f7;
-  --color-nav-active: #dce7f5;
+  --color-nav-hover: var(--nav-hover);
+  --color-nav-active: var(--nav-active);
   --color-divider: #c6d6e9;
   --color-footer: var(--footer);
   --color-sidebar-ring: var(--sidebar-ring);

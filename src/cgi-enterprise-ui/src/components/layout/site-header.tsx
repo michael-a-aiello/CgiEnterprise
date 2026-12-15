@@ -25,13 +25,13 @@ export function SiteHeader({
                 CGI
             </Link>
 
-            <nav className="ml-6 hidden items-center gap-1 md:flex">
+            <nav className="ml-6 hidden items-center gap-1 min-[900px]:flex">
                 {items.map((item) => (
                     <Link
                         key={item.href}
                         to={item.href}
-                        className="flex h-12 items-center border-b-2 border-transparent px-3 font-semibold text-foreground hover:bg-accent"
-                        activeProps={{ className: 'border-brand bg-accent font-bold' }}
+                        className="flex h-12 items-center border-b-2 border-transparent px-3 text-foreground hover:bg-nav-hover"
+                        activeProps={{ className: 'border-brand bg-nav-active font-bold' }}
                     >
                         {item.label}
                     </Link>
