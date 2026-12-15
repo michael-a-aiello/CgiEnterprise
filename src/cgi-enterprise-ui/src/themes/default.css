@@ -75,6 +75,23 @@
   --primary-text: #0f1419;
   --color-text: #1e2327;
   --link-text: #c4001a;
+
+  /* =========================
+     HOME PAGE TOKENS (from K2 home)
+     ========================= */
+  --home-page-bg: #f6f8f9;
+  --home-banner-bg: #102a43;
+  --home-banner-accent: #d9363e;
+  --home-banner-title: #ffffff;
+  --home-banner-text: #abbcd8;
+  --home-tile-bg: #ffffff;
+  --home-tile-border: #e5e8ec;
+  --home-tile-accent: #0a58ca;
+  --home-tile-title: #0a58ca;
+  --home-tile-text: #0a58ca;
+  --home-tile-icon: #1f4e9c;
+  --home-lock-bg: #dc2626;
+  --home-lock-text: #ffffff;
   --color-header-text: #00008b;
   --cgi-color-border: #b6bcc2;
   --color-border-soft: #d1d6da;

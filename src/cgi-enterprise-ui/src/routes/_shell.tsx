@@ -45,7 +45,7 @@ function ShellLayout() {
                 userName={user?.firstName || user?.userName}
                 onSignOut={user ? () => signOut.mutate() : undefined}
             />
-            <main className="flex-1">
+            <main className="flex flex-1 flex-col">
                 <Outlet />
             </main>
             <SiteFooter environmentLabel={environmentLabel} links={footerLinks} />

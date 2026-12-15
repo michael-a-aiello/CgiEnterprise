@@ -12,6 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ShellRouteImport } from './routes/_shell'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ShellIndexRouteImport } from './routes/_shell/index'
+import { Route as ShellAmtRouteImport } from './routes/_shell/amt'
+import { Route as ShellInquiriesRouteImport } from './routes/_shell/inquiries'
+import { Route as ShellReportsRouteImport } from './routes/_shell/reports'
+import { Route as ShellSwivelRouteImport } from './routes/_shell/swivel'
+import { Route as ShellTicketsRouteImport } from './routes/_shell/tickets'
+import { Route as ShellTimekeepingRouteImport } from './routes/_shell/timekeeping'
+import { Route as ShellAdminHomeRouteImport } from './routes/_shell/admin/home'
 
 const ShellRoute = ShellRouteImport.update({
   id: '/_shell',
@@ -27,27 +34,112 @@ const ShellIndexRoute = ShellIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ShellRoute,
 } as any)
+const ShellAmtRoute = ShellAmtRouteImport.update({
+  id: '/amt',
+  path: '/amt',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellInquiriesRoute = ShellInquiriesRouteImport.update({
+  id: '/inquiries',
+  path: '/inquiries',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellReportsRoute = ShellReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellSwivelRoute = ShellSwivelRouteImport.update({
+  id: '/swivel',
+  path: '/swivel',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellTicketsRoute = ShellTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellTimekeepingRoute = ShellTimekeepingRouteImport.update({
+  id: '/timekeeping',
+  path: '/timekeeping',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellAdminHomeRoute = ShellAdminHomeRouteImport.update({
+  id: '/admin/home',
+  path: '/admin/home',
+  getParentRoute: () => ShellRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof ShellIndexRoute
   '/login': typeof LoginRoute
+  '/amt': typeof ShellAmtRoute
+  '/inquiries': typeof ShellInquiriesRoute
+  '/reports': typeof ShellReportsRoute
+  '/swivel': typeof ShellSwivelRoute
+  '/tickets': typeof ShellTicketsRoute
+  '/timekeeping': typeof ShellTimekeepingRoute
+  '/admin/home': typeof ShellAdminHomeRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/amt': typeof ShellAmtRoute
+  '/inquiries': typeof ShellInquiriesRoute
+  '/reports': typeof ShellReportsRoute
+  '/swivel': typeof ShellSwivelRoute
+  '/tickets': typeof ShellTicketsRoute
+  '/timekeeping': typeof ShellTimekeepingRoute
   '/': typeof ShellIndexRoute
+  '/admin/home': typeof ShellAdminHomeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_shell': typeof ShellRouteWithChildren
   '/login': typeof LoginRoute
+  '/_shell/amt': typeof ShellAmtRoute
+  '/_shell/inquiries': typeof ShellInquiriesRoute
+  '/_shell/reports': typeof ShellReportsRoute
+  '/_shell/swivel': typeof ShellSwivelRoute
+  '/_shell/tickets': typeof ShellTicketsRoute
+  '/_shell/timekeeping': typeof ShellTimekeepingRoute
   '/_shell/': typeof ShellIndexRoute
+  '/_shell/admin/home': typeof ShellAdminHomeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/amt'
+    | '/inquiries'
+    | '/reports'
+    | '/swivel'
+    | '/tickets'
+    | '/timekeeping'
+    | '/admin/home'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/'
-  id: '__root__' | '/_shell' | '/login' | '/_shell/'
+  to:
+    | '/login'
+    | '/amt'
+    | '/inquiries'
+    | '/reports'
+    | '/swivel'
+    | '/tickets'
+    | '/timekeeping'
+    | '/'
+    | '/admin/home'
+  id:
+    | '__root__'
+    | '/_shell'
+    | '/login'
+    | '/_shell/amt'
+    | '/_shell/inquiries'
+    | '/_shell/reports'
+    | '/_shell/swivel'
+    | '/_shell/tickets'
+    | '/_shell/timekeeping'
+    | '/_shell/'
+    | '/_shell/admin/home'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -78,15 +170,78 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellIndexRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/amt': {
+      id: '/_shell/amt'
+      path: '/amt'
+      fullPath: '/amt'
+      preLoaderRoute: typeof ShellAmtRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/inquiries': {
+      id: '/_shell/inquiries'
+      path: '/inquiries'
+      fullPath: '/inquiries'
+      preLoaderRoute: typeof ShellInquiriesRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/reports': {
+      id: '/_shell/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ShellReportsRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/swivel': {
+      id: '/_shell/swivel'
+      path: '/swivel'
+      fullPath: '/swivel'
+      preLoaderRoute: typeof ShellSwivelRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/tickets': {
+      id: '/_shell/tickets'
+      path: '/tickets'
+      fullPath: '/tickets'
+      preLoaderRoute: typeof ShellTicketsRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/timekeeping': {
+      id: '/_shell/timekeeping'
+      path: '/timekeeping'
+      fullPath: '/timekeeping'
+      preLoaderRoute: typeof ShellTimekeepingRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/admin/home': {
+      id: '/_shell/admin/home'
+      path: '/admin/home'
+      fullPath: '/admin/home'
+      preLoaderRoute: typeof ShellAdminHomeRouteImport
+      parentRoute: typeof ShellRoute
+    }
   }
 }
 
 interface ShellRouteChildren {
+  ShellAmtRoute: typeof ShellAmtRoute
+  ShellInquiriesRoute: typeof ShellInquiriesRoute
+  ShellReportsRoute: typeof ShellReportsRoute
+  ShellSwivelRoute: typeof ShellSwivelRoute
+  ShellTicketsRoute: typeof ShellTicketsRoute
+  ShellTimekeepingRoute: typeof ShellTimekeepingRoute
   ShellIndexRoute: typeof ShellIndexRoute
+  ShellAdminHomeRoute: typeof ShellAdminHomeRoute
 }
 
 const ShellRouteChildren: ShellRouteChildren = {
+  ShellAmtRoute: ShellAmtRoute,
+  ShellInquiriesRoute: ShellInquiriesRoute,
+  ShellReportsRoute: ShellReportsRoute,
+  ShellSwivelRoute: ShellSwivelRoute,
+  ShellTicketsRoute: ShellTicketsRoute,
+  ShellTimekeepingRoute: ShellTimekeepingRoute,
   ShellIndexRoute: ShellIndexRoute,
+  ShellAdminHomeRoute: ShellAdminHomeRoute,
 }
 
 const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)

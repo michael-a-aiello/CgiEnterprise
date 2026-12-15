@@ -76,6 +76,23 @@
   --primary-text: #e4e7ea;
   --color-text: #e4e7ea;
   --link-text: #ff8a94;
+
+  /* =========================
+     HOME PAGE TOKENS
+     ========================= */
+  --home-page-bg: #16191d;
+  --home-banner-bg: #0f1215;
+  --home-banner-accent: #ff8a94;
+  --home-banner-title: #ffffff;
+  --home-banner-text: #b5bcc6;
+  --home-tile-bg: #1e2227;
+  --home-tile-border: #343a42;
+  --home-tile-accent: #ff8a94;
+  --home-tile-title: #ffb3ba;
+  --home-tile-text: #ffb3ba;
+  --home-tile-icon: #ff8a94;
+  --home-lock-bg: #b91c1c;
+  --home-lock-text: #ffffff;
   --color-header-text: #ffffff;
 
   --color-text-subtle: #b0b6bc;
