@@ -373,14 +373,22 @@ export function LoginForm() {
 **What this step does:** Moves the shared header and footer out of the root route and into a layout that wraps every page except `/login`.
 
 **Files changed:**
+- `src/routes/_shell/`: created. A new folder. It holds the pages that use the shell. Its name must match the layout file `_shell.tsx`.
 - `src/routes/_shell.tsx`: created. A pathless layout route. It renders `SiteHeader` (with `items={navItems}` and `showSettings`), an `<Outlet />` inside the existing `<main>` element, and `SiteFooter`. Copy the exact JSX from the current `src/routes/__root.tsx`.
 - `src/routes/_shell/index.tsx`: moved from `src/routes/index.tsx`. The content does not change.
 - `src/routes/__root.tsx`: changed. Remove the header, footer, `footerLinks`, and related imports. Keep `createRootRoute({ component: () => <Outlet /> })`. Any theme or query providers stay where they are in `main.tsx`.
 
-**Why:** The root route wraps every page. Removing the shell from the root lets `/login` skip it. `_shell` keeps the shell on every other page.
+**Why:** The root route wraps every page. Removing the shell from the root lets `/login` skip it. `_shell` keeps the shell on every other page. The pages inside `_shell` must live in the `_shell/` folder, or they are not wrapped by the layout.
 
-**How:**
-1. Create `_shell.tsx` as described. It moves the current root JSX and its imports into a pathless layout:
+**How:** Paths are relative to `src/cgi-enterprise-ui`.
+
+1. Create the folder:
+
+```bash
+mkdir src/routes/_shell
+```
+
+2. Create `src/routes/_shell.tsx` as described. It moves the current root JSX and its imports into a pathless layout. If the file already exists, compare it with this code. It must match.
 
 ```tsx
 import { createFileRoute, Outlet } from '@tanstack/react-router'
@@ -412,8 +420,21 @@ function ShellLayout() {
 }
 ```
 
-2. Move `index.tsx` to `_shell/index.tsx`. Keep its content. The router plugin updates the route path string on the next run.
-3. Edit `__root.tsx` so it only renders the outlet:
+3. Move `index.tsx` into the new folder. Keep its content. Use `git mv` so the history follows the file:
+
+```bash
+git mv src/routes/index.tsx src/routes/_shell/index.tsx
+```
+
+   The moved file still says `createFileRoute('/')`. Run a build to make the TanStack router plugin regenerate the route paths and `src/routeTree.gen.ts`:
+
+```bash
+npm run build
+```
+
+   Afterwards, `src/routes/_shell/index.tsx` should read `createFileRoute('/_shell/')`. If `npx tsc -b --noEmit` still reports `'"/_shell"' is not assignable to parameter of type '"/"'`, run the build again.
+
+4. Edit `__root.tsx` so it only renders the outlet:
 
 ```tsx
 import { createRootRoute, Outlet } from '@tanstack/react-router'
@@ -423,9 +444,9 @@ export const Route = createRootRoute({
 })
 ```
 
-4. Run `npm run dev` once. The TanStack router plugin regenerates `routeTree.gen.ts`. Do not edit that file by hand.
+5. Run `npm run dev` once. The TanStack router plugin regenerates `routeTree.gen.ts`. Do not edit that file by hand.
 
-**Expected result:** `http://localhost:5173/` still shows the header and footer.
+**Expected result:** The folder `src/routes/_shell/` contains `index.tsx`. `src/routes/index.tsx` no longer exists. `http://localhost:5173/` still shows the header and footer.
 
 **Result:** The shell wraps `/` and any future pages, but not `/login`.
 

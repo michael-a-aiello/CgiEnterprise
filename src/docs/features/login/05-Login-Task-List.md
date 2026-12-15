@@ -154,7 +154,7 @@ Rule of thumb: one task per session. If a task takes more than one session, that
 ### T13. Split the layout into a pathless shell
 
 - **Read first:** 03, Step 6.
-- **Do:** Follow 03, Step 6 exactly. Create `_shell.tsx`, move `index.tsx` into `_shell/`, and trim `__root.tsx`.
+- **Do:** Follow 03, Step 6 exactly. Create the `_shell/` folder, create `_shell.tsx`, move `index.tsx` into `_shell/`, and trim `__root.tsx`.
 - **Done when:** The home page still shows the header and footer. The UI builds.
 - **Learn:** A pathless layout route wraps child routes without adding a URL segment. It is like a shared layout in ASP.NET Razor (`_Layout.cshtml`), but chosen per route.
 
