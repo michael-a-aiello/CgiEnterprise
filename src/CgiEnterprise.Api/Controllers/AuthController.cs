@@ -69,9 +69,9 @@ public class AuthController(
     /// <return>The current user's identity and role information when an authenticated user is available, or an unauthorized response when no authenticated user can be resolved.</return>
     [HttpGet("me")]
     [Authorize]
-    public ActionResult<CurrentUserResult> Me()
+    public async Task<ActionResult<CurrentUserResult>> Me()
     {
-        CurrentUserResult? user = getCurrentUser.Execute();
+        CurrentUserResult? user = await getCurrentUser.ExecuteAsync();
 
         return user is null ? Unauthorized() : Ok(user);
     }

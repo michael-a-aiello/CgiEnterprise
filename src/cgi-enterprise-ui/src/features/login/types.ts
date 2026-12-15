@@ -6,6 +6,7 @@ export type LoginValues = {
 export type CurrentUser = {
     id: string
     userName: string
+    firstName?: string | null
     roles: string[]
 }
 

@@ -75,6 +75,7 @@
   /* === CGI base text & neutrals === */
   --primary-text: #0f1419;
   --color-text: #3a3a3a;
+  --link-text: #c4001a;
   --color-header-text: #e31937;
   --cgi-color-border: #bfc7cd;
   --color-border-soft: #d6dbe0;

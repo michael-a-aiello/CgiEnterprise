@@ -85,6 +85,7 @@
   /* Ocean base text and neutrals (renamed from the storybook source) */
   --primary-text: #0f1419;
   --color-text: #1e2327;
+  --link-text: #c4001a;
   --color-header-text: #2f4f84;
   --cgi-color-border: #b8c4d2;
   --color-border-soft: #d6dde6;

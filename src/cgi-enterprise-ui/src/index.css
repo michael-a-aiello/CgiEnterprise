@@ -83,6 +83,7 @@ body {
   --font-sans: "Source Sans 3", "Source Sans Pro", sans-serif;
   --color-brand: #e2001a;
   --color-brand-ink: #1b2733;
+  --color-link: var(--link-text);
   --color-nav-hover: #edf1f7;
   --color-nav-active: #dce7f5;
   --color-divider: #c6d6e9;

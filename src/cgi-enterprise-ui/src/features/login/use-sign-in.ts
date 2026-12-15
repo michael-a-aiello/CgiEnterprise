@@ -1,5 +1,6 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 
+import { currentUserQueryKey } from './use-current-user'
 import type { CurrentUser, LoginProblem, LoginValues } from './types'
 
 const DEFAULT_LOCK_SECONDS = 300
@@ -17,7 +18,12 @@ export class SignInError extends Error {
 }
 
 export function useSignIn() {
+    const queryClient = useQueryClient()
+
     return useMutation<CurrentUser, SignInError, LoginValues>({
+        onSuccess: (user) => {
+            queryClient.setQueryData(currentUserQueryKey, user)
+        },
         mutationFn: async ({ userName, password }) => {
             let response: Response
 

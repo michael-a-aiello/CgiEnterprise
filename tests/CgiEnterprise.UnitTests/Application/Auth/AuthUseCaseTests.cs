@@ -50,31 +50,31 @@ public class AuthUseCaseTests
     }
 
     [Fact]
-    public void GetCurrentUser_ReturnsNull_WhenNotAuthenticated()
+    public async Task GetCurrentUser_ReturnsNull_WhenNotAuthenticated()
     {
-        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = false, UserId = "id", UserName = "u" });
+        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = false, UserId = "id", UserName = "u" }, new FakeAuthGateway());
 
-        Assert.Null(useCase.Execute());
+        Assert.Null(await useCase.ExecuteAsync());
     }
 
     [Fact]
-    public void GetCurrentUser_ReturnsNull_WhenUserIdMissing()
+    public async Task GetCurrentUser_ReturnsNull_WhenUserIdMissing()
     {
-        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = true, UserId = null, UserName = "u" });
+        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = true, UserId = null, UserName = "u" }, new FakeAuthGateway());
 
-        Assert.Null(useCase.Execute());
+        Assert.Null(await useCase.ExecuteAsync());
     }
 
     [Fact]
-    public void GetCurrentUser_ReturnsNull_WhenUserNameMissing()
+    public async Task GetCurrentUser_ReturnsNull_WhenUserNameMissing()
     {
-        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = true, UserId = "id", UserName = null });
+        GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser { IsAuthenticated = true, UserId = "id", UserName = null }, new FakeAuthGateway());
 
-        Assert.Null(useCase.Execute());
+        Assert.Null(await useCase.ExecuteAsync());
     }
 
     [Fact]
-    public void GetCurrentUser_ReturnsIdentityAndRoles_WhenAuthenticated()
+    public async Task GetCurrentUser_ReturnsIdentityRolesAndFirstName_WhenAuthenticated()
     {
         GetCurrentUserUseCase useCase = new GetCurrentUserUseCase(new FakeCurrentUser
         {
@@ -82,13 +82,14 @@ public class AuthUseCaseTests
             UserId = "id-1",
             UserName = "maiello",
             Roles = ["Admin", "Auditor"]
-        });
+        }, new FakeAuthGateway { FirstName = "Michael" });
 
-        CurrentUserResult? result = useCase.Execute();
+        CurrentUserResult? result = await useCase.ExecuteAsync();
 
         Assert.NotNull(result);
         Assert.Equal("id-1", result.Id);
         Assert.Equal("maiello", result.UserName);
+        Assert.Equal("Michael", result.FirstName);
         Assert.Equal(["Admin", "Auditor"], result.Roles);
     }
 }

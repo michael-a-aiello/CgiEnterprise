@@ -42,7 +42,7 @@ public sealed class IdentityAuthGateway(SignInManager<ApplicationUser> signInMan
 
         IList<string> roles = await signInManager.UserManager.GetRolesAsync(user);
 
-        var currentUser = new CurrentUserResult(user.Id, user.UserName ?? userName, roles.ToList());
+        var currentUser = new CurrentUserResult(user.Id, user.UserName ?? userName, roles.ToList(), user.FirstName);
         return new SignInAttemptResult(SignInStatus.Succeeded, User: currentUser);
     }
 
@@ -51,6 +51,17 @@ public sealed class IdentityAuthGateway(SignInManager<ApplicationUser> signInMan
     /// </summary>
     /// <returns>A task that represents the asynchronous sign-out operation.</returns>
     public Task SignOutAsync() => signInManager.SignOutAsync();
+
+    /// <summary>
+    /// Looks up the first name of the user with the specified identifier.
+    /// </summary>
+    /// <param name="userId">The identifier of the user.</param>
+    /// <returns>A task whose result is the user's first name, or <c>null</c> when the user or name is not set.</returns>
+    public async Task<string?> FindFirstNameAsync(string userId)
+    {
+        ApplicationUser? user = await signInManager.UserManager.FindByIdAsync(userId);
+        return user?.FirstName;
+    }
 
     private async Task<int> GetRetryAfterSecondsAsync(string userName)
     {

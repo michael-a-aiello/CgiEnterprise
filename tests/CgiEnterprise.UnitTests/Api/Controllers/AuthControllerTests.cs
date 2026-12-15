@@ -25,7 +25,7 @@ public class AuthControllerTests
         return new AuthController(
             new SignInUseCase(gateway),
             new SignOutUseCase(gateway),
-            new GetCurrentUserUseCase(currentUser))
+            new GetCurrentUserUseCase(currentUser, gateway))
         {
             ControllerContext = new ControllerContext { HttpContext = httpContext }
         };
@@ -78,7 +78,7 @@ public class AuthControllerTests
     }
 
     [Fact]
-    public void Me_ReturnsOkWithUser_WhenAuthenticated()
+    public async Task Me_ReturnsOkWithUser_WhenAuthenticated()
     {
         FakeCurrentUser currentUser = new()
         {
@@ -87,24 +87,25 @@ public class AuthControllerTests
             UserName = "maiello",
             Roles = ["Admin"]
         };
-        AuthController controller = CreateController(new FakeAuthGateway(), currentUser);
+        AuthController controller = CreateController(new FakeAuthGateway { FirstName = "Michael" }, currentUser);
 
-        ActionResult<CurrentUserResult> response = controller.Me();
+        ActionResult<CurrentUserResult> response = await controller.Me();
 
         OkObjectResult ok = Assert.IsType<OkObjectResult>(response.Result);
         CurrentUserResult user = Assert.IsType<CurrentUserResult>(ok.Value);
         Assert.Equal("id-1", user.Id);
         Assert.Equal("maiello", user.UserName);
+        Assert.Equal("Michael", user.FirstName);
         Assert.Equal(["Admin"], user.Roles);
     }
 
     [Fact]
-    public void Me_Returns401_WhenNoAuthenticatedUser()
+    public async Task Me_Returns401_WhenNoAuthenticatedUser()
     {
         AuthController controller =
             CreateController(new FakeAuthGateway(), new FakeCurrentUser { IsAuthenticated = false });
 
-        ActionResult<CurrentUserResult> response = controller.Me();
+        ActionResult<CurrentUserResult> response = await controller.Me();
 
         Assert.IsType<UnauthorizedResult>(response.Result);
     }

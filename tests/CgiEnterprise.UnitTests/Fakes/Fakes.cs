@@ -24,6 +24,8 @@ public sealed class FakeAuthGateway : IAuthGateway
 
     public int SignOutCalls { get; private set; }
 
+    public string? FirstName { get; set; }
+
     public Task<SignInAttemptResult> PasswordSignInAsync(string userName, string password)
     {
         LastUserName = userName;
@@ -36,6 +38,8 @@ public sealed class FakeAuthGateway : IAuthGateway
         SignOutCalls++;
         return Task.CompletedTask;
     }
+
+    public Task<string?> FindFirstNameAsync(string userId) => Task.FromResult(FirstName);
 }
 
 public sealed class FakeDatabaseHealthChecker : IDatabaseHealthChecker
