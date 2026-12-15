@@ -3,7 +3,10 @@ using CgiEnterprise.Application.Health;
 using CgiEnterprise.Infrastructure.Auth;
 using CgiEnterprise.Infrastructure.Data.Identity;
 using CgiEnterprise.Infrastructure.Health;
+using CgiEnterprise.Application.Tickets;
+using CgiEnterprise.Infrastructure.Data.Contexts;
 using CgiEnterprise.Infrastructure.Persistence;
+using CgiEnterprise.Infrastructure.Tickets;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +23,7 @@ public static class DependencyInjection
                                   ?? throw new InvalidOperationException("Connection string 'CgiEnterprise' is missing. See doc 03, step 8.");
 
         services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
+        services.AddDbContext<K2DboContext>(options => options.UseSqlServer(connectionString));
 
         services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
             {
@@ -46,6 +50,8 @@ public static class DependencyInjection
 
         services.AddScoped<IDatabaseHealthChecker, DatabaseHealthChecker>();
         services.AddScoped<IAuthGateway, IdentityAuthGateway>();
+        services.AddScoped<ITicketRepository, TicketRepository>();
+        services.AddScoped<ICustomerAssignmentRepository, CustomerAssignmentRepository>();
 
         return services;
     }

@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class VCommentSoln
+public partial class v_comment_soln
 {
-    public string? TicketNumber { get; set; }
+    public string? ticket_number { get; set; }
 
-    public DateTime? CommentDate { get; set; }
+    public DateTime? comment_date { get; set; }
 
-    public string? CommentType { get; set; }
+    public string? comment_type { get; set; }
 
-    public Guid? MemberId { get; set; }
+    public Guid? member_id { get; set; }
 
-    public string? CommentText { get; set; }
+    public string? comment_text { get; set; }
 }

@@ -1,18 +1,21 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Psa
+public partial class PSA
 {
-    public Guid PsaId { get; set; }
+    public Guid PSA_id { get; set; }
 
-    public string? PsaProjectCode { get; set; }
+    public string? PSA_project_code { get; set; }
 
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public Guid? CustomerId { get; set; }
+    public Guid? customer_id { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual ICollection<Activity1> Activity1S { get; set; } = new List<Activity1>();
+    public virtual ICollection<activity> activities { get; set; } = new List<activity>();
 
-    public virtual Customer? Customer { get; set; }
+    public virtual customer? customer { get; set; }
 }

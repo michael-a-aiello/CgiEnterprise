@@ -1,12 +1,15 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class VaPoolApplicationXref
+public partial class va_pool_application_xref
 {
-    public string? Application { get; set; }
+    public string? application { get; set; }
 
-    public string? Pool { get; set; }
+    public string? pool { get; set; }
 
-    public Guid ApplicationId { get; set; }
+    public Guid application_id { get; set; }
 
-    public Guid PoolId { get; set; }
+    public Guid pool_id { get; set; }
 }

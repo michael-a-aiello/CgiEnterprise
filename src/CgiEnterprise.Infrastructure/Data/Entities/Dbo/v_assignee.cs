@@ -1,10 +1,13 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class VAssignee
+public partial class v_assignee
 {
-    public string? TicketNumber { get; set; }
+    public string? ticket_number { get; set; }
 
-    public Guid TicketId { get; set; }
+    public Guid ticket_id { get; set; }
 
-    public string? Assignees { get; set; }
+    public string? assignees { get; set; }
 }

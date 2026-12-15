@@ -18,7 +18,7 @@ public class CommentVersion
 
     public bool IsDeleted { get; set; }
 
-    public virtual Comment1 Comment { get; set; } = null!;
+    public virtual comment Comment { get; set; } = null!;
 
     public virtual CommentSyncQueue? CommentSyncQueue { get; set; }
 }

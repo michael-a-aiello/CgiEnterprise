@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class TaskType
+public partial class task_type
 {
-    public Guid TaskTypeId { get; set; }
+    public Guid task_type_id { get; set; }
 
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public int? Seq { get; set; }
+    public int? seq { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual ICollection<Task1> Task1S { get; set; } = new List<Task1>();
+    public virtual ICollection<task> tasks { get; set; } = new List<task>();
 }

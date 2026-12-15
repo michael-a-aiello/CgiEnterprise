@@ -1,6 +1,9 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class TicketChangeHistory
+public partial class TicketChangeHistory
 {
     public Guid TicketChangeHistoryId { get; set; }
 
@@ -36,5 +39,5 @@ public class TicketChangeHistory
 
     public virtual TicketHistoryEntityTypeLkp EntityType { get; set; } = null!;
 
-    public virtual Ticket1 Ticket { get; set; } = null!;
+    public virtual ticket Ticket { get; set; } = null!;
 }

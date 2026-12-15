@@ -1,12 +1,15 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class SecurityRole
+public partial class security_role
 {
-    public Guid SecurityRoleId { get; set; }
+    public Guid security_role_id { get; set; }
 
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public int? Seq { get; set; }
+    public int? seq { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 }

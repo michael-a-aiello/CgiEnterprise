@@ -1,12 +1,15 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Pool
+public partial class pool
 {
-    public Guid PoolId { get; set; }
+    public Guid pool_id { get; set; }
 
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual ICollection<Department> Departments { get; set; } = new List<Department>();
+    public virtual ICollection<department> departments { get; set; } = new List<department>();
 }

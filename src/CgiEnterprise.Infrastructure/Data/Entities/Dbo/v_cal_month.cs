@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class VCalMonth
+public partial class v_cal_month
 {
-    public string? CalendarMonth { get; set; }
+    public string? calendar_month { get; set; }
 
-    public DateOnly? StartDate { get; set; }
+    public DateOnly? start_date { get; set; }
 
-    public DateOnly? EndDate { get; set; }
+    public DateOnly? end_date { get; set; }
 
-    public int? WorkDays { get; set; }
+    public int? work_days { get; set; }
 
-    public int? WorkHours { get; set; }
+    public int? work_hours { get; set; }
 }

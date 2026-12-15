@@ -1,18 +1,21 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class PsaLockOverride
+public partial class PSA_lock_override
 {
-    public Guid? PsaId { get; set; }
+    public Guid? PSA_ID { get; set; }
 
-    public Guid? MemberId { get; set; }
+    public Guid? member_id { get; set; }
 
-    public DateTime? UnlockStartDate { get; set; }
+    public DateTime? unlock_start_date { get; set; }
 
-    public DateTime? UnlockEndDate { get; set; }
+    public DateTime? unlock_end_date { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual Psa? Psa { get; set; }
+    public virtual PSA? PSA { get; set; }
 
-    public virtual Member1? Member { get; set; }
+    public virtual member? member { get; set; }
 }

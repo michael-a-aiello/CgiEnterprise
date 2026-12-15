@@ -136,7 +136,7 @@ Confirm the Infrastructure reference has `PrivateAssets` set to `all`. If it doe
 
 **What this step does:** generates entity classes and `K2DboContext` for the K2 tables in the `dbo` schema.
 
-**Files changed:** new folders `src/CgiEnterprise.Infrastructure/Data/Entities/Dbo/` and `src/CgiEnterprise.Infrastructure/Data/Contexts/` (created by the command). Nothing existing is overwritten.
+**Files changed:** `src/CgiEnterprise.Infrastructure/Data/Entities/Dbo/` and `src/CgiEnterprise.Infrastructure/Data/Contexts/K2DboContext.cs`. Run with `--force` to regenerate them. Afterward, delete any `*1.cs` entity files and any scaffolded table not in the list (see Notes).
 
 **Why:** `dbo` is the default schema and holds most K2 business tables. Typed entity classes let features use them without writing SQL.
 
@@ -151,39 +151,42 @@ dotnet ef dbcontext scaffold \
   --project src/CgiEnterprise.Infrastructure \
   --startup-project src/CgiEnterprise.Api \
   --schema dbo \
-  --table activity --table application --table application_type \
-  --table attachments --table bug_attachment --table bug_report \
-  --table CAUT --table CAUT_reason --table ClaimCatalog \
-  --table comment --table comment_sync_queue --table comment_type \
-  --table comment_version --table customer --table department \
-  --table email_preference --table email_type --table FKModificationLog \
-  --table hold_reason --table inquiry_template --table leave \
-  --table leave_type --table member --table member_customer_xref \
-  --table member_department_xref --table member_timesheet_delegate_xref \
-  --table permission --table pool --table pool_application_xref \
-  --table pool_member_xref --table priority --table project_status \
-  --table PSA --table PSA_billing_action --table PSA_lock_override \
-  --table requirements_met_score --table resolution_contact_method \
-  --table security_role --table security_role_member_xref \
-  --table security_role_permission_xref --table setting \
-  --table swivel_change_detail --table swivel_updates --table tag \
-  --table task --table task_status --table task_type --table ticket \
-  --table ticket_status --table ticket_type --table TicketChangeHistory \
-  --table TicketHistoryChangeTypeLkp --table TicketHistoryEntityTypeLkp \
-  --table time \
+  --table dbo.activity --table dbo.application --table dbo.application_type \
+  --table dbo.attachments --table dbo.bug_attachment --table dbo.bug_report \
+  --table dbo.CAUT --table dbo.CAUT_reason --table dbo.ClaimCatalog \
+  --table dbo.comment --table dbo.comment_sync_queue --table dbo.comment_type \
+  --table dbo.comment_version --table dbo.customer --table dbo.department \
+  --table dbo.email_preference --table dbo.email_type --table dbo.FKModificationLog \
+  --table dbo.hold_reason --table dbo.inquiry_template --table dbo.leave \
+  --table dbo.leave_type --table dbo.member --table dbo.member_customer_xref \
+  --table dbo.member_department_xref --table dbo.member_timesheet_delegate_xref \
+  --table dbo.permission --table dbo.pool --table dbo.pool_application_xref \
+  --table dbo.pool_member_xref --table dbo.priority --table dbo.project_status \
+  --table dbo.PSA --table dbo.PSA_billing_action --table dbo.PSA_lock_override \
+  --table dbo.requirements_met_score --table dbo.resolution_contact_method \
+  --table dbo.security_role --table dbo.security_role_member_xref \
+  --table dbo.security_role_permission_xref --table dbo.setting \
+  --table dbo.swivel_change_detail --table dbo.swivel_updates --table dbo.tag \
+  --table dbo.task --table dbo.task_status --table dbo.task_type --table dbo.ticket \
+  --table dbo.ticket_status --table dbo.ticket_type --table dbo.TicketChangeHistory \
+  --table dbo.TicketHistoryChangeTypeLkp --table dbo.TicketHistoryEntityTypeLkp \
+  --table dbo.time \
   --output-dir Data/Entities/Dbo \
   --namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo \
   --context K2DboContext \
   --context-dir Data/Contexts \
   --context-namespace CgiEnterprise.Infrastructure.Data.Contexts \
   --no-onconfiguring \
-  --use-database-names
+  --use-database-names \
+  --force
 ```
 
 Do not paste the password into a file or a commit.
 
 Notes:
 
+- Qualify every table as `dbo.<name>`. An unqualified `--table ticket` also matches `conv.ticket`, which EF then names `Ticket` while `dbo.ticket` becomes `Ticket1`.
+- An unqualified name can also pull in unrelated tables. A stray `member_20261124_tempandy` table was scaffolded this way. Remove it from `K2DboContext` and delete its entity file before building.
 - `--schema dbo` limits the run to one schema. Without `--table`, every table in the schema is scaffolded, including `AspNet*`. The command has no option to exclude tables, so the table list is the safe choice (Owner Decision 2).
 - `--no-onconfiguring` keeps the connection string out of the generated context.
 - `--use-database-names` keeps table and column names as they are in `k2cosd`.

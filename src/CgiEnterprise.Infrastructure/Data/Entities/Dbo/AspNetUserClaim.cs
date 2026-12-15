@@ -1,6 +1,9 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class AspNetUserClaim
+public partial class AspNetUserClaim
 {
     public int Id { get; set; }
 

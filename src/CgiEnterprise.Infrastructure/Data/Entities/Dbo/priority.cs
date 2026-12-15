@@ -1,16 +1,19 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Priority
+public partial class priority
 {
-    public Guid PriorityId { get; set; }
+    public Guid priority_id { get; set; }
 
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public string? PriorityDescr { get; set; }
+    public string? priority_descr { get; set; }
 
-    public int? Seq { get; set; }
+    public int? seq { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual ICollection<Ticket1> Ticket1S { get; set; } = new List<Ticket1>();
+    public virtual ICollection<ticket> tickets { get; set; } = new List<ticket>();
 }

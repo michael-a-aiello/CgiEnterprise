@@ -1,154 +1,123 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Ticket
+public partial class ticket
 {
-    public int? CallId { get; set; }
+    public Guid ticket_id { get; set; }
 
-    public int? CallLstCallprio { get; set; }
+    public int? display_name { get; set; }
 
-    public string? CallSummary { get; set; }
+    public Guid? priority_id { get; set; }
 
-    public string? CudEnpointCaseNumber { get; set; }
+    public string? short_description { get; set; }
 
-    public int? CallLstCallcat { get; set; }
+    public string? long_description { get; set; }
 
-    public int? CallClientId { get; set; }
+    public string? customer_ticket { get; set; }
 
-    public int? CallLstQueue { get; set; }
+    public Guid? ticket_type_id { get; set; }
 
-    public int? CallLstCallstat { get; set; }
+    public Guid? department_id { get; set; }
 
-    public int? CallIvProductId { get; set; }
+    public Guid? ticket_status_id { get; set; }
 
-    public string? CudInternalReference { get; set; }
+    public Guid? hold_reason_id { get; set; }
 
-    public string? CallUserdef6 { get; set; }
+    public Guid? activity_id { get; set; }
 
-    public int? CudPmoManaged { get; set; }
+    public Guid? application_id { get; set; }
 
-    public decimal? CudEstimatedCost { get; set; }
+    public Guid? project_status_id { get; set; }
 
-    public int? CudRequirementsMetScore { get; set; }
+    public int? LMT_enable_ind { get; set; }
 
-    public DateTime? CallDateScheduled { get; set; }
+    public string? project_number { get; set; }
 
-    public DateTime? CallDatePromise { get; set; }
+    public string? SRCA_ticket_number { get; set; }
 
-    public DateTime? CudNonCritSched1 { get; set; }
+    public int? PMO_managed_ind { get; set; }
 
-    public DateTime? CudNonCritSched2 { get; set; }
+    public int? estimated_hours { get; set; }
 
-    public string? CallUserdef3 { get; set; }
+    public int? requirements_met_score { get; set; }
 
-    public string? CudResolutionName { get; set; }
+    public DateTime? project_start_date { get; set; }
 
-    public DateTime? CudResolutionDate { get; set; }
+    public DateTime? project_end_date { get; set; }
 
-    public int? CudResolutionMethod { get; set; }
+    public DateTime? scheduled_UAT_start_date { get; set; }
 
-    public int? CudResolutionNoResponse { get; set; }
+    public DateTime? scheduled_deployment_date { get; set; }
 
-    public DateTime? CudCompletedDate { get; set; }
+    public string? requestor { get; set; }
 
-    public DateTime? CudAcceptDate { get; set; }
+    public DateTime? resolved_date { get; set; }
 
-    public DateTime? CudDispatchedDate { get; set; }
+    public string? resolution_contact_person { get; set; }
 
-    public DateTime? CallDateCompleted { get; set; }
+    public DateTime? resolution_contact_date { get; set; }
 
-    public int? CallClosedBy { get; set; }
+    public Guid? resolution_contact_method_id { get; set; }
 
-    public DateTime? CudDateRequired { get; set; }
+    public DateTime? created_date { get; set; }
 
-    public DateTime? CudCabDueDate { get; set; }
+    public DateTime? closed_date { get; set; }
 
-    public DateTime? CudImplementationDate { get; set; }
+    public Guid? closed_by { get; set; }
 
-    public DateTime? CudProposaldelivererydate { get; set; }
+    public DateTime? modified_date { get; set; }
 
-    public DateTime? CallDateMod { get; set; }
+    public Guid? modified_by { get; set; }
 
-    public int? CallLastModifBy { get; set; }
+    public DateTime? required_date { get; set; }
 
-    public DateTime? CallDateEntered { get; set; }
+    public DateTime? carb_due_date { get; set; }
 
-    public int? CudMandate { get; set; }
+    public DateTime? implementation_date { get; set; }
 
-    public int? CudActivity { get; set; }
+    public DateTime? proposal_delivery_date { get; set; }
 
-    public int? CudBillable { get; set; }
+    public Guid? requirements_met_id { get; set; }
 
-    public Guid? TicketId { get; set; }
+    public bool no_response_ind { get; set; }
 
-    public string? DisplayName { get; set; }
+    public DateTime? DueDate { get; set; }
 
-    public Guid? PriorityId { get; set; }
+    public bool need_qa_assistance_ind { get; set; }
 
-    public string? ShortDescription { get; set; }
+    public virtual ICollection<TicketChangeHistory> TicketChangeHistories { get; set; } = new List<TicketChangeHistory>();
 
-    public string? LongDescription { get; set; }
+    public virtual activity? activity { get; set; }
 
-    public string? CustomerTicket { get; set; }
+    public virtual application? application { get; set; }
 
-    public Guid? TicketTypeId { get; set; }
+    public virtual member? closed_byNavigation { get; set; }
 
-    public Guid? DepartmentId { get; set; }
+    public virtual ICollection<comment> comments { get; set; } = new List<comment>();
 
-    public Guid? TicketStatusId { get; set; }
+    public virtual department? department { get; set; }
 
-    public Guid? HoldReasonId { get; set; }
+    public virtual hold_reason? hold_reason { get; set; }
 
-    public Guid? ActivityId { get; set; }
+    public virtual member? modified_byNavigation { get; set; }
 
-    public Guid? ApplicationId { get; set; }
+    public virtual priority? priority { get; set; }
 
-    public Guid? ProjectStatusId { get; set; }
+    public virtual project_status? project_status { get; set; }
 
-    public int? LmtEnableInd { get; set; }
+    public virtual requirements_met_score? requirements_met { get; set; }
 
-    public string? ProjectNumber { get; set; }
+    public virtual resolution_contact_method? resolution_contact_method { get; set; }
 
-    public string? SrcaTicketNumber { get; set; }
+    public virtual ICollection<swivel_update> swivel_updates { get; set; } = new List<swivel_update>();
 
-    public int? PmoManagedInd { get; set; }
+    public virtual ICollection<tag> tags { get; set; } = new List<tag>();
 
-    public int? EstimatedHours { get; set; }
+    public virtual ICollection<task> tasks { get; set; } = new List<task>();
 
-    public int? RequirementsMetScore { get; set; }
+    public virtual ticket_status? ticket_status { get; set; }
 
-    public DateTime? ProjectStartDate { get; set; }
-
-    public DateTime? ProjectEndDate { get; set; }
-
-    public DateTime? ScheduledUatStartDate { get; set; }
-
-    public DateTime? ScheduledDeploymentDate { get; set; }
-
-    public string? Requestor { get; set; }
-
-    public DateTime? ResolvedDate { get; set; }
-
-    public string? ResolutionContactPerson { get; set; }
-
-    public DateTime? ResolutionContactDate { get; set; }
-
-    public Guid? ResolutionContactMethodId { get; set; }
-
-    public DateTime? CreatedDate { get; set; }
-
-    public DateTime? ClosedDate { get; set; }
-
-    public Guid? ClosedBy { get; set; }
-
-    public DateTime? ModifiedDate { get; set; }
-
-    public Guid? ModifiedBy { get; set; }
-
-    public DateTime? RequiredDate { get; set; }
-
-    public DateTime? CarbDueDate { get; set; }
-
-    public DateTime? ImplementationDate { get; set; }
-
-    public DateTime? ProposalDeliveryDate { get; set; }
+    public virtual ticket_type? ticket_type { get; set; }
 }

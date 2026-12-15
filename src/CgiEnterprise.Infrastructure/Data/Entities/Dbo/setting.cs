@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Setting
+public partial class setting
 {
-    public Guid SettingId { get; set; }
+    public Guid setting_id { get; set; }
 
-    public string Name { get; set; } = null!;
+    public string name { get; set; } = null!;
 
-    public string Value { get; set; } = null!;
+    public string value { get; set; } = null!;
 
-    public Guid? MemberId { get; set; }
+    public Guid? member_id { get; set; }
 
-    public virtual Member1? Member { get; set; }
+    public virtual member? member { get; set; }
 }

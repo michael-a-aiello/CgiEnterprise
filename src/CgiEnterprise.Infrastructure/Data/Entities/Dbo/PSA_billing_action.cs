@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class PsaBillingAction
+public partial class PSA_billing_action
 {
-    public Guid PsaBillingActionId { get; set; }
+    public Guid PSA_billing_action_id { get; set; }
 
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public int? Seq { get; set; }
+    public int? seq { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual ICollection<Activity1> Activity1S { get; set; } = new List<Activity1>();
+    public virtual ICollection<activity> activities { get; set; } = new List<activity>();
 }

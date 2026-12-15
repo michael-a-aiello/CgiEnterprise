@@ -1,38 +1,41 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class SwivelUpdate
+public partial class swivel_update
 {
-    public Guid SwivelId { get; set; }
+    public Guid swivel_id { get; set; }
 
-    public Guid TicketId { get; set; }
+    public Guid ticket_id { get; set; }
 
-    public int? TicketNumber { get; set; }
+    public int? ticket_number { get; set; }
 
-    public string? SnowId { get; set; }
+    public string? snow_id { get; set; }
 
-    public string? UserId { get; set; }
+    public string? user_id { get; set; }
 
-    public string? UserName { get; set; }
+    public string? user_name { get; set; }
 
-    public string? SenderId { get; set; }
+    public string? sender_id { get; set; }
 
-    public DateTime? CreatedDate { get; set; }
+    public DateTime? created_date { get; set; }
 
-    public string? ChangeDetail { get; set; }
+    public string? change_detail { get; set; }
 
-    public Guid? ChangeId { get; set; }
+    public Guid? change_id { get; set; }
 
-    public string? ChangeData { get; set; }
+    public string? change_data { get; set; }
 
-    public bool ActiveInd { get; set; }
+    public bool active_ind { get; set; }
 
-    public DateTime? UpdatedDate { get; set; }
+    public DateTime? updated_date { get; set; }
 
-    public string? UpdatedByUser { get; set; }
+    public string? updated_by_user { get; set; }
 
-    public string? CautComment { get; set; }
+    public string? caut_comment { get; set; }
 
-    public string? CreatedByUser { get; set; }
+    public string? created_by_user { get; set; }
 
     public string? AuthorizedBy { get; set; }
 
@@ -40,11 +43,15 @@ public class SwivelUpdate
 
     public DateTime? OriginalAuthorizedDate { get; set; }
 
-    public string? CautReason { get; set; }
+    public string? caut_reason { get; set; }
 
-    public virtual SwivelChangeDetail? Change { get; set; }
+    public Guid? comment_id { get; set; }
 
-    public virtual AspNetUser? Sender { get; set; }
+    public virtual swivel_change_detail? change { get; set; }
 
-    public virtual Ticket1 Ticket { get; set; } = null!;
+    public virtual comment? comment { get; set; }
+
+    public virtual AspNetUser? sender { get; set; }
+
+    public virtual ticket ticket { get; set; } = null!;
 }

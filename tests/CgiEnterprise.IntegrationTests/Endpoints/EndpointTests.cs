@@ -72,6 +72,27 @@ public class EndpointTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task TicketsSearch_Returns401_WhenAnonymous()
+    {
+        using HttpClient client = CreateClient();
+
+        HttpResponseMessage response = await client.PostAsJsonAsync("/api/tickets/search",
+            new { page = 0, pageSize = 10, sortOrder = "desc", ticketTypeFilter = "AllOpenTickets" });
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task TicketsCustomers_Returns401_WhenAnonymous()
+    {
+        using HttpClient client = CreateClient();
+
+        HttpResponseMessage response = await client.GetAsync("/api/tickets/customers");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Logout_Returns401_WhenAnonymous()
     {
         using HttpClient client = CreateClient();

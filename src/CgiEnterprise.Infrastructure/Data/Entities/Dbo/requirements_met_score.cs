@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class RequirementsMetScore
+public partial class requirements_met_score
 {
-    public Guid RequirementsMetId { get; set; }
+    public Guid requirements_met_id { get; set; }
 
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public int? Seq { get; set; }
+    public int? seq { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual ICollection<Ticket1> Ticket1S { get; set; } = new List<Ticket1>();
+    public virtual ICollection<ticket> tickets { get; set; } = new List<ticket>();
 }

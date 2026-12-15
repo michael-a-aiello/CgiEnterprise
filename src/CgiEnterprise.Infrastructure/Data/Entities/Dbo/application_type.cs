@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class ApplicationType
+public partial class application_type
 {
-    public Guid ApplicationTypeId { get; set; }
+    public Guid application_type_id { get; set; }
 
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public int? Seq { get; set; }
+    public int? seq { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual ICollection<Application1> Application1S { get; set; } = new List<Application1>();
+    public virtual ICollection<application> applications { get; set; } = new List<application>();
 }

@@ -1,6 +1,9 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class TicketHistoryEntityTypeLkp
+public partial class TicketHistoryEntityTypeLkp
 {
     public short Id { get; set; }
 

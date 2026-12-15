@@ -1,5 +1,7 @@
 using CgiEnterprise.Application.Auth;
 using CgiEnterprise.Application.Health;
+using CgiEnterprise.Application.Tickets;
+using CgiEnterprise.Infrastructure.Data.Contexts;
 using CgiEnterprise.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -46,5 +48,21 @@ public class InfrastructureDependencyInjectionTests
 
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IAuthGateway>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IDatabaseHealthChecker>());
+    }
+
+    [Fact]
+    public void AddInfrastructure_RegistersTicketServices()
+    {
+        ServiceCollection services = new ServiceCollection();
+        services.AddLogging();
+        services.AddHttpContextAccessor();
+        services.AddInfrastructure(BuildConfiguration(FakeConnectionString));
+
+        using ServiceProvider provider = services.BuildServiceProvider();
+        using IServiceScope scope = provider.CreateScope();
+
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<K2DboContext>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<ITicketRepository>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<ICustomerAssignmentRepository>());
     }
 }

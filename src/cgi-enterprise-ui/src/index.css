@@ -99,6 +99,13 @@ body {
   --color-home-lock-text: var(--home-lock-text);
   --color-nav-hover: var(--nav-hover);
   --color-nav-active: var(--nav-active);
+  --color-tickets-status-active: var(--tickets-status-active-bg);
+  --color-tickets-status-assigned: var(--tickets-status-assigned-bg);
+  --color-tickets-status-hold: var(--tickets-status-hold-bg);
+  --color-tickets-status-text: var(--tickets-status-text);
+  --color-tickets-header: var(--tickets-header-bg);
+  --color-tickets-header-text: var(--tickets-header-text);
+  --color-tickets-row-hover: var(--tickets-row-hover);
   --color-divider: #c6d6e9;
   --color-footer: var(--footer);
   --color-sidebar-ring: var(--sidebar-ring);

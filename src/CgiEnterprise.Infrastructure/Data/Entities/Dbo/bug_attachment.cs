@@ -1,24 +1,27 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class BugAttachment
+public partial class bug_attachment
 {
-    public Guid AttachmentId { get; set; }
+    public Guid attachment_id { get; set; }
 
-    public int BugReportId { get; set; }
+    public int bug_report_id { get; set; }
 
-    public string FileName { get; set; } = null!;
+    public string file_name { get; set; } = null!;
 
-    public string StoredFileName { get; set; } = null!;
+    public string stored_file_name { get; set; } = null!;
 
-    public string RelativePath { get; set; } = null!;
+    public string relative_path { get; set; } = null!;
 
-    public string? ContentType { get; set; }
+    public string? content_type { get; set; }
 
-    public long SizeBytes { get; set; }
+    public long size_bytes { get; set; }
 
-    public DateTime UploadedAt { get; set; }
+    public DateTime uploaded_at { get; set; }
 
-    public string? UploadedBy { get; set; }
+    public string? uploaded_by { get; set; }
 
-    public virtual BugReport BugReport { get; set; } = null!;
+    public virtual bug_report bug_report { get; set; } = null!;
 }

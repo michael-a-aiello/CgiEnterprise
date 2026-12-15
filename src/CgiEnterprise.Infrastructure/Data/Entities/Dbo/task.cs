@@ -1,52 +1,47 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Task
+public partial class task
 {
-    public int? TaskCallId { get; set; }
+    public Guid task_id { get; set; }
 
-    public int? C2TaskId { get; set; }
+    public Guid? ticket_id { get; set; }
 
-    public string? TaskClientId { get; set; }
+    public int? task_seq { get; set; }
 
-    public string? DriverNavigator { get; set; }
+    public int? task_multi_seq { get; set; }
 
-    public int? TaskLstTaskcat { get; set; }
+    public Guid? member_id { get; set; }
 
-    public int? TaskLstTaskstat { get; set; }
+    public Guid? task_type_id { get; set; }
 
-    public int? TaskDescDdId { get; set; }
+    public string? task_description { get; set; }
 
-    public int? TaskSoluDdId { get; set; }
+    public Guid? task_status_id { get; set; }
 
-    public int? TaskIvProductId { get; set; }
+    public Guid? activity_id { get; set; }
 
-    public int? TaskLstTaskudf { get; set; }
+    public Guid? application_id { get; set; }
 
-    public DateTime? TaskDateEntered { get; set; }
+    public DateTime? start_date { get; set; }
 
-    public DateTime? TaskDateClosed { get; set; }
+    public DateTime? complete_date { get; set; }
 
-    public string? DdTitle { get; set; }
+    public DateTime? task_due_date { get; set; }
 
-    public Guid? TaskId { get; set; }
+    public virtual activity? activity { get; set; }
 
-    public Guid? TicketId { get; set; }
+    public virtual application? application { get; set; }
 
-    public int? TaskSeq { get; set; }
+    public virtual member? member { get; set; }
 
-    public Guid? MemberId { get; set; }
+    public virtual task_status? task_status { get; set; }
 
-    public string? TaskDescription { get; set; }
+    public virtual task_type? task_type { get; set; }
 
-    public Guid? TaskTypeId { get; set; }
+    public virtual ticket? ticket { get; set; }
 
-    public Guid? TaskStatusId { get; set; }
-
-    public Guid? ActivityId { get; set; }
-
-    public Guid? ApplicationId { get; set; }
-
-    public DateTime? StartDate { get; set; }
-
-    public DateTime? CompleteDate { get; set; }
+    public virtual ICollection<time> times { get; set; } = new List<time>();
 }

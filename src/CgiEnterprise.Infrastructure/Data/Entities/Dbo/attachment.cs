@@ -1,18 +1,21 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Attachment
+public partial class attachment
 {
-    public Guid AttachmentId { get; set; }
+    public Guid attachment_id { get; set; }
 
-    public Guid TicketId { get; set; }
+    public Guid ticket_id { get; set; }
 
-    public string FileName { get; set; } = null!;
+    public string file_name { get; set; } = null!;
 
-    public long Size { get; set; }
+    public long size { get; set; }
 
-    public string FileType { get; set; } = null!;
+    public string file_type { get; set; } = null!;
 
-    public DateTime DateUploaded { get; set; }
+    public DateTime date_uploaded { get; set; }
 
-    public string UploadedBy { get; set; } = null!;
+    public string uploaded_by { get; set; } = null!;
 }

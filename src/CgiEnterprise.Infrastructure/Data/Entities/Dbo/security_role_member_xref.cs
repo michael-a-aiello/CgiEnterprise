@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class SecurityRoleMemberXref
+public partial class security_role_member_xref
 {
-    public Guid? SecurityRoleId { get; set; }
+    public Guid? security_role_id { get; set; }
 
-    public Guid? MemberId { get; set; }
+    public Guid? member_id { get; set; }
 
-    public int? ActiveInd { get; set; }
+    public int? active_ind { get; set; }
 
-    public virtual Member1? Member { get; set; }
+    public virtual member? member { get; set; }
 
-    public virtual SecurityRole? SecurityRole { get; set; }
+    public virtual security_role? security_role { get; set; }
 }

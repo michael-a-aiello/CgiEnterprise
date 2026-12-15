@@ -1,18 +1,21 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class VLmtEligibleTicket
+public partial class v_LMT_eligible_ticket
 {
-    public string? DisplayName { get; set; }
+    public string? display_name { get; set; }
 
-    public string? ShortDescription { get; set; }
+    public string? short_description { get; set; }
 
-    public string? PsaActivityCode { get; set; }
+    public string? PSA_activity_code { get; set; }
 
-    public DateTime? ProjectStartDate { get; set; }
+    public DateTime? project_start_date { get; set; }
 
-    public DateTime? ProjectEndDate { get; set; }
+    public DateTime? project_end_date { get; set; }
 
-    public Guid TicketId { get; set; }
+    public Guid ticket_id { get; set; }
 
-    public Guid ActivityId { get; set; }
+    public Guid activity_id { get; set; }
 }

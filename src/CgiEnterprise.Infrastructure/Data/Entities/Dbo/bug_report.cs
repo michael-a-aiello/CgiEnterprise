@@ -1,30 +1,33 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class BugReport
+public partial class bug_report
 {
-    public int BugReportId { get; set; }
+    public int bug_report_id { get; set; }
 
-    public string? Title { get; set; }
+    public string? title { get; set; }
 
-    public string Module { get; set; } = null!;
+    public string module { get; set; } = null!;
 
-    public string? DescriptionHtml { get; set; }
+    public string? description_html { get; set; }
 
-    public string? StepsHtml { get; set; }
+    public string? steps_html { get; set; }
 
-    public string? ExpectedHtml { get; set; }
+    public string? expected_html { get; set; }
 
-    public string? ActualHtml { get; set; }
+    public string? actual_html { get; set; }
 
-    public byte Status { get; set; }
+    public byte status { get; set; }
 
-    public byte? Severity { get; set; }
+    public byte? severity { get; set; }
 
-    public string? CreatedBy { get; set; }
+    public string? created_by { get; set; }
 
-    public DateTime CreatedAt { get; set; }
+    public DateTime created_at { get; set; }
 
-    public DateTime? UpdatedAt { get; set; }
+    public DateTime? updated_at { get; set; }
 
-    public virtual ICollection<BugAttachment> BugAttachments { get; set; } = new List<BugAttachment>();
+    public virtual ICollection<bug_attachment> bug_attachments { get; set; } = new List<bug_attachment>();
 }

@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class SwivelChangeDetail
+public partial class swivel_change_detail
 {
-    public Guid ChangeId { get; set; }
+    public Guid change_id { get; set; }
 
-    public string? ChangeType { get; set; }
+    public string? change_type { get; set; }
 
-    public DateTime? CreatedDate { get; set; }
+    public DateTime? created_date { get; set; }
 
-    public DateTime? UpdatedDate { get; set; }
+    public DateTime? updated_date { get; set; }
 
-    public virtual ICollection<SwivelUpdate> SwivelUpdates { get; set; } = new List<SwivelUpdate>();
+    public virtual ICollection<swivel_update> swivel_updates { get; set; } = new List<swivel_update>();
 }

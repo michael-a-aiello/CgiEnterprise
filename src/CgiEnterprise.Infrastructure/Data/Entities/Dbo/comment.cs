@@ -1,24 +1,31 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Comment
+public partial class comment
 {
-    public int? CallId { get; set; }
+    public Guid comment_id { get; set; }
 
-    public string? SourceField { get; set; }
+    public Guid? ticket_id { get; set; }
 
-    public int? TextLength { get; set; }
+    public Guid? comment_type_id { get; set; }
 
-    public Guid? CommentId { get; set; }
+    public string? comment_text { get; set; }
 
-    public Guid? TicketId { get; set; }
+    public string? created_by { get; set; }
 
-    public Guid? CommentTypeId { get; set; }
+    public string? modified_by { get; set; }
 
-    public DateTime? CommentTime { get; set; }
+    public DateTime? comment_modified { get; set; }
 
-    public int? CommentSeq { get; set; }
+    public DateTime? comment_created { get; set; }
 
-    public Guid? CommentMemberId { get; set; }
+    public bool _internal { get; set; }
 
-    public string? CommentText { get; set; }
+    public virtual comment_type? comment_type { get; set; }
+
+    public virtual swivel_update? swivel_update { get; set; }
+
+    public virtual ticket? ticket { get; set; }
 }

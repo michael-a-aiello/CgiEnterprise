@@ -93,6 +93,15 @@
   --home-lock-bg: #dc2626;
   --home-lock-text: #ffffff;
 
+  /* TICKETS TOKENS (status chips and grid, from K2 tickets) */
+  --tickets-status-active-bg: #e4f4eb;
+  --tickets-status-assigned-bg: #e9eff9;
+  --tickets-status-hold-bg: #fbf0dc;
+  --tickets-status-text: #23323c;
+  --tickets-header-bg: #f3f6fa;
+  --tickets-header-text: #0a58ca;
+  --tickets-row-hover: #f5f8fc;
+
   /* NAV TOKENS */
   --nav-hover: #edf1f7;
   --nav-active: #dce7f5;

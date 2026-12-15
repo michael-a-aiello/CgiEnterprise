@@ -1,16 +1,19 @@
+using System;
+using System.Collections.Generic;
+
 namespace CgiEnterprise.Infrastructure.Data.Entities.Dbo;
 
-public class Customer
+public partial class customer
 {
-    public Guid CustomerId { get; init; }
+    public Guid customer_id { get; set; }
 
-    public string? DisplayName { get; init; }
+    public string? display_name { get; set; }
 
-    public int? ActiveInd { get; init; }
+    public int? active_ind { get; set; }
 
-    public virtual ICollection<Psa> PsAs { get; init; } = new List<Psa>();
+    public virtual ICollection<PSA> PSAs { get; set; } = new List<PSA>();
 
-    public virtual ICollection<Application1> Application1S { get; init; } = new List<Application1>();
+    public virtual ICollection<application> applications { get; set; } = new List<application>();
 
-    public virtual ICollection<Department> Departments { get; init; } = new List<Department>();
+    public virtual ICollection<department> departments { get; set; } = new List<department>();
 }
